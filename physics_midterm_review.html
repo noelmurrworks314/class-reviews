@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Midterm Review</title>
+<style>
+:root{--navy:#1F4E79;--navy2:#153A5C;--gold:#c8952d;--gold-soft:#f6ead2;--ink:#22303e;--soft:#55636f;
+ --paper:#f7f5ef;--card:#fff;--good:#2e7d4f;--good-bg:#e3f2e9;--bad:#b3392e;--bad-bg:#f9e5e2;--line:#d9d4c8;--c1:#1f6f93;--c2:#c26a12;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;padding-bottom:60px}
+header{background:var(--navy);color:#fff;padding:16px 18px 12px}
+header .kick{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700;text-transform:uppercase}
+header h1{font-family:Georgia,serif;font-size:25px;margin:3px 0 2px}
+header p{margin:0;font-size:13.5px;opacity:.88}
+#bar{position:sticky;top:0;z-index:40;background:var(--navy2);padding:8px 10px 9px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:7px}
+.tab{flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab.on{background:#fff;color:var(--navy)}
+.tab.prac{background:var(--gold);color:#2b1d05}
+.tab.prac.on{background:#fff;color:#7a5410;box-shadow:0 0 0 2px var(--gold) inset}
+#prow{display:flex;align-items:center;gap:10px;padding-left:14px}
+#track{flex:1;height:10px;background:rgba(255,255,255,.2);border-radius:99px;position:relative}
+#fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);border-radius:99px;transition:width .4s}
+#knob{position:absolute;top:-9px;left:0;width:28px;height:28px;margin-left:-14px;transition:left .4s}
+#plabel{flex:0 0 auto;color:#fff;font-size:12px;opacity:.9;min-width:150px;text-align:right}
+main{max-width:920px;margin:0 auto;padding:16px 14px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 4px rgba(30,40,60,.05)}
+h2{font-family:Georgia,serif;font-size:20px;color:var(--navy);margin:0 0 6px}
+h3{font-size:15px;color:#7a5410;margin:14px 0 5px}
+p{margin:0 0 9px}
+.dir{font-size:13.5px;color:var(--soft);font-style:italic;margin-bottom:10px}
+.eq{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 4px}
+.pill{background:#fff;border:2px solid var(--navy);border-radius:8px;padding:5px 11px;font-family:Georgia,serif;font-size:15px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--gold-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.mini{border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:#fbfaf6}
+.mini b{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+.chip{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#2b1d05}
+.detail{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;min-height:48px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.col{flex:1 1 280px;min-width:250px}
+label.sl{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
+input[type=range]{width:100%}
+.read{font-size:14.5px;background:#f4f2ec;border-radius:9px;padding:9px 12px}
+.read b{color:var(--navy)}
+svg{max-width:100%;height:auto}
+canvas{max-width:100%}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.btn.gold{background:var(--gold);color:#2b1d05}
+.btn.alt{background:#e9e6dc;color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.flash{perspective:800px;height:138px;cursor:pointer}
+.finner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flash.flip .finner{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center}
+.ffront{background:var(--navy);color:#fff;font-weight:700;font-size:15.5px}
+.fback{background:var(--gold-soft);border:2px solid var(--gold);color:var(--ink);transform:rotateY(180deg);font-size:13px;line-height:1.35}
+.tw{overflow-x:auto}
+.scen{background:#f4f2ec;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:11px 14px;font-size:15px;font-style:italic;margin-bottom:10px}
+.stepc{border:2px solid var(--gold);background:var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-bottom:8px}
+.stepc .sn{font-weight:800;color:#7a2e2a;margin-right:6px}
+.stepc .alg{font-family:Georgia,serif;font-size:15.5px;display:block;margin-top:3px}
+.eqlive{font-family:Georgia,serif;font-size:16px;background:#f4f2ec;border-radius:9px;padding:10px 12px;margin-top:10px;line-height:1.7}
+.eqlive .g{color:var(--c1);font-weight:700}.eqlive .k{color:var(--c2);font-weight:700}
+/* practice */
+.zone{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:700;margin-bottom:6px}
+.stem{font-size:17px;font-weight:600;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.opt{border:2px solid var(--line);border-radius:10px;padding:10px 13px;font-size:15px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;color:inherit}
+.opt.sel{border-color:var(--gold);background:var(--gold-soft);font-weight:600}
+.opt.right{border-color:var(--good);background:var(--good-bg);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.numrow{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.numrow input{font-size:17px;padding:9px 11px;width:150px;border:2px solid var(--line);border-radius:9px}
+.numrow input.right{border-color:var(--good);background:var(--good-bg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.expl{font-size:14.5px;border-radius:9px;padding:10px 13px;margin:0 0 12px}
+.expl.good{background:var(--good-bg);border-left:4px solid var(--good)}
+.expl.bad{background:var(--bad-bg);border-left:4px solid var(--bad)}
+.big{font-family:Georgia,serif;font-size:50px;font-weight:800;color:var(--gold);line-height:1.1}
+.fact{background:var(--gold-soft);border:2px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
+.topicpick label{display:block;font-size:15px;margin:4px 0}
+#nm{font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:9px;width:min(280px,100%)}
+/* speech bubble */
+#bubble{position:fixed;right:12px;top:104px;z-index:60;transform:translate(0,40px);opacity:0;pointer-events:none;
+ display:flex;align-items:flex-start;gap:9px;max-width:min(520px,92vw);transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .4s}
+#bubble.on{transform:translate(0,0);opacity:1}
+#bubble .say{background:#fff;border:3px solid var(--gold);border-radius:16px;padding:9px 14px;font-size:14.5px;font-weight:600;color:var(--ink);position:relative;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#bubble .say:before{content:"";position:absolute;left:-12px;top:14px;border:6px solid transparent;border-right-color:var(--gold)}
+#bubble svg{flex:0 0 46px}
+@media (max-width:560px){#plabel{min-width:0;font-size:11px}header h1{font-size:21px}}
+</style></head><body>
+<header>
+  <div class="kick">Physics · Mr. Murray</div>
+  <h1>Midterm Review</h1>
+  <p>Six units. Tap a tab to review it, then hit Practice: ten questions per unit, new numbers every time.</p>
+</header>
+<div id="bar">
+  <div id="tabs"></div>
+  <div id="prow"><div id="track"><div id="fill"></div><div id="knob"></div></div><div id="plabel">Practice not started</div></div>
+</div>
+<div id="bubble"><span id="bface"></span><div class="say" id="btext"></div></div>
+<main>
+
+<!-- =============================== SCIENCE -->
+<section class="pane" id="pane-sci">
+ <div class="card"><h2>The road to modern science</h2>
+  <div class="dir">Tap each stop on the timeline, earliest to latest. About 90% of recorded history ran the old way.</div>
+  <div id="tl"></div><div class="detail" id="tldetail">Tap a stop above.</div>
+  <h3>The Five Changes</h3>
+  <table class="t"><tr><th>Change</th><th>Why it mattered</th></tr>
+  <tr><td>The Crusades</td><td>People crossed culture after culture and back. Comparison began.</td></tr>
+  <tr><td>The printing press</td><td>Information spreads without you, and lasts as long as the book.</td></tr>
+  <tr><td>Guilds and businesses</td><td>Knowledge passes beyond your direct descendants.</td></tr>
+  <tr><td>Limitation of kings’ powers</td><td>Your invention stays yours. People control science, not the king.</td></tr>
+  <tr><td>Speed of travel and communication</td><td>Get there, share ideas, get back, and still be alive.</td></tr></table>
+ </div>
+ <div class="card"><h2>Why the method had to be invented</h2>
+  <p>As people began to deal more and more with people <b>different</b> from themselves, they had to take the bias out of what they said in order to share science with each other at all. That pressure, over centuries, led to the scientific method.</p>
+  <div class="tw"><table class="t"><tr><th></th><th>The old, holistic way</th><th>The modern scientific method</th></tr>
+  <tr><td>What it is good at</td><td>Relating many pieces of information to one another, and keeping one coherent worldview</td><td>Letting us communicate with people we might naturally disagree with, because the findings do not depend on who found them</td></tr>
+  <tr><td>What it costs</td><td>It is hard to share with someone whose worldview is different. The ancient world would have struggled with that</td><td>Its findings are often not easy to relate to each other, and they can conflict with a worldview</td></tr></table></div>
+ </div>
+ <div class="card"><h2>The scientific method</h2>
+  <p><b>Its purpose is to remove bias.</b> People stay biased; the method protects the findings from the people.</p>
+  <div class="chips" style="pointer-events:none"><span class="chip">Observe &amp; question</span><span class="chip">Research</span><span class="chip">Hypothesis</span><span class="chip">Run experiment</span><span class="chip">Analyze experiment</span><span class="chip">Redo hypothesis or conclude</span><span class="chip">Peer review</span></div>
+  <div class="dir">Say what each one means before you tap it.</div>
+  <div class="fgrid" id="flash"></div>
+ </div>
+ <div class="card"><h2>Data tools</h2>
+  <div class="dir">Press the button for new numbers and check yourself before reading the answers.</div>
+  <div class="read" id="statbox"></div>
+  <p style="margin-top:10px"><button class="btn alt" id="statbtn">New numbers</button></p>
+  <p><b>Percent error</b> = |measured − accepted| ÷ accepted × 100. Under 10% supports the hypothesis. “Human error” is never a source of error: name the actual thing.</p>
+ </div>
+</section>
+
+<!-- =============================== ASTRONOMY -->
+<section class="pane" id="pane-ast">
+ <div class="card"><h2>Two models of the sky</h2>
+  <div class="row"><div class="col" id="geo"></div><div class="col" id="helio"></div></div>
+  <table class="t"><tr><th></th><th>Earth-centered (Ptolemy)</th><th>Sun-centered (Copernicus)</th></tr>
+  <tr><td>Retrograde motion of Mars</td><td>Epicycles: a small circle riding on a big one</td><td>Earth, on a faster inner orbit, passes Mars</td></tr>
+  <tr><td>Accuracy</td><td>Good. That is why it lasted about 1,400 years</td><td>No better at first, because he kept circles. Simpler, not more accurate</td></tr></table>
+ </div>
+ <div class="card"><h2>Who did what</h2><div class="grid" id="people"></div></div>
+ <div class="card"><h2>Kepler: ellipses, and faster near the Sun</h2>
+  <div class="row"><div class="col"><canvas id="kep" width="360" height="210"></canvas></div>
+  <div class="col"><p><b>1st law:</b> orbits are ellipses with the Sun at one focus. The other focus is empty.</p>
+  <p><b>2nd law:</b> equal areas in equal times. The planet is fastest near the Sun and slowest far away.</p>
+  <p><b>The 8 arcminutes:</b> a small error Kepler refused to ignore, because Tycho’s data was better than that. Evidence beat 2,000 years of circles.</p>
+  <div class="read" id="kepread"></div></div></div>
+ </div>
+ <div class="card"><h2>What each observation actually showed</h2>
+  <table class="t"><tr><th>Observation</th><th>What it showed</th></tr>
+  <tr><td>Four moons orbiting Jupiter</td><td>Not everything orbits Earth. It does NOT prove Earth moves.</td></tr>
+  <tr><td>Full set of phases of Venus</td><td>Venus orbits the Sun. Ptolemy’s arrangement is impossible.</td></tr>
+  <tr><td>Craters on the Moon, spots on the Sun</td><td>The heavens are not perfect and unchanging.</td></tr>
+  <tr><td>Retrograde motion</td><td>Both models explain it, so it decides nothing.</td></tr>
+  <tr><td>Stellar parallax (1838)</td><td>Direct proof that Earth itself moves.</td></tr></table>
+  <p><b>Galileo was not right about everything.</b> His tide argument predicted one high tide a day (there are two), he kept perfect circles after Kepler, and Tycho’s hybrid model matched every telescope observation he made. Being right about a conclusion is not the same as having proved it.</p>
+  <p><b>A cautionary tale.</b> Galileo was a genius and he was right about the big question, but he was so sure of himself that he mocked better arguments and defended bad ones. Being arrogant while being correct can make a fool of even a total genius.</p>
+ </div>
+</section>
+
+<!-- =============================== MOTION -->
+<section class="pane" id="pane-mot">
+ <div class="card"><h2>Kinematics: the four equations</h2>
+  <p><b>Kinematics</b> is the study of how things move: distance, velocity, acceleration and time.</p>
+  <div class="eq"><span class="pill"><b>1.</b> v = d/t</span><span class="pill"><b>2.</b> a = Δv/t</span><span class="pill"><b>3.</b> d = v<sub>i</sub>t + ½at²</span><span class="pill"><b>4.</b> v<sub>f</sub>² − v<sub>i</sub>² = 2ad</span></div>
+  <table class="t"><tr><th>If the problem…</th><th>Use</th></tr>
+  <tr><td>has a constant speed</td><td>Equation 1</td></tr>
+  <tr><td>gives a time and asks for the final speed</td><td>Equation 2, rearranged: v<sub>f</sub> = v<sub>i</sub> + at</td></tr>
+  <tr><td>gives a time and asks how far</td><td>Equation 3</td></tr>
+  <tr><td>has no time in it anywhere</td><td>Equation 4, the timeless one</td></tr></table>
+  <p><b>These equations only work when the acceleration is constant.</b> And Equation 1, v = d/t, only applies when a = 0, which means the velocity is not changing.</p>
+  <p>Δ always means final minus initial. Free fall: a = 10 m/s² downward for every object, whatever its mass. At the top of a throw, v = 0.</p>
+ </div>
+ <div class="card"><h2>One motion, two graphs</h2>
+  <div class="dir">Move the sliders and watch both graphs change together. On the velocity–time graph the slope is the acceleration and the shaded area is the displacement. On the distance–time graph the slope is the velocity.</div>
+  <div class="row"><div class="col"><h3 style="margin-top:0">Velocity–time</h3><div id="vtfig"></div></div><div class="col"><h3 style="margin-top:0">Distance–time</h3><div id="dtfig"></div></div></div>
+  <div class="row" style="margin-top:8px"><div class="col"><label class="sl">Starting velocity: <span id="viv"></span> m/s<input type="range" id="vi" min="0" max="20" step="1" value="6"></label>
+   <label class="sl">Acceleration: <span id="av"></span> m/s²<input type="range" id="acc" min="-4" max="4" step="0.5" value="2"></label></div>
+   <div class="col"><div class="read" id="vtread"></div></div></div>
+  <table class="t"><tr><th></th><th>Distance–time graph</th><th>Velocity–time graph</th></tr>
+  <tr><td>Flat line</td><td>at rest</td><td>constant velocity</td></tr>
+  <tr><td>Straight sloped line</td><td>constant velocity (steeper = faster)</td><td>constant acceleration</td></tr>
+  <tr><td>Slope gives</td><td>velocity</td><td>acceleration</td></tr>
+  <tr><td>Curved line</td><td>the velocity is changing (accelerating)</td><td>the acceleration is changing (not in this course)</td></tr>
+  <tr><td>Area under it gives</td><td>—</td><td>displacement</td></tr></table>
+ </div>
+ <div class="card"><h2>Worked example: the Christmas squirrel</h2>
+  <div class="scen">A flying Christmas squirrel leaps off a rooftop, already moving, to catch Santa’s sleigh. He accelerates at 2 m/s² for 4 s and covers 40 m in that time. How fast was he going at the moment he leaped?</div>
+  <div class="dir">Decide what you would do next, then tap the button to see if you were right.</div>
+  <div id="kinsteps"></div>
+ </div>
+</section>
+
+<!-- =============================== FORCES -->
+<section class="pane" id="pane-for">
+ <div class="card"><h2>Newton’s three laws</h2>
+  <div class="eq"><span class="pill">F<sub>net</sub> = ma</span><span class="pill">W = mg</span><span class="pill">friction = μ × normal force</span><span class="pill">g = 10 m/s²</span></div>
+  <div class="grid">
+   <div class="mini"><b>1st: inertia</b><br>An object keeps doing what it is doing unless an unbalanced force acts. More mass, more inertia. A passenger slides when the car turns.</div>
+   <div class="mini"><b>2nd: F<sub>net</sub> = ma</b><br>Same force, more mass, less acceleration. Always use the NET force.</div>
+   <div class="mini"><b>3rd: pairs</b><br>Two objects push on each other, equal and opposite. The pair never cancels because the forces act on two different objects.</div>
+   <div class="mini"><b>Balanced forces</b><br>Net force zero, so motion does not change: at rest, or constant velocity. Moving is not the test. Changing is.</div>
+   <div class="mini"><b>Mass vs weight</b><br>Mass is the amount of matter (kg) and never changes. Weight is the force of gravity on it (N) and depends on where you are.</div>
+   <div class="mini"><b>Friction</b><br>Acts opposite the motion. Depends on the surfaces and how hard they press, not on area. Starting a box takes more than keeping it sliding.</div>
+  </div>
+ </div>
+ <div class="card"><h2>Free-body diagrams</h2>
+  <div class="dir">Pick a situation and <b>draw the free-body diagram on paper first</b>. Then tap Check to compare. Arrow length shows the size of the force. Motion is never drawn as an arrow.</div>
+  <div class="chips" id="fbdchips"></div>
+  <div class="row"><div class="col" id="fbdfig"></div><div class="col"><div class="detail" id="fbdcap"></div><p style="margin-top:10px"><button class="btn gold" id="fbdchk">I drew it. Check my diagram</button></p></div></div>
+ </div>
+ <div class="card"><h2>Net force and acceleration</h2>
+  <div class="row"><div class="col">
+   <label class="sl">Push: <span id="fpv"></span> N<input type="range" id="fp" min="0" max="100" step="5" value="60"></label>
+   <label class="sl">Friction: <span id="ffv"></span> N<input type="range" id="ff" min="0" max="60" step="5" value="20"></label>
+   <label class="sl">Mass: <span id="fmv"></span> kg<input type="range" id="fm" min="2" max="20" step="1" value="8"></label></div>
+   <div class="col"><div class="read" id="fread"></div></div></div>
+ </div>
+</section>
+
+<!-- =============================== ENERGY -->
+<section class="pane" id="pane-ene">
+ <div class="card"><h2>Forms of energy</h2>
+  <div class="eq"><span class="pill">GPE = mgh</span><span class="pill">KE = ½mv²</span><span class="pill">efficiency = energy out ÷ energy in × 100</span><span class="pill">g = 10 m/s²</span></div>
+  <div class="grid">
+   <div class="mini"><b>Kinetic</b><br>Energy of motion. A rolling car.</div><div class="mini"><b>Gravitational potential</b><br>Stored by height. A book on a shelf.</div>
+   <div class="mini"><b>Elastic potential</b><br>Stored by stretching or squashing. A drawn bow.</div><div class="mini"><b>Chemical potential</b><br>Stored in bonds. Food, fuel, batteries.</div>
+   <div class="mini"><b>Thermal</b><br>The kinetic plus potential energy of the particles.</div><div class="mini"><b>Radiant</b><br>Carried by light. Sunlight crossing space.</div>
+  </div>
+  <p style="margin-top:10px"><b>Mechanical energy</b> is the kinetic plus potential energy of the object itself. Speed is squared in KE, so double the speed means four times the energy.</p>
+ </div>
+ <div class="card"><h2>Conservation of energy: drop the ball</h2>
+  <div class="dir">A 2 kg ball falls from 5 m. Drag the slider. The total never changes; only the form does.</div>
+  <div class="eq"><span class="pill">total energy at the start = total energy later</span><span class="pill">GPE<sub>1</sub> + KE<sub>1</sub> = GPE<sub>2</sub> + KE<sub>2</sub></span><span class="pill">mgh<sub>1</sub> + ½mv<sub>1</sub>² = mgh<sub>2</sub> + ½mv<sub>2</sub>²</span></div>
+  <div class="row"><div class="col" id="dropfig"></div><div class="col"><label class="sl">How far it has fallen<input type="range" id="drop" min="0" max="100" value="0"></label><div class="read" id="dropread"></div>
+  </div></div>
+  <div class="eqlive" id="dropeq"></div>
+  <p style="margin-top:9px;font-size:14px">The mass cancels out of mgh = ½mv², so a heavier ball from the same height lands at the same speed.</p>
+ </div>
+ <div class="card"><h2>Efficiency</h2>
+  <div class="eq"><span class="pill">efficiency = (useful energy out ÷ energy in) × 100</span><span class="pill">energy in = useful energy out + wasted energy</span></div>
+  <div class="row"><div class="col"><label class="sl">Efficiency: <span id="efv"></span>%<input type="range" id="ef" min="5" max="95" step="5" value="35"></label><div id="effig"></div></div>
+  <div class="col"><div class="read" id="efread"></div><p style="margin-top:9px;font-size:14px">No real device reaches 100%. The “lost” energy is not destroyed: it becomes thermal energy through friction and resistance.</p></div></div>
+ </div>
+ <div class="card"><h2>Where electricity comes from</h2>
+  <div class="tw"><table class="t"><tr><th>Source</th><th>Energy chain</th><th>Biggest limitation</th><th>How it harms the environment</th></tr>
+  <tr><td>Coal</td><td>chemical → thermal → kinetic → electrical</td><td>The dirtiest source</td><td>Releases the most carbon dioxide per unit of energy, plus soot, mercury and sulfur. Mining scars the land.</td></tr>
+  <tr><td>Natural gas</td><td>chemical → thermal → kinetic → electrical</td><td>Still a fossil fuel</td><td>About half the carbon dioxide of coal, but wells and pipes leak methane, and fracking uses large amounts of water and chemicals.</td></tr>
+  <tr><td>Nuclear</td><td>nuclear → thermal → kinetic → electrical</td><td>Waste storage; public fear after a few serious accidents</td><td>Radioactive waste stays dangerous for thousands of years. Uranium has to be mined.</td></tr>
+  <tr><td>Hydroelectric</td><td>gravitational potential → kinetic → electrical</td><td>Needs a big river; good sites are mostly used</td><td>The dam floods the valley behind it, destroys habitat and blocks fish from migrating.</td></tr>
+  <tr><td>Wind</td><td>kinetic → kinetic → electrical</td><td>Output rises and falls and nobody controls it</td><td>Turbines kill birds and bats, take mining and energy to build, and the blades are hard to recycle.</td></tr>
+  <tr><td>Solar panel</td><td>radiant → electrical</td><td>Nothing at night; gone by the evening peak</td><td>Making panels takes mining, energy and some toxic materials. Solar farms cover large areas of land, and old panels must be disposed of.</td></tr>
+  <tr><td>Geothermal</td><td>thermal → kinetic → electrical</td><td>Only works in a few places</td><td>Drilling can release underground gases and trigger small earthquakes.</td></tr></table></div>
+  <p>Almost every chain ends kinetic → electrical: a turbine spinning a generator. Any chain with a heat step throws most of its energy away. Seven of the nine class sources trace back to the Sun; nuclear and geothermal do not. Every single source came back with a real limitation, and every single one harms the environment in some way. The argument is about which trade you are willing to make.</p>
+ </div>
+</section>
+
+<!-- =============================== MOMENTUM -->
+<section class="pane" id="pane-mom">
+ <div class="card"><h2>Momentum</h2>
+  <div class="eq"><span class="pill">p = mv</span><span class="pill">total p before = total p after</span><span class="pill">KE = ½mv²</span></div>
+  <p>Units: kg·m/s. Momentum is a vector, so right is positive and left is negative. Anything at rest has zero momentum, however massive.</p>
+  <table class="t"><tr><th>Kind of collision</th><th>Momentum</th><th>Kinetic energy</th><th>How to tell</th></tr>
+  <tr><td>Elastic</td><td>conserved</td><td>conserved</td><td>KE after = KE before</td></tr>
+  <tr><td>Inelastic</td><td>conserved</td><td>some lost</td><td>they separate, KE after is less</td></tr>
+  <tr><td>Perfectly inelastic</td><td>conserved</td><td>most lost</td><td>they stick together</td></tr></table>
+  <p>The missing kinetic energy becomes thermal energy, sound and bent material. Real objects never manage a perfectly elastic collision: the click you hear is energy leaving.</p>
+ </div>
+ <div class="card"><h2>Watch the three kinds</h2>
+  <div class="dir">Same carts every time: 2 kg at +4 m/s hits 2 kg at rest. Only the kind of collision changes.</div>
+  <div class="chips" id="colchips"></div>
+  <canvas id="col" width="720" height="170" style="width:100%;border:1px solid var(--line);border-radius:10px;background:#fbfcfc"></canvas>
+  <div class="read" id="colread" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><h2>Worked example: fruitcake versus snowman</h2>
+  <div class="scen">On a frozen pond, a 3 kg fruitcake slides right at 6 m/s and a 2 kg snowman head slides left at 4 m/s. They collide head-on and stick together. Find their velocity afterwards.</div>
+  <div class="dir">Decide what you would do next, then tap the button to see if you were right.</div>
+  <div id="momsteps"></div>
+ </div>
+</section>
+
+<!-- =============================== PRACTICE -->
+<section class="pane" id="pane-prac"><div id="prac"></div></section>
+</main>
+<script>
+/* ============================================================ helpers */
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(p=>p[1]);
+const fmt=x=>{const r=Math.round(x*100)/100;return (Object.is(r,-0)?0:r).toLocaleString('en-US',{maximumFractionDigits:2}).replace('-','−');};
+const sg=x=>(x>0?'+':'')+fmt(x);
+const FACE=s=>`<svg width="${s}" height="${s}" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#f6ead2" stroke="#c8952d" stroke-width="3"/><path d="M9 17 Q23 4 37 17" fill="none" stroke="#55636f" stroke-width="3"/><path d="M12 18.5 Q16 16 20 18.5" fill="none" stroke="#22303e" stroke-width="1.8" stroke-linecap="round"/><path d="M26 18.5 Q30 16 34 18.5" fill="none" stroke="#22303e" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="23" r="2.4" fill="#22303e"/><circle cx="30" cy="23" r="2.4" fill="#22303e"/><path d="M15 31 Q23 38 31 31" fill="none" stroke="#22303e" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+$('bface').innerHTML=FACE(46);$('knob').innerHTML=FACE(28);
+
+/* ============================================================ Mr. Murray */
+const QUIPS=["Mr. Murray nods slowly.","Mr. Murray looms over your studying, and nods in approval.","Mr. Murray is pretending not to be impressed.","Somewhere, Mr. Murray just felt that.","Mr. Murray wrote “finally” on a sticky note.","Mr. Murray approves. Do not let it go to your head.","Mr. Murray saw that. Carry on.","Units AND the right answer? Mr. Murray may need to sit down.","Mr. Murray is nodding so hard his coffee spilled."];
+const NUDGES=["Mr. Murray has seen worse. Read the explanation and keep going.","Mr. Murray says: that one is on the midterm. Read why.","Mr. Murray raises one eyebrow. Just one.","Close does not count, except in horseshoes. Read the fix.","Mr. Murray believes in you slightly more than this answer suggests."];
+const FACTS=["Fun fact: Mr. Murray has never successfully grown an onion.","Fun fact: Mr. Murray’s vertical is a full 0.5 inches!","Fun fact: Mr. Murray’s favorite vegetable is ribeye.","Fun fact: Mr. Murray once lost an argument with a stapler.","Fun fact: Mr. Murray has been “almost done grading” since 2019.","Fun fact: Mr. Murray’s top speed has never been measured. The stopwatch got bored.","Fun fact: Mr. Murray believes the best simple machine is the couch.","Fun fact: Mr. Murray can recite all four kinematics equations but not where he parked.","Fun fact: Mr. Murray once tried to conserve momentum by not getting up.","Fun fact: Mr. Murray takes “human error” as a personal insult.","Fun fact: before 8 a.m., Mr. Murray’s coffee has more potential energy than he does.","Fun fact: Mr. Murray’s marble collection is strictly for science. Strictly.","Fun fact: Mr. Murray waves back at people who were waving at someone else.","Fun fact: Mr. Murray has an inertia that is strongest on Mondays.","Fun fact: Mr. Murray once graded a napkin by accident. It got a B."];
+let factBag=[],bubT=0;
+function fact(){if(!factBag.length)factBag=shuffle(FACTS.slice());return factBag.pop();}
+function say(t,ms){$('bubble').style.top=Math.max(8,$('bar').getBoundingClientRect().bottom+8)+'px';$('btext').textContent=t;$('bubble').classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>$('bubble').classList.remove('on'),ms||6000);}
+
+/* ============================================================ tabs */
+const TABS=[['sci','Science'],['ast','Astronomers'],['mot','Motion'],['for','Forces'],['ene','Energy'],['mom','Momentum'],['prac','Practice']];
+let curTab='sci';
+TABS.forEach(([id,name])=>{const b=document.createElement('button');b.className='tab'+(id==='prac'?' prac':'');b.id='tab-'+id;b.textContent=name;b.onclick=()=>go(id);$('tabs').appendChild(b);});
+function go(id){curTab=id;TABS.forEach(([t])=>{$('tab-'+t).classList.toggle('on',t===id);$('pane-'+t).classList.toggle('on',t===id);});window.scrollTo({top:0});
+  if(id==='ast')kepStart(); if(id==='mom')colDraw();}
+
+/* ============================================================ SCIENCE visuals */
+const TL=[["One basket","The ancient way: gods, kings, family, farming and meaning all woven into ONE web of explanation. Everything explains everything else."],
+ ["Democritus","He divides ideas, and matter, into pieces until he reaches the smallest undividable piece: atomos. Dividing things up becomes a method."],
+ ["The Crusades","Cultures meet, compare, and begin to separate ideas from worldviews."],
+ ["The Five Changes","The printing press, guilds, limited kings, and faster travel spread knowledge and protect the people who find it."],
+ ["Alchemy","A very early modern science: testing specific things for specific, repeatable results. Chemistry and physics grow out of it."],
+ ["The method","The scientific method: a full system built to remove bias. It is only about 400 to 500 years old."]];
+(function(){let h='<div class="chips">';TL.forEach((t,i)=>h+=`<button class="chip" data-i="${i}">${i+1}. ${t[0]}</button>`);$('tl').innerHTML=h+'</div>';
+ $('tl').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('tl').querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');$('tldetail').innerHTML='<b>'+TL[c.dataset.i][0]+'.</b> '+TL[c.dataset.i][1];});})();
+const FLASH=[["Hypothesis","IF (what you change) / THEN (what you predict you will measure) / BECAUSE (your reason). No reason, no hypothesis."],
+ ["Independent variable","What “I,” the scientist, choose to change, one at a time."],["Dependent variable","What responds. The thing you measure."],
+ ["Constants","Conditions kept the same in every trial."],["Control","The untouched comparison group. Not the same thing as constants."],
+ ["Limits of science","It cannot answer “should,” meaning or beauty. It handles the observable and repeatable, and it is always provisional \u2014 which is what makes it hard to fashion a worldview from."],
+ ["Purpose of the method","To remove bias: protecting the findings from the biased people doing the finding."],["Peer review","Other scientists check the work and try to repeat it. A result nobody else can repeat does not count."]];
+$('flash').innerHTML=FLASH.map(c=>`<div class="flash"><div class="finner"><div class="fface ffront">${c[0]}</div><div class="fface fback">${c[1]}</div></div></div>`).join('');
+$('flash').querySelectorAll('.flash').forEach(f=>f.onclick=()=>f.classList.toggle('flip'));
+/* click-through worked solutions */
+function stepper(id,steps,doneMsg){const box=$(id);let n=0;box.innerHTML='<div class="steps"></div><p style="margin-top:6px"><button class="btn gold">Show step 1</button> <button class="btn alt" style="display:none">Start over</button></p>';
+ const list=box.querySelector('.steps'),[nx,rs]=box.querySelectorAll('button');
+ nx.onclick=()=>{const st=steps[n];const d=document.createElement('div');d.className='stepc';d.innerHTML=`<span class="sn">Step ${n+1}: ${st[0]}</span><span class="alg">${st[1]}</span>`;list.appendChild(d);n++;
+  rs.style.display='';if(n<steps.length)nx.textContent='Show step '+(n+1);else{nx.style.display='none';const e=document.createElement('div');e.className='detail';e.innerHTML=doneMsg;list.appendChild(e);}};
+ rs.onclick=()=>stepper(id,steps,doneMsg);}
+function dataset(){const base=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4);const d=base.concat([base[0]]);let s=d.reduce((a,b)=>a+b,0);
+  while(s%5!==0){const i=R(1,3);if(d[i]<12&&!d.includes(d[i]+1)){d[i]++;s++;}else{d[i]+=5-(s%5);s=d.reduce((a,b)=>a+b,0);} if(new Set(d).size<4){return dataset();}}
+  const sorted=d.slice().sort((a,b)=>a-b);const counts={};d.forEach(x=>counts[x]=(counts[x]||0)+1);const modes=Object.keys(counts).filter(k=>counts[k]>1);
+  if(modes.length!==1)return dataset();
+  return {d:shuffle(d),sorted,mean:s/5,median:sorted[2],mode:+modes[0],range:sorted[4]-sorted[0]};}
+function statShow(){const s=dataset();$('statbox').innerHTML=`Data: <b>${s.d.join(' &nbsp; ')}</b><br>Sorted: ${s.sorted.join(', ')}<br><b>Mean</b> (add, then divide by how many) = ${fmt(s.mean)} &nbsp;·&nbsp; <b>Median</b> (middle when sorted) = ${s.median} &nbsp;·&nbsp; <b>Mode</b> (most frequent) = ${s.mode} &nbsp;·&nbsp; <b>Range</b> (max − min) = ${s.range}`;}
+$('statbtn').onclick=statShow;statShow();
+
+/* ============================================================ ASTRONOMY visuals */
+$('geo').innerHTML=`<svg viewBox="0 0 300 220" width="300"><text x="150" y="16" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F4E79">Earth-centered</text>
+ <circle cx="150" cy="120" r="84" fill="none" stroke="#b9b09a" stroke-dasharray="4 4"/><circle cx="150" cy="120" r="46" fill="none" stroke="#b9b09a" stroke-dasharray="4 4"/>
+ <circle cx="150" cy="120" r="11" fill="#1f6f93"/><text x="150" y="146" text-anchor="middle" font-size="11">Earth (still)</text>
+ <circle cx="196" cy="120" r="8" fill="#c8952d"/><text x="196" y="108" text-anchor="middle" font-size="11">Sun</text>
+ <circle cx="209" cy="61" r="20" fill="none" stroke="#b3392e"/><circle cx="226" cy="50" r="6" fill="#b3392e"/><text x="246" y="40" text-anchor="middle" font-size="11">Mars</text><text x="222" y="94" text-anchor="middle" font-size="10" fill="#b3392e">epicycle</text></svg>`;
+$('helio').innerHTML=`<svg viewBox="0 0 300 220" width="300"><text x="150" y="16" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F4E79">Sun-centered</text>
+ <circle cx="150" cy="120" r="84" fill="none" stroke="#b9b09a" stroke-dasharray="4 4"/><circle cx="150" cy="120" r="50" fill="none" stroke="#b9b09a" stroke-dasharray="4 4"/>
+ <circle cx="150" cy="120" r="13" fill="#c8952d"/><text x="150" y="150" text-anchor="middle" font-size="11">Sun</text>
+ <circle cx="167" cy="73" r="8" fill="#1f6f93"/><text x="150" y="66" text-anchor="end" font-size="11">Earth</text>
+ <circle cx="229" cy="91" r="6" fill="#b3392e"/><text x="240" y="95" font-size="11">Mars</text>
+ <text x="150" y="214" text-anchor="middle" font-size="10.5" fill="#55636f">Earth is on the faster inner orbit, so it passes Mars</text></svg>`;
+const PEOPLE=[["Aristotle","Argued Earth must be central and still, and the heavens perfect, so celestial motion must be circular."],["Ptolemy","Built the working Earth-centered model (about 150 AD) using deferents and epicycles."],["Copernicus","Proposed the Sun-centered arrangement (1543). Kept circles, so it was simpler but not more accurate."],["Tycho Brahe","Spent about 30 years making the most precise naked-eye measurements of planet positions ever taken."],["Kepler","Used Tycho’s data to replace circles with ellipses; planets sweep equal areas in equal times."],["Galileo","First astronomical telescope: moons of Jupiter, phases of Venus, craters on the Moon, sunspots."],["Newton","Explained WHY orbits are ellipses: gravitation plus the laws of motion (1687)."]];
+$('people').innerHTML=PEOPLE.map(p=>`<div class="mini"><b>${p[0]}</b><br>${p[1]}</div>`).join('');
+let kepOn=false,kepM=0;
+function kepStart(){if(kepOn)return;kepOn=true;const cv=$('kep'),c=cv.getContext('2d'),a=140,e=0.6,b=a*Math.sqrt(1-e*e),cx=186,cy=105,sx=cx-a*e;let last=performance.now();
+ const f=now=>{if(curTab!=='ast'){kepOn=false;return;}const dt=Math.min(.05,(now-last)/1000);last=now;kepM+=dt*0.9;
+  let E=kepM;for(let i=0;i<6;i++)E=E-(E-e*Math.sin(E)-kepM)/(1-e*Math.cos(E));
+  const x=cx-a*Math.cos(E),y=cy+b*Math.sin(E),r=Math.hypot(x-sx,y-cy),sp=Math.sqrt(2/r-1/a);
+  c.clearRect(0,0,360,210);c.strokeStyle='#b9b09a';c.lineWidth=1.5;c.beginPath();c.ellipse(cx,cy,a,b,0,0,7);c.stroke();
+  c.strokeStyle='#e0d6bd';c.beginPath();c.moveTo(sx,cy);c.lineTo(x,y);c.stroke();
+  c.fillStyle='#c8952d';c.beginPath();c.arc(sx,cy,11,0,7);c.fill();c.fillStyle='#b9b09a';c.beginPath();c.arc(cx+a*e,cy,3,0,7);c.fill();
+  c.fillStyle='#1f6f93';c.beginPath();c.arc(x,y,7,0,7);c.fill();
+  c.fillStyle='#55636f';c.font='11px sans-serif';c.fillText('Sun',sx-9,cy+26);c.fillText('empty focus',cx+a*e-28,cy+18);
+  const rel=sp/Math.sqrt(2/(a*(1-e))-1/a);$('kepread').innerHTML='Planet speed right now: <b>'+Math.round(rel*100)+'%</b> of its top speed. '+(r<a*0.7?'Close to the Sun: fast.':r>a*1.3?'Far from the Sun: slow.':'');
+  requestAnimationFrame(f);};requestAnimationFrame(f);}
+
+/* ============================================================ MOTION visuals */
+function vtSvg(vi,vf,T,w,shade){const W=w||330,H=200,L=42,B=30,Tp=14,Rg=14,pw=W-L-Rg,ph=H-Tp-B;const vmax=Math.max(5,Math.ceil(Math.max(vi,vf)/5)*5);
+ const X=t=>L+t/T*pw,Y=v=>Tp+ph-v/vmax*ph;let g='';
+ for(let v=0;v<=vmax;v+=vmax>20?10:5)g+=`<line x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}" stroke="#e3ded2"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11">${v}</text>`;
+ for(let t=0;t<=T;t++)g+=`<line x1="${X(t)}" y1="${Tp}" x2="${X(t)}" y2="${Tp+ph}" stroke="#e3ded2"/><text x="${X(t)}" y="${H-12}" text-anchor="middle" font-size="11">${t}</text>`;
+ const sh=shade?`<polygon points="${X(0)},${Y(0)} ${X(0)},${Y(vi)} ${X(T)},${Y(vf)} ${X(T)},${Y(0)}" fill="#c8952d" opacity=".22"/>`:'';
+ return `<svg viewBox="0 0 ${W} ${H}" width="${W}">${g}${sh}<line x1="${L}" y1="${Tp}" x2="${L}" y2="${Tp+ph}" stroke="#22303e" stroke-width="2"/><line x1="${L}" y1="${Tp+ph}" x2="${L+pw}" y2="${Tp+ph}" stroke="#22303e" stroke-width="2"/>
+ <line x1="${X(0)}" y1="${Y(vi)}" x2="${X(T)}" y2="${Y(vf)}" stroke="#7a2e2a" stroke-width="3"/><circle cx="${X(0)}" cy="${Y(vi)}" r="4" fill="#7a2e2a"/><circle cx="${X(T)}" cy="${Y(vf)}" r="4" fill="#7a2e2a"/>
+ <text x="${L+pw/2}" y="${H-1}" text-anchor="middle" font-size="11">time (s)</text><text x="11" y="${Tp+ph/2}" font-size="11" text-anchor="middle" transform="rotate(-90 11 ${Tp+ph/2})">v (m/s)</text></svg>`;}
+function dtSvg(vi,a,T){const W=330,H=200,L=46,B=30,Tp=14,Rg=14,pw=W-L-Rg,ph=H-Tp-B;const d=t=>vi*t+0.5*a*t*t,dT=d(T);const step=dT<=25?5:dT<=50?10:dT<=100?20:dT<=160?40:50;const dmax=Math.max(step,Math.ceil(dT/step)*step);
+ const X=t=>L+t/T*pw,Y=v=>Tp+ph-v/dmax*ph;let g='';
+ for(let v=0;v<=dmax;v+=step)g+=`<line x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}" stroke="#e3ded2"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11">${v}</text>`;
+ for(let t=0;t<=T;t++)g+=`<line x1="${X(t)}" y1="${Tp}" x2="${X(t)}" y2="${Tp+ph}" stroke="#e3ded2"/><text x="${X(t)}" y="${H-12}" text-anchor="middle" font-size="11">${t}</text>`;
+ let pts='';for(let i=0;i<=40;i++){const t=T*i/40;pts+=X(t).toFixed(1)+','+Y(d(t)).toFixed(1)+' ';}
+ return `<svg viewBox="0 0 ${W} ${H}" width="${W}">${g}<line x1="${L}" y1="${Tp}" x2="${L}" y2="${Tp+ph}" stroke="#22303e" stroke-width="2"/><line x1="${L}" y1="${Tp+ph}" x2="${L+pw}" y2="${Tp+ph}" stroke="#22303e" stroke-width="2"/>
+ <polyline points="${pts}" fill="none" stroke="#1f6f93" stroke-width="3"/><circle cx="${X(T)}" cy="${Y(dT)}" r="4" fill="#1f6f93"/>
+ <text x="${L+pw/2}" y="${H-1}" text-anchor="middle" font-size="11">time (s)</text><text x="11" y="${Tp+ph/2}" font-size="11" text-anchor="middle" transform="rotate(-90 11 ${Tp+ph/2})">d (m)</text></svg>`;}
+function vtShow(){const vi=+$('vi').value;const amin=-Math.floor(vi/5*2)/2;$('acc').min=Math.max(-4,amin);if(+$('acc').value<+$('acc').min)$('acc').value=$('acc').min;
+ const a=+$('acc').value,T=5,vf=vi+a*T;$('viv').textContent=vi;$('av').textContent=sg(a);$('vtfig').innerHTML=vtSvg(vi,vf,T,330,true);$('dtfig').innerHTML=dtSvg(vi,a,T);
+ const rect=Math.min(vi,vf)*T,tri=0.5*Math.abs(vf-vi)*T;
+ $('vtread').innerHTML=`<b>Slope</b> = (${fmt(vf)} − ${vi}) ÷ 5 = <b>${sg(a)} m/s²</b> (the acceleration)<br><b>Final velocity</b> = ${vi} + (${fmt(a)})(5) = <b>${fmt(vf)} m/s</b><br><b>Area</b> = rectangle ${fmt(rect)} + triangle ${fmt(tri)} = <b>${fmt(rect+tri)} m</b> (the displacement)<br>Equation 3 agrees: (${vi})(5) + ½(${fmt(a)})(5)² = ${fmt(vi*T+0.5*a*T*T)} m<br><b>Distance–time graph:</b> `+(a===0?'a straight line, because the velocity is constant. This is the only case where v = d/t works.':a>0?'it curves upward and gets steeper, because the object is speeding up.':'it flattens out, because the object is slowing down.');}
+$('vi').oninput=vtShow;$('acc').oninput=vtShow;vtShow();
+const SQ=`<svg viewBox="0 0 520 150" width="520"><rect x="0" y="92" width="120" height="58" fill="#b9b09a"/><polygon points="0,92 60,62 120,92" fill="#8a6a1f"/>
+ <ellipse cx="150" cy="58" rx="20" ry="11" fill="#8a5a2b"/><circle cx="170" cy="52" r="8" fill="#8a5a2b"/><path d="M131 58 q-22 -22 -4 -34" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/><polygon points="165,45 177,45 172,30" fill="#b3392e"/><circle cx="172" cy="29" r="3" fill="#fff" stroke="#b3392e"/>
+ <line x1="196" y1="56" x2="262" y2="56" stroke="#7a2e2a" stroke-width="3"/><polygon points="262,50 276,56 262,62" fill="#7a2e2a"/><text x="198" y="46" font-size="12" font-weight="bold" fill="#7a2e2a">a = 2 m/s²</text>
+ <text x="150" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F4E79">v&#7522; = ?</text>
+ <rect x="420" y="44" width="70" height="26" rx="8" fill="#b3392e"/><path d="M414 74 h84" stroke="#55636f" stroke-width="3"/><text x="455" y="36" text-anchor="middle" font-size="11">sleigh</text>
+ <line x1="150" y1="112" x2="455" y2="112" stroke="#22303e"/><line x1="150" y1="104" x2="150" y2="120" stroke="#22303e"/><line x1="455" y1="104" x2="455" y2="120" stroke="#22303e"/><text x="302" y="132" text-anchor="middle" font-size="12" font-weight="bold">d = 40 m, in t = 4 s</text></svg>`;
+stepper('kinsteps',[
+ ["Draw a diagram",SQ+"<br>Sketch the motion and write every number on it. Mark the unknown with a question mark."],
+ ["List the givens and the find","<b>Given:</b> d = 40 m &nbsp;·&nbsp; a = 2 m/s² &nbsp;·&nbsp; t = 4 s &nbsp;&nbsp; <b>Find:</b> v<sub>i</sub> &nbsp;&nbsp; <b>Not involved:</b> v<sub>f</sub>"],
+ ["Choose the equation","We have a time and a distance, and v<sub>f</sub> is nowhere in the problem. That is Equation 3. (Equation 1 is out: he is accelerating, so a is not 0.)"],
+ ["Write the equation","d = v<sub>i</sub>t + ½at²"],
+ ["Rearrange for the unknown","Subtract ½at² from both sides: &nbsp; d − ½at² = v<sub>i</sub>t<br>Divide both sides by t: &nbsp; v<sub>i</sub> = (d − ½at²) ÷ t"],
+ ["Substitute with units","v<sub>i</sub> = (40 m − ½(2 m/s²)(4 s)²) ÷ 4 s"],
+ ["Solve","½(2)(16) = 16 m, so v<sub>i</sub> = (40 m − 16 m) ÷ 4 s = 24 m ÷ 4 s = <b>6 m/s</b>"],
+ ["Check it","Put 6 m/s back in: (6)(4) + ½(2)(4)² = 24 + 16 = 40 m. It matches, and 6 m/s is a believable speed for a squirrel with a mission."]],
+ "<b>That is the whole routine:</b> diagram, givens, choose, write, rearrange, substitute, solve, check. Every kinematics problem on the midterm follows it.");
+
+/* ============================================================ FORCES visuals */
+const FBD=[["Book at rest on a table","Two arrows only: weight down, normal force up, equal in length because the book is not accelerating.",[['down',60,'weight'],['up',60,'normal']]],
+ ["Crate pushed at steady speed","Four arrows. Each opposing pair is equal, because steady speed means the net force is zero.",[['down',55,'weight'],['up',55,'normal'],['right',50,'push'],['left',50,'friction']]],
+ ["Crate sliding and slowing, nothing pushing","Friction is the only horizontal force. There is no forward arrow: motion is not a force.",[['down',55,'weight'],['up',55,'normal'],['left',45,'friction']]],
+ ["Skydiver still speeding up","Weight is longer than air resistance, so the net force is downward and she speeds up.",[['down',70,'weight'],['up',34,'air resistance']]],
+ ["Skydiver at terminal velocity","Air resistance has grown to equal her weight. Balanced forces, constant velocity.",[['down',64,'weight'],['up',64,'air resistance']]],
+ ["Lamp hanging from a cord","Tension up, weight down, equal in length. No third arrow.",[['down',58,'weight'],['up',58,'tension']]]];
+let fbdI=0;
+function fbdShow(i,reveal){fbdI=i;const f=FBD[i],cx=160,cy=115;let sv='';
+ if(reveal)f[2].forEach(([d,len,lab])=>{const dx=d==='left'?-1:d==='right'?1:0,dy=d==='up'?-1:d==='down'?1:0;const x1=cx+dx*26,y1=cy+dy*22,x2=x1+dx*len,y2=y1+dy*len;
+  sv+=`<line x1="${x1}" y1="${y1}" x2="${x2-dx*8}" y2="${y2-dy*8}" stroke="#7a2e2a" stroke-width="4"/><polygon points="${x2},${y2} ${x2-dx*11-dy*6},${y2-dy*11-dx*6} ${x2-dx*11+dy*6},${y2-dy*11+dx*6}" fill="#7a2e2a"/>
+  <text x="${x2+dx*6+(dy?10:0)}" y="${y2+(dy?dy*2:-8)+(dy>0?10:0)}" font-size="12" text-anchor="${dx<0?'end':'start'}" fill="#22303e">${lab}</text>`;});
+ else sv=`<text x="${cx}" y="46" text-anchor="middle" font-size="13" fill="#55636f">Draw your arrows on paper,</text><text x="${cx}" y="64" text-anchor="middle" font-size="13" fill="#55636f">then tap Check.</text>`;
+ $('fbdfig').innerHTML=`<svg viewBox="0 0 320 230" width="320"><rect x="${cx-26}" y="${cy-22}" width="52" height="44" rx="5" fill="#1F4E79"/>${sv}</svg>`;
+ $('fbdcap').innerHTML='<b>'+f[0]+'.</b> '+(reveal?f[1]:'How many arrows? Which way does each point? Which ones are equal in length?');
+ $('fbdchk').style.display=reveal?'none':'';$('fbdchips').querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));}
+$('fbdchips').innerHTML=FBD.map((f,i)=>`<button class="chip" data-i="${i}">${f[0]}</button>`).join('');
+$('fbdchips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>fbdShow(+c.dataset.i,false));$('fbdchk').onclick=()=>fbdShow(fbdI,true);fbdShow(0,false);
+function fShow(){const p=+$('fp').value,f=Math.min(+$('ff').value,p),m=+$('fm').value;$('fpv').textContent=p;$('ffv').textContent=+$('ff').value;$('fmv').textContent=m;const net=p-f;
+ $('fread').innerHTML=`<b>Net force</b> = ${p} N − ${f} N = <b>${net} N</b><br><b>Acceleration</b> = F<sub>net</sub> ÷ m = ${net} ÷ ${m} = <b>${fmt(net/m)} m/s²</b><br><b>Weight</b> of the object = (${m})(10) = ${m*10} N`+(net===0?'<br>Net force is zero: no acceleration. It is at rest or moving at a steady speed.':'')+(+$('ff').value>p?'<br>Friction can match the push but never exceed it.':'');}
+['fp','ff','fm'].forEach(i=>$(i).oninput=fShow);fShow();
+
+/* ============================================================ ENERGY visuals */
+function dropShow(){const s=+$('drop').value/100,h=5*(1-s),gpe=100*(1-s),ke=100*s,v=Math.sqrt(ke);const by=40+s*130;
+ $('dropfig').innerHTML=`<svg viewBox="0 0 330 220" width="330"><line x1="10" y1="186" x2="150" y2="186" stroke="#22303e" stroke-width="3"/><rect x="10" y="48" width="60" height="8" fill="#9aa7b3"/>
+ <circle cx="96" cy="${by}" r="13" fill="#1F4E79"/><text x="118" y="${by+4}" font-size="12">h = ${fmt(h)} m</text>
+ <rect x="190" y="${186-gpe*1.4}" width="44" height="${gpe*1.4}" fill="#1f6f93"/><rect x="250" y="${186-ke*1.4}" width="44" height="${ke*1.4}" fill="#c26a12"/>
+ <line x1="180" y1="186" x2="305" y2="186" stroke="#22303e" stroke-width="2"/><line x1="180" y1="46" x2="305" y2="46" stroke="#2e7d4f" stroke-dasharray="5 4"/><text x="308" y="50" font-size="10" fill="#2e7d4f" text-anchor="end" dy="-8">total 100 J</text>
+ <text x="212" y="204" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6f93">GPE</text><text x="272" y="204" text-anchor="middle" font-size="12" font-weight="bold" fill="#c26a12">KE</text></svg>`;
+ $('dropread').innerHTML=`<b>GPE</b> = mgh = (2)(10)(${fmt(h)}) = <b>${fmt(gpe)} J</b><br><b>KE</b> = <b>${fmt(ke)} J</b><br><b>Total</b> = ${fmt(gpe)} + ${fmt(ke)} = <b>100 J</b><br><b>Speed</b> = ${fmt(v)} m/s`;
+ $('dropeq').innerHTML=`mgh<sub>1</sub> + ½mv<sub>1</sub>² &nbsp;=&nbsp; mgh<sub>2</sub> + ½mv<sub>2</sub>²<br>(2)(10)(5) + ½(2)(0)² &nbsp;=&nbsp; <span class="g">(2)(10)(${fmt(h)})</span> + <span class="k">½(2)(${fmt(v)})²</span><br>100 J + 0 J &nbsp;=&nbsp; <span class="g">${fmt(gpe)} J</span> + <span class="k">${fmt(ke)} J</span><br><b>100 J = ${fmt(gpe+ke)} J</b> &nbsp; The two sides always match.`;}
+$('drop').oninput=dropShow;dropShow();
+function efShow(){const e=+$('ef').value,out=e*10,w=1000-out;$('efv').textContent=e;
+ $('effig').innerHTML=`<svg viewBox="0 0 320 70" width="320"><rect x="0" y="12" width="${e*3.2}" height="34" fill="#2e7d4f"/><rect x="${e*3.2}" y="12" width="${320-e*3.2}" height="34" fill="#b3392e" opacity=".75"/>
+ <text x="4" y="62" font-size="12" fill="#2e7d4f" font-weight="bold">useful ${out} J</text><text x="316" y="62" font-size="12" fill="#b3392e" font-weight="bold" text-anchor="end">wasted ${w} J</text></svg>`;
+ $('efread').innerHTML=`Energy in: <b>1,000 J</b><br>Useful energy out: <b>${out} J</b><br>Wasted (thermal energy, sound): <b>${w} J</b><br>Efficiency = ${out} ÷ 1,000 × 100 = <b>${e}%</b>`;}
+$('ef').oninput=efShow;efShow();
+
+/* ============================================================ MOMENTUM visuals */
+const COL=[['Elastic',1],['Inelastic',0.5],['Perfectly inelastic',0]];let colE=1,colRaf=0,colS=null;
+function outcome(m1,v1,m2,v2,e){const p=m1*v1+m2*v2,M=m1+m2,rel=v1-v2;return {a1:(p-m2*e*rel)/M,a2:(p+m1*e*rel)/M};}
+function colDraw(){const cv=$('col'),c=cv.getContext('2d'),W=720,H=170,o=outcome(2,4,2,0,colE);const s=colS||{x1:120,x2:400,after:false};
+ c.clearRect(0,0,W,H);c.strokeStyle='#7d8f95';c.lineWidth=2;c.beginPath();c.moveTo(0,132);c.lineTo(W,132);c.stroke();
+ c.fillStyle='#52666d';c.font='bold 13px sans-serif';c.textAlign='left';c.fillText(s.after?'AFTER':'BEFORE',12,20);
+ const cart=(x,col,v)=>{c.fillStyle=col;c.fillRect(x,84,80,40);c.fillStyle='#34444b';[x+18,x+62].forEach(q=>{c.beginPath();c.arc(q,128,6,0,7);c.fill();});
+  c.fillStyle='#fff';c.textAlign='center';c.font='bold 13px sans-serif';c.fillText('2 kg',x+40,109);c.fillStyle=col;c.fillText(Math.abs(v)<.01?'at rest':sg(v)+' m/s',x+40,70);
+  if(Math.abs(v)>.01){const len=v*10;c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.moveTo(x+40-len/2,50);c.lineTo(x+40+len/2,50);c.stroke();c.beginPath();c.moveTo(x+40+len/2+7,50);c.lineTo(x+40+len/2-3,44);c.lineTo(x+40+len/2-3,56);c.fill();}};
+ cart(s.x1-80,'#1f6f93',s.after?o.a1:4);cart(s.x2,'#c26a12',s.after?o.a2:0);
+ const kb=16,ka=0.5*2*o.a1*o.a1+0.5*2*o.a2*o.a2;
+ $('colread').innerHTML=`Total momentum: <b>+8 kg·m/s</b> before, <b>${sg(2*o.a1+2*o.a2)} kg·m/s</b> after. Always the same.<br>Total kinetic energy: <b>16 J</b> before, <b>${fmt(ka)} J</b> after. `+(colE===1?'None lost: <b>elastic</b>.':colE===0?'They stick together and half is lost: <b>perfectly inelastic</b>.':'They separate but some is lost: <b>inelastic</b>.');}
+function colPlay(){cancelAnimationFrame(colRaf);const o=outcome(2,4,2,0,colE);colS={x1:120,x2:400,after:false};let last=performance.now(),t=0;
+ const f=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!colS.after){colS.x1+=4*40*dt;if(colS.x1>=colS.x2){colS.x1=colS.x2;colS.after=true;}}else{t+=dt;colS.x1+=o.a1*40*dt;colS.x2+=o.a2*40*dt;}
+  colDraw();if(t<1.8&&curTab==='mom')colRaf=requestAnimationFrame(f);};colRaf=requestAnimationFrame(f);}
+$('colchips').innerHTML=COL.map((k,i)=>`<button class="chip${i===0?' on':''}" data-i="${i}">▶ ${k[0]}</button>`).join('');
+$('colchips').querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{colE=COL[+ch.dataset.i][1];$('colchips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===ch));colPlay();});
+
+const FC=`<svg viewBox="0 0 520 150" width="520"><text x="130" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#55636f">BEFORE</text><text x="400" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#55636f">AFTER</text>
+ <line x1="10" y1="118" x2="250" y2="118" stroke="#7d8f95" stroke-width="2"/><line x1="280" y1="118" x2="510" y2="118" stroke="#7d8f95" stroke-width="2"/><line x1="265" y1="8" x2="265" y2="140" stroke="#d9d4c8" stroke-dasharray="5 4"/>
+ <rect x="30" y="78" width="70" height="40" rx="5" fill="#8a5a2b"/><text x="65" y="103" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">3 kg</text>
+ <line x1="40" y1="60" x2="92" y2="60" stroke="#8a5a2b" stroke-width="3"/><polygon points="92,54 104,60 92,66" fill="#8a5a2b"/><text x="70" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#8a5a2b">+6 m/s</text>
+ <circle cx="195" cy="94" r="24" fill="#cfe1ee" stroke="#1f6f93" stroke-width="2"/><text x="195" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6f93">2 kg</text>
+ <line x1="220" y1="60" x2="178" y2="60" stroke="#1f6f93" stroke-width="3"/><polygon points="178,54 166,60 178,66" fill="#1f6f93"/><text x="196" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6f93">−4 m/s</text>
+ <rect x="350" y="78" width="70" height="40" rx="5" fill="#8a5a2b"/><circle cx="441" cy="94" r="24" fill="#cfe1ee" stroke="#1f6f93" stroke-width="2"/><text x="408" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#22303e">5 kg, stuck together</text>
+ <text x="400" y="52" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a2e2a">v = ?</text></svg>`;
+stepper('momsteps',[
+ ["Draw before and after",FC+"<br>Two pictures. Choose right as positive and put a sign on every velocity."],
+ ["List the givens and the find","<b>Given:</b> m<sub>1</sub> = 3 kg, v<sub>1</sub> = +6 m/s &nbsp;·&nbsp; m<sub>2</sub> = 2 kg, v<sub>2</sub> = −4 m/s (moving left) &nbsp;&nbsp; <b>Find:</b> v after"],
+ ["Write the equation","Total momentum before = total momentum after<br>m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = (m<sub>1</sub> + m<sub>2</sub>)v &nbsp; They stick, so afterwards there is one object with the combined mass."],
+ ["Add up the momentum before","(3 kg)(+6 m/s) + (2 kg)(−4 m/s) = +18 − 8 = <b>+10 kg·m/s</b>"],
+ ["Write the momentum after","(3 kg + 2 kg)v = (5 kg)v"],
+ ["Set them equal and solve","+10 kg·m/s = (5 kg)v &nbsp;&nbsp; so &nbsp;&nbsp; v = 10 ÷ 5 = <b>+2 m/s</b>"],
+ ["Read the sign","Positive means to the right. The fruitcake had more momentum, so it wins and carries the snowman head along with it."],
+ ["Check it, and name the collision","After: (5)(+2) = +10 kg·m/s. It matches. They stuck together, so it is <b>perfectly inelastic</b>: kinetic energy went from 54 + 16 = 70 J down to ½(5)(2)² = 10 J."]],
+ "<b>The routine:</b> diagram with signs, givens, momentum before, momentum after, set equal, solve, read the sign. One equation, one unknown.");
+/* ============================================================ question builders */
+function mc(q,right,wrongs,e,fig){const opts=shuffle([right].concat(wrongs));return {type:'mc',q,opts,a:opts.indexOf(right),e,fig};}
+function num(q,ans,unit,e,fig){return {type:'num',q,ans:Math.round(ans*1000)/1000,unit,e,fig};}
+const An=n=>([8,11,18].includes(n)||(n>=80&&n<90))?'An':'A', an=n=>An(n).toLowerCase();
+const others=(list,not,n)=>shuffle(list.filter(x=>x!==not)).slice(0,n);
+
+/* ---------------- 1. science ---------------- */
+const EVENTS=["one basket of understanding, where gods, kings, family and farming all explain each other","Democritus divides matter down to atomos","the Crusades bring cultures together to compare","the printing press, guilds and limited kings spread and protect knowledge","alchemy tests specific things for repeatable results","the scientific method becomes a full system built to remove bias"];
+const FIVE=[["the Crusades","people crossed culture after culture and back, so comparison began"],["the printing press","information spreads without you, and lasts as long as the book"],["guilds and businesses","knowledge passes beyond your direct descendants"],["the limitation of kings’ powers","your invention stays yours: people control science, not the king"],["the speed of travel and communication","you can get there, share ideas, get back, and still be alive"]];
+const SCEN=[{t:"A student tests whether music volume affects how fast classmates solve a puzzle. Every group gets the same puzzle, and one group works in total silence.",iv:"the music volume",dv:"the time to solve the puzzle",con:"using the same puzzle for every group",ctl:"the group working in silence"},
+ {t:"Bread slices are sealed in identical bags and kept at different temperatures, then checked daily for mold. One bag stays at plain room temperature.",iv:"the temperature of each bag",dv:"the amount of mold each day",con:"using identical bags",ctl:"the room-temperature bag"},
+ {t:"A gardener gives plants different amounts of fertilizer and measures how tall each grows. Every plant is in the same size pot, and one plant gets no fertilizer at all.",iv:"the amount of fertilizer",dv:"the height of each plant",con:"using the same size pot",ctl:"the plant with no fertilizer"},
+ {t:"A class tests whether caffeine changes reaction time. Everyone uses the same ruler-drop test, and one group drinks plain water.",iv:"the amount of caffeine",dv:"the reaction time",con:"using the same ruler-drop test",ctl:"the group that drinks plain water"}];
+const LAB={iv:"the independent variable",dv:"the dependent variable",con:"a constant",ctl:"the control"};
+const OUTQ=["Is it right to clone a human?","What is the meaning of my life?","Is this painting truly beautiful?","Should we build the new dam?","Is it wrong to lie to protect a friend?"];
+const INQ=["How fast does ice melt in salt water?","At what temperature does this liquid boil?","Does mass change how fast objects fall?","What is the average distance of these ten flights?","How fast does sugar dissolve in hot water?"];
+const SCI_C=[
+ ()=>mc("Why does the scientific method exist at all?","to keep bias out of the findings",["to make science look organized","to guarantee that experiments succeed","to replace religion and philosophy"],"People stay biased. The method protects the findings from the people."),
+ ()=>mc("What did Democritus’ word atomos describe?","the smallest, undividable piece of matter",["the center of the universe","the energy in living things","the first scientific instrument"],"He divided matter in thought until he reached a piece that could not be divided."),
+ ()=>mc("Why do we call alchemy “a very early modern science”?","it tested specific things for specific, repeatable results",["it produced real gold","kings funded it generously","it ignored the supernatural"],"Testing enters the story with alchemy. Chemistry and physics grow out of it."),
+ ()=>mc("Which of these questions is OUTSIDE the reach of science?",pick(OUTQ),shuffle(INQ).slice(0,3),"Science handles the observable, measurable and repeatable. It cannot answer “should,” meaning or beauty."),
+ ()=>mc("Which of these questions CAN science answer?",pick(INQ),shuffle(OUTQ).slice(0,3),"It can be measured and repeated. The others are about right and wrong, meaning or beauty."),
+ ()=>mc("Roughly what fraction of recorded history ran on the old, holistic way of explaining things?","about 90%",["about 10%","about half","none of it"],"Around 5,000 years the old way against 400 to 500 for modern science."),
+ ()=>mc("What is the difference between constants and the control?","constants are conditions kept the same in every trial; the control is its own untouched comparison group",["there is no difference","the control is what you change; constants are what you measure","constants only matter in chemistry"],"Constants live inside every trial. The control is a whole baseline group."),
+ ()=>mc("In IF / THEN / BECAUSE, what job does BECAUSE do?","it gives your reason for the prediction",["it states the result of the experiment","it names the control group","it lists your constants"],"A prediction without a reason is a guess."),
+ ()=>{const s=pick(SCEN),k=pick(['iv','dv','con','ctl']);return mc(s.t+" In this experiment, "+s[k]+" is","".concat(LAB[k]),Object.keys(LAB).filter(x=>x!==k).map(x=>LAB[x]),"Independent: what you change. Dependent: what you measure. Constant: kept the same in every trial. Control: the untouched comparison group.");},
+ ()=>{const s=pick(SCEN),k=pick(['iv','dv','ctl']);return mc(s.t+" Which is "+LAB[k]+"?",s[k],['iv','dv','con','ctl'].filter(x=>x!==k).map(x=>s[x]),"Independent: what you change. Dependent: what you measure. Control: the untouched comparison group.");},
+ ()=>{const f=pick(FIVE);return mc("Which of the Five Changes mattered because "+f[1]+"?",f[0],others(FIVE.map(x=>x[0]),f[0],3),"Each of the Five Changes helped knowledge spread or protected the people who found it.");},
+ ()=>{const idx=shuffle([0,1,2,3,4,5]).slice(0,4),first=Math.min(...idx);return mc("Which of these came EARLIEST on the road to modern science?",EVENTS[first],idx.filter(i=>i!==first).map(i=>EVENTS[i]),"Order: one basket, Democritus, the Crusades, the Five Changes, alchemy, the scientific method.");},
+ ()=>mc("A lab report lists “human error” as a source of error. What is wrong with that?","it names nothing; you have to say the actual thing, such as reaction time or air currents",["nothing, it is the best answer","errors should never be mentioned","only machines make errors"],"“Human error” is banned. Name the real cause and which way it pushed the result."),
+ ()=>mc("Science is “always provisional.” That means","its answers are the best so far and can be revised by new evidence",["its answers are guesses","nothing in science is ever known","scientists change their minds for no reason"],"Good evidence can always overturn an old answer. That is a strength, not a weakness."),
+ ()=>mc("One of your five measurements is a wild outlier. Which statistic does it affect the least?","the median",["the mean","the range","none of them"],"The median is the middle value when sorted, so one crazy number at the end does not move it."),
+];
+const SCI_N=[
+ ()=>{const s=dataset(),k=pick(['mean','median','mode','range']);const why={mean:`Add them (${s.d.reduce((a,b)=>a+b,0)}) and divide by 5.`,median:`Sorted: ${s.sorted.join(', ')}. The middle one is ${s.median}.`,mode:`${s.mode} is the only value that repeats.`,range:`Largest minus smallest: ${s.sorted[4]} − ${s.sorted[0]}.`}[k];
+   return num(`Five paper airplane throws, in meters: ${s.d.join(', ')}. Find the ${k}.`,s[k],'m',why+` The ${k} is ${fmt(s[k])}.`);},
+ ()=>{const A=pick([20,25,40,50,80,200]),p=pick([2,4,5,8,12,15,20]),up=Math.random()<.5,m=A*(1+(up?1:-1)*p/100);
+   return num(`The accepted value is ${A}. You measured ${fmt(m)}. Find the percent error.`,p,'%',`|${fmt(m)} − ${A}| ÷ ${A} × 100 = ${fmt(Math.abs(m-A))} ÷ ${A} × 100 = ${p}%. `+(p<10?'Under 10%, so it supports the hypothesis.':'Over 10%, so it does not support it.'));},
+ ()=>{const a=R(2,5),x=R(2,9),b=R(1,9),c=a*x+b;return num(`Solve for x:  ${a}x + ${b} = ${c}`,x,'',`Subtract ${b}: ${a}x = ${c-b}. Divide by ${a}: x = ${x}.`);},
+];
+
+/* ---------------- 2. astronomers ---------------- */
+const TIME=[["Aristotle argues the Earth is central and the heavens are perfect circles","about 350 BC"],["Ptolemy publishes the Earth-centered model","about 150 AD"],["Copernicus publishes the Sun-centered model","1543"],["Kepler publishes the ellipse laws","1609"],["Galileo observes the moons of Jupiter and the phases of Venus","1610"],["Newton explains orbits with gravity and the laws of motion","1687"]];
+const AST_C=[
+ ()=>{const p=pick(PEOPLE);return mc("Who is this? "+p[1],p[0],others(PEOPLE.map(x=>x[0]),p[0],3),p[0]+": "+p[1]);},
+ ()=>{const p=pick(PEOPLE);return mc("Which description fits "+p[0]+"?",p[1],others(PEOPLE.map(x=>x[1]),p[1],3),p[0]+": "+p[1]);},
+ ()=>{const idx=shuffle([0,1,2,3,4,5]).slice(0,4),first=Math.min(...idx);return mc("Which of these happened FIRST?",TIME[first][0],idx.filter(i=>i!==first).map(i=>TIME[i][0]),"In order: "+TIME.map(t=>t[1]).join(", ")+".");},
+ ()=>mc("Ptolemy’s model explained the backward (retrograde) motion of Mars using","epicycles: a small circle riding on a larger one",["ellipses","the Moon’s gravity","measurement error"],"The planet loops as it travels. It worked, at the cost of extra machinery for every planet."),
+ ()=>mc("In the Sun-centered model, why does Mars sometimes appear to move backward?","Earth, on a faster inner orbit, passes Mars",["Mars really reverses direction","Mars slows down near the Sun","the stars shift position"],"Like passing a slower car: it seems to drift backward against the scenery but never actually reverses."),
+ ()=>mc("Compared with Ptolemy’s model, Copernicus’s 1543 model was","simpler, but no more accurate, because he kept circular orbits",["much more accurate","based on telescope observations","accepted immediately everywhere"],"No telescope existed yet. The accuracy came later, from Kepler’s ellipses."),
+ ()=>mc("Why did the Earth-centered model last about 1,400 years?","it made accurate predictions and matched everyday experience",["no one was allowed to question it","astronomers had no instruments","it was never written down"],"It was a successful theory, which is exactly why replacing it took strong evidence."),
+ ()=>mc("Galileo saw four moons orbiting Jupiter. What did that show?","not everything orbits the Earth",["the Earth orbits the Sun","orbits are ellipses","the heavens are perfect"],"It breaks “everything orbits Earth,” but it does not by itself prove that Earth moves."),
+ ()=>mc("Why were the phases of Venus such strong evidence?","in Ptolemy’s arrangement Venus could only show crescents, but the telescope showed a full set of phases",["Venus is the brightest planet","Venus has moons","the phases repeat every month"],"A nearly full Venus is impossible in Ptolemy’s model. Venus must circle the Sun."),
+ ()=>mc("Craters on the Moon and spots on the Sun were evidence that","the heavens are not perfect and unchanging",["the Earth moves","orbits are ellipses","Venus orbits the Sun"],"They damaged Aristotle’s foundation, not any particular orbit."),
+ ()=>mc("Which observation finally gave direct proof that the Earth itself moves?","stellar parallax, measured in 1838",["the moons of Jupiter","retrograde motion of Mars","sunspots"],"The tiny yearly shift of the stars is the geometric signature of Earth’s motion."),
+ ()=>mc("Kepler’s first law says that orbits are","ellipses with the Sun at one focus",["perfect circles","circles on epicycles","ellipses with the Sun at the center"],"The other focus is empty."),
+ ()=>mc("According to Kepler’s second law, a planet moves fastest when it is","closest to the Sun",["farthest from the Sun","halfway around its orbit","passing the Earth"],"Equal areas in equal times: near the Sun it must cover more distance."),
+ ()=>mc("Kepler gave up circular orbits because","his best circular model was off by 8 arcminutes, and Tycho’s data was more precise than that",["circles were too hard to calculate","Galileo told him to","the Church required it"],"He let the evidence overrule a 2,000-year-old tradition."),
+ ()=>mc("Galileo’s favorite argument that the Earth moves was his theory of the tides. What was wrong with it?","it predicted one high tide a day, and there are two",["tides had not been discovered","nothing, it was correct","he never wrote about tides"],"He also dismissed the correct cause, the Moon. Being right about the conclusion is not the same as proving it."),
+ ()=>mc("Tycho’s hybrid model had the planets orbit the Sun while the Sun orbited a still Earth. Why does that matter?","it matched every telescope observation Galileo made, so his observations did not settle the question",["it was proven correct","it used ellipses","nobody took it seriously"],"Galileo’s data eliminated Ptolemy, not every Earth-centered model."),
+ ()=>mc("An ellipse with an eccentricity of 0 is","a circle",["a straight line","very long and thin","impossible"],"Eccentricity measures how stretched it is. Earth’s orbit, at 0.017, is so nearly a circle you cannot tell by eye."),
+ ()=>mc("Tycho Brahe’s great contribution was","about 30 years of the most precise naked-eye measurements ever taken",["inventing the telescope","discovering ellipses","proving the Earth moves"],"Kepler inherited that data, and it was good enough to rule out circles."),
+];
+
+/* ---------------- 3. motion ---------------- */
+function graphQ(){const T=pick([4,5,6]);let vi,a,vf;do{vi=pick([0,2,4,6,8,10,12,20]);a=pick([-4,-3,-2,-1,1,2,3,4]);vf=vi+a*T;}while(vf<0||vf>30);
+ const fig=vtSvg(vi,vf,T,330,false);
+ return Math.random()<.5?num("Use the velocity–time graph. Find the acceleration.",a,'m/s²',`Slope = (${vf} − ${vi}) ÷ ${T} = ${sg(a)} m/s².`,fig)
+  :num("Use the velocity–time graph. Find the displacement over the whole time shown.",(vi+vf)/2*T,'m',`Area under the line = rectangle + triangle = ${fmt(Math.min(vi,vf)*T)} + ${fmt(0.5*Math.abs(vf-vi)*T)} = ${fmt((vi+vf)/2*T)} m.`,fig);}
+const MOT_C=[
+ ()=>mc("Which of these is a vector quantity?",pick(["velocity","displacement"]),["distance","speed","time"],"A vector has a direction. Distance, speed and time do not."),
+ ()=>mc("The symbol Δ, as in Δv, always means","final minus initial",["initial minus final","the average","the largest value"],"That is why a slowing car has a negative Δv."),
+ ()=>mc("A velocity–time graph shows a flat horizontal line at 20 m/s. The object is","moving at a constant velocity",["at rest","speeding up steadily","slowing to a stop"],"Flat on a velocity–time graph means the velocity is not changing. It is still moving."),
+ ()=>mc("A distance–time graph shows a flat horizontal line. The object is","at rest",["moving at constant speed","speeding up","slowing down"],"Its distance is not changing, so it is not moving."),
+ ()=>mc("The slope of a velocity–time graph gives the","acceleration",["displacement","speed","position"],"Slope is rise over run: change in velocity over time."),
+ ()=>mc("The area under a velocity–time graph gives the","displacement",["acceleration","mass","average speed"],"Rectangle plus triangle is the same as v_i t + ½at²."),
+ ()=>mc("On a distance–time graph, a steeper line means the object is","faster",["slower","at rest","accelerating backward"],"The slope of a distance–time graph is the velocity."),
+ ()=>mc("A car moving forward has a negative acceleration. The car is","slowing down",["speeding up","at rest","moving at constant velocity"],"Acceleration opposite to the velocity means it is losing speed."),
+ ()=>mc("Two balls of different mass are dropped together. Ignoring air resistance, which lands first?","they land together",["the heavier one","the lighter one","it depends on their color"],"Every object in free fall has the same acceleration, about 10 m/s² downward."),
+ ()=>mc("A ball is thrown straight up. At the very top its velocity is","zero",["10 m/s upward","10 m/s downward","the same as when it was thrown"],"It has stopped rising and not yet started to fall. Its acceleration is still 10 m/s² downward."),
+ ()=>mc("A problem has no time in it anywhere and asks for a distance. Which equation?","Equation 4",["Equation 1","Equation 2","Equation 3"],"v_f² − v_i² = 2ad is the timeless one."),
+ ()=>mc("A problem gives a time and asks how far an accelerating object travels. Which equation?","Equation 3",["Equation 1","Equation 2","Equation 4"],"d = v_i t + ½at² takes a time and returns a distance."),
+ ()=>mc("A moving walkway carries you at a steady speed. Which equation finds the time to cross?","Equation 1",["Equation 2","Equation 3","Equation 4"],"Constant speed means no acceleration, so v = d/t is all you need."),
+ ()=>mc("When you graph experimental data, the independent variable goes on the","horizontal (x) axis",["vertical (y) axis","either one","neither"],"What you change goes along the bottom. What you measure goes up the side."),
+ ()=>{const c=pick([["0.00450 m","three"],["0.0320 kg","three"],["2.50 s","three"],["0.007 m","one"],["1.20 m","three"],["0.050 kg","two"]]);return mc(`How many significant figures are in ${c[0]}?`,c[1],["one","two","three","four","five"].filter(x=>x!==c[1]).slice(0,3),"Leading zeros never count. Zeros after the digits, to the right of the decimal point, do.");},
+];
+const MOT_N=[
+ ()=>{const v=R(3,25),t=R(4,12),d=v*t,k=R(0,2);return k===0?num(`A runner covers ${d} m in ${t} s at a constant speed. Find the speed.`,v,'m/s',`v = d/t = ${d} ÷ ${t} = ${v} m/s.`):k===1?num(`A drone flies at a steady ${v} m/s for ${t} s. How far does it go?`,d,'m',`d = vt = ${v} × ${t} = ${d} m.`):num(`A train moves at a steady ${v} m/s. How long does it take to cover ${d} m?`,t,'s',`t = d/v = ${d} ÷ ${v} = ${t} s.`);},
+ ()=>{const a=R(2,6),t=R(2,8),vi=R(0,10),vf=vi+a*t;return Math.random()<.5?num(`A cyclist speeds up from ${vi} m/s to ${vf} m/s in ${t} s. Find the acceleration.`,a,'m/s²',`a = Δv/t = (${vf} − ${vi}) ÷ ${t} = ${a} m/s².`):num(`A car slows from ${vf} m/s to ${vi} m/s in ${t} s. Find the acceleration, with its sign.`,-a,'m/s²',`a = Δv/t = (${vi} − ${vf}) ÷ ${t} = ${sg(-a)} m/s². Final minus initial, so it is negative.`);},
+ ()=>{const a=R(2,5),t=R(2,8),vi=R(0,12);return num(`A car moving at ${vi} m/s accelerates at ${a} m/s² for ${t} s. Find its final velocity.`,vi+a*t,'m/s',`Equation 2 rearranged: v_f = v_i + at = ${vi} + (${a})(${t}) = ${vi+a*t} m/s.`);},
+ ()=>{const a=pick([2,4,6]),t=R(2,5),vi=pick([0,2,4,5,8,10]);const d=vi*t+0.5*a*t*t;return num(vi===0?`A sled starts from rest and accelerates at ${a} m/s² for ${t} s. How far does it travel?`:`A car moving at ${vi} m/s accelerates at ${a} m/s² for ${t} s. How far does it travel in that time?`,d,'m',`Equation 3: d = v_i t + ½at² = (${vi})(${t}) + ½(${a})(${t})² = ${vi*t} + ${0.5*a*t*t} = ${d} m.`);},
+ ()=>{const vi=pick([10,20,30]),a=pick([2,4,5]),d=vi*vi/(2*a);return num(`A truck moving at ${vi} m/s brakes at −${a} m/s² until it stops. Find the stopping distance.`,d,'m',`No time given, so Equation 4: d = (0 − ${vi}²) ÷ (2 × −${a}) = ${fmt(-vi*vi)} ÷ ${fmt(-2*a)} = ${fmt(d)} m.`);},
+ ()=>{const t=R(1,4);return Math.random()<.5?num(`A rock is dropped from rest and falls for ${t} s. How far does it fall? Use a = 10 m/s².`,5*t*t,'m',`d = ½at² = ½(10)(${t})² = ${5*t*t} m.`):num(`A rock is dropped from rest and falls for ${t} s. How fast is it moving at the end? Use a = 10 m/s².`,10*t,'m/s',`v_f = v_i + at = 0 + (10)(${t}) = ${10*t} m/s.`);},
+ ()=>{const vi=pick([10,20,30,40]);return Math.random()<.5?num(`A ball is thrown straight up at ${vi} m/s. How long does it take to reach its highest point? Use a = −10 m/s².`,vi/10,'s',`At the top v_f = 0. t = (0 − ${vi}) ÷ (−10) = ${vi/10} s.`):num(`A ball is thrown straight up at ${vi} m/s. How high does it go? Use a = −10 m/s².`,vi*vi/20,'m',`Equation 4 with v_f = 0: d = (0 − ${vi}²) ÷ (2 × −10) = ${vi*vi/20} m.`);},
+ graphQ, graphQ,
+];
+
+/* ---------------- 4. forces ---------------- */
+const LAWS=[["A garden hose kicks backward as water shoots forward.","Third Law","The hose pushes the water and the water pushes the hose: a pair."],["The same engine gives a small car more acceleration than a heavy truck.","Second Law","Same force, more mass, less acceleration."],["A passenger slides across the seat when the car turns sharply.","First Law","The passenger keeps going the way they were going. That is inertia."],["A rocket pushes gas downward and the gas pushes the rocket upward.","Third Law","Two objects pushing on each other, equal and opposite."],["A magician pulls a tablecloth out from under the dishes and they stay put.","First Law","The dishes at rest tend to stay at rest."],["Kicking a ball harder makes it speed up more.","Second Law","More net force on the same mass gives more acceleration."],["Your body lurches forward when the bus brakes suddenly.","First Law","You keep moving until a force stops you."],["You push on a wall and feel it push back on your hand.","Third Law","Forces come in pairs acting on two different objects."]];
+const FOR_C=[
+ ()=>{const l=pick(LAWS);return mc(l[0]+" Which of Newton’s laws explains this best?",l[1],["First Law","Second Law","Third Law","none of them"].filter(x=>x!==l[1]),l[2]);},
+ ()=>{const l=pick(LAWS);return mc(l[0]+" Which of Newton’s laws explains this best?",l[1],["First Law","Second Law","Third Law","none of them"].filter(x=>x!==l[1]),l[2]);},
+ ()=>mc("Force is measured in","newtons",["joules","watts","kilograms"],"A kilogram is mass, a joule is energy, a watt is power."),
+ ()=>mc("Which of these is NOT a force?","velocity",["friction","tension","weight"],"Velocity describes motion. It is never drawn on a free-body diagram."),
+ ()=>mc("Which force acts without the two objects touching?","gravity",["friction","the normal force","tension"],"Gravity is a long-range force. The other three need contact."),
+ ()=>mc("A book rests motionless on a level table. Its free-body diagram has","two arrows: weight down and the normal force up, equal in length",["one arrow, weight down","three arrows, including one for the table","two arrows, both pointing down"],"Not accelerating, so the two forces balance."),
+ ()=>mc("A crate slides to the right across a floor and slows down. Nothing is pushing it. The horizontal forces on it are","friction to the left only",["a forward force to the right only","friction left and a forward force right","none"],"There is no such thing as a force of motion."),
+ ()=>mc("The normal force on an object sitting on a level table is","the surface pushing up on the object",["the pull of gravity on the object","the friction between the object and the table","the weight of the table"],"It acts perpendicular to the surface, on the object."),
+ ()=>mc("An object’s inertia depends on its","mass",["speed","acceleration","color"],"More mass means more resistance to a change in motion."),
+ ()=>mc("The two forces in a Third Law pair never cancel out because","they act on two different objects",["one is always larger","they act at different times","friction absorbs one of them"],"Forces can only cancel when they act on the same object."),
+ ()=>mc("A skydiver falls at a constant 50 m/s. The forces on her are","balanced, and she is not accelerating",["unbalanced, pointing down","unbalanced, pointing up","zero, because nothing touches her"],"Constant velocity means zero net force. Moving is not the test; changing is."),
+ ()=>mc("Which statement about mass and weight is correct?","mass is the amount of matter; weight is the force of gravity on it",["mass is measured in newtons and weight in kilograms","they are two names for the same thing","weight is the same everywhere in the universe"],"Mass is in kilograms and does not change with location. Weight is in newtons and does."),
+ ()=>mc("An astronaut goes from the Earth to the Moon. Her","mass stays the same and her weight decreases",["mass and weight both decrease","mass decreases and weight stays the same","mass and weight both stay the same"],"The Moon’s gravity is weaker, so the pull on the same mass is smaller."),
+ ()=>mc("When the forces on an object are balanced, the object","does not change its motion",["must be at rest","must be slowing down","must be speeding up"],"At rest stays at rest; moving keeps moving at constant velocity."),
+ ()=>mc("Friction between two surfaces always acts","opposite the motion or attempted motion",["downward","in the direction of motion","perpendicular to the surface"],"It opposes sliding."),
+ ()=>mc("A block is dragged at a steady speed by a spring scale that reads 4 N. The friction force is","exactly 4 N",["0 N","less than 4 N","more than 4 N"],"Steady speed means balanced forces, so the pull equals the friction."),
+ ()=>mc("A block is turned onto its narrow side, so less of it touches the table. The friction force","stays about the same",["increases a lot","decreases a lot","drops to zero"],"Friction depends on the surfaces and how hard they press together, not on the area."),
+ ()=>mc("Compared with the friction on a box that is already sliding, the force needed to START it moving is","larger",["smaller","the same","zero"],"That is why a heavy box lurches once it breaks free."),
+];
+const FOR_N=[
+ ()=>{const m=pick([3,12,25,32,48,60,75]);return Math.random()<.5?num(`An object has a mass of ${m} kg. Find its weight. Use g = 10 m/s².`,m*10,'N',`W = mg = (${m})(10) = ${m*10} N.`):num(`A crate weighs ${m*10} N on Earth. Find its mass. Use g = 10 m/s².`,m,'kg',`m = W ÷ g = ${m*10} ÷ 10 = ${m} kg.`);},
+ ()=>{const b=R(20,50),a=b+R(10,50);return num(`Two ropes pull a sled in opposite directions, one with ${a} N and one with ${b} N. Find the net force.`,a-b,'N',`F_net = ${a} − ${b} = ${a-b} N, toward the larger pull.`);},
+ ()=>{const m=R(2,12),a=R(2,8),F=m*a,k=R(0,2);return k===0?num(`A net force of ${F} N acts on ${an(m)} ${m} kg cart. Find its acceleration.`,a,'m/s²',`a = F_net ÷ m = ${F} ÷ ${m} = ${a} m/s².`):k===1?num(`A net force of ${F} N gives an object an acceleration of ${a} m/s². Find its mass.`,m,'kg',`m = F_net ÷ a = ${F} ÷ ${a} = ${m} kg.`):num(`${An(m)} ${m} kg cart accelerates at ${a} m/s². Find the net force on it.`,F,'N',`F_net = ma = (${m})(${a}) = ${F} N.`);},
+ ()=>{const m=R(4,20),a=R(2,5),f=R(2,8)*5,F=m*a+f;return num(`${An(m)} ${m} kg box is pushed to the right with ${F} N while friction pushes back with ${f} N. Find the acceleration.`,a,'m/s²',`F_net = ${F} − ${f} = ${m*a} N. a = ${m*a} ÷ ${m} = ${a} m/s². Using ${F} N would be the classic mistake.`);},
+ ()=>{const m=pick([2,4,5]),a=pick([2.5,5,7.5]),T=m*(10+a);return num(`A ${m} kg model rocket is pushed upward by ${T} N of thrust while its weight pulls down. Find its acceleration. Use g = 10 m/s².`,a,'m/s²',`Weight = (${m})(10) = ${m*10} N. F_net = ${T} − ${m*10} = ${T-m*10} N upward. a = ${T-m*10} ÷ ${m} = ${a} m/s².`);},
+ ()=>{const mu=pick([0.2,0.25,0.3,0.4,0.5]),N=pick([20,40,60,80,100]),f=mu*N;return Math.random()<.5?num(`A block presses on a surface with a normal force of ${N} N. The coefficient of friction is ${mu}. Find the friction force.`,f,'N',`friction = μ × normal force = (${mu})(${N}) = ${fmt(f)} N.`):num(`A block presses down with ${N} N and the friction on it measures ${fmt(f)} N. Find the coefficient of friction.`,mu,'',`μ = friction ÷ normal force = ${fmt(f)} ÷ ${N} = ${mu}. Newtons cancel, so there is no unit.`);},
+ ()=>{const m=pick([2,4,5,10]),a=pick([2,4,6]),t=R(2,4),F=m*a,d=0.5*a*t*t;return num(`A ${m} kg cart starts from rest. A net force of ${F} N acts on it. How far does it travel in ${t} s?`,d,'m',`First a = ${F} ÷ ${m} = ${a} m/s². Then Equation 3: d = ½(${a})(${t})² = ${d} m.`);},
+];
+
+/* ---------------- 5. energy ---------------- */
+const FORMS=[["the sandwich in your lunchbox","chemical potential energy"],["a stretched rubber band","elastic potential energy"],["a car driving down the road","kinetic energy"],["a book resting on a high shelf","gravitational potential energy"],["the jiggling particles in hot tea","thermal energy"],["sunlight crossing space","radiant energy"],["a charged phone battery","chemical potential energy"],["a drawn bow","elastic potential energy"],["a hockey puck sliding on ice","kinetic energy"],["water held behind a dam","gravitational potential energy"]];
+const FNAMES=["chemical potential energy","elastic potential energy","kinetic energy","gravitational potential energy","thermal energy","radiant energy"];
+const CHAINS=[["a coal plant","chemical → thermal → kinetic → electrical"],["a nuclear plant","nuclear → thermal → kinetic → electrical"],["a wind turbine","kinetic → kinetic → electrical"],["a solar panel","radiant → electrical"],["a hydroelectric dam","gravitational potential → kinetic → electrical"],["a geothermal plant","thermal → kinetic → electrical"]];
+const DRAW=[["coal","it releases the most carbon dioxide per unit of energy"],["nuclear","nobody has solved long-term waste storage"],["solar","it produces nothing at night and little in bad weather"],["wind","its output rises and falls and nobody controls it"],["hydroelectric","it needs a big river, and the dam floods the land behind it"],["natural gas","it is cleaner than coal, but still a fossil fuel that leaks methane"]];
+const ENE_C=[
+ ()=>{const f=pick(FORMS);return mc("What form of energy is this: "+f[0]+"?",f[1],others(FNAMES,f[1],3),"Kinetic is motion; gravitational is height; elastic is stretch; chemical is bonds; thermal is the particles; radiant is light.");},
+ ()=>{const c=pick(CHAINS);return mc("Which energy chain does "+c[0]+" follow?",c[1],others(CHAINS.map(x=>x[1]),c[1],3),"Almost every chain ends kinetic → electrical: a turbine spinning a generator. The solar panel is the exception.");},
+ ()=>{const d=pick(DRAW);return mc("What is the single biggest drawback of "+d[0]+"?",d[1],others(DRAW.map(x=>x[1]),d[1],3),"Every source came back with a real limitation. The argument is about which trade you will accept.");},
+ ()=>mc("We use the term mechanical energy for larger objects. It includes","the kinetic and potential energy of the object itself",["only its kinetic energy","only its stored energy","the energy of the particles inside it"],"Thermal energy is the same idea applied to the particles."),
+ ()=>mc("Thermal energy is","the kinetic and potential energy of an object’s particles, added together",["the energy an object has because of its height","energy that travels as light","the energy of a large moving object"],"It is about the particles, not the object as a whole."),
+ ()=>mc("A ball is thrown straight up. At the exact top of its flight,","all of its energy is gravitational potential energy",["all of its energy is kinetic","it has no energy at all","its energy has been destroyed"],"It is momentarily not moving, so nothing is left as kinetic."),
+ ()=>mc("A skateboarder rolls to a stop without braking. What happened to her mechanical energy?","it became thermal energy in the wheels and ground, plus a little sound",["it was destroyed by friction","it turned back into gravitational potential energy","it was used up, because energy runs out"],"Friction moves energy into the particles of whatever is rubbing."),
+ ()=>mc("Why can no real device be 100% efficient?","every real process loses some energy to friction, resistance or sound",["energy is destroyed a little at a time","the equation does not allow it","instruments are never accurate enough"],"Nothing is destroyed, but some always ends up somewhere useless."),
+ ()=>mc("A car doubles its speed. Its kinetic energy","becomes four times as large",["doubles","is cut in half","stays the same"],"Speed is squared in ½mv², and 2² = 4."),
+ ()=>mc("A crate is lifted to twice the height. Its gravitational potential energy","doubles",["becomes four times as large","stays the same","is halved"],"Height is not squared in mgh."),
+ ()=>mc("Gravitational potential energy is measured from","whatever level you choose to call zero",["the center of the Earth","sea level","the lowest point the object has ever been"],"Only the change in height matters, so stay consistent."),
+ ()=>mc("A ball is dropped from a ledge, then a heavier ball is dropped from the same ledge. Ignoring air resistance, the heavier ball’s speed at the ground is","exactly the same",["faster","slower","impossible to predict"],"Mass appears on both sides of mgh = ½mv² and cancels."),
+ ()=>mc("A ball falls with no air resistance. Its total energy on the way down","stays the same, with potential becoming kinetic",["increases as it speeds up","decreases steadily","stays the same, with kinetic becoming potential"],"That is conservation of energy."),
+ ()=>mc("Seven of the nine sources on the class table trace their energy back to the same place. Where?","the Sun",["the Earth’s core","the Moon","the atmosphere"],"Fossil fuels are ancient sunlight, wind comes from uneven solar heating, and the Sun lifts the water for hydroelectric."),
+ ()=>mc("Which two sources do NOT trace their energy back to the Sun?","nuclear and geothermal",["wind and solar","coal and biomass","hydroelectric and wind"],"Nuclear fuel was made in exploding stars; geothermal heat comes from inside the Earth."),
+ ()=>mc("Hydroelectric turns far more of its energy into electricity than coal or nuclear. Why?","it has no heat step in its chain",["its equipment is newer","water is heavier than air","its plants are larger"],"Any chain that passes through heat throws most of its energy away."),
+ ()=>mc("Coal wastes most of its energy as heat, yet plants still run it. The strongest reason is","the fuel is cheap, stores easily and can be burned whenever it is needed",["coal plants are the most efficient kind","coal releases no pollution","coal is the only source that works at night"],"You can decide when to burn it. Wind and solar do not give you that choice."),
+ ()=>mc("Which three sources are cleaner than coal AND can produce large amounts of power steadily?","nuclear, hydroelectric and geothermal",["solar, wind and tidal","biomass, oil and filtered coal","wind, solar and biomass"],"Solar and wind are clean too, but neither produces steadily."),
+ ()=>mc("Electricity has to be generated in the same second it is used. Which source does that hurt the most?","wind",["nuclear","natural gas","hydroelectric"],"Wind output is set by the weather. The other three can be turned up and down."),
+ ()=>mc("A town swaps its coal plant for a natural gas plant. The most honest summary is","a large cut in carbon dioxide and soot, but the gas comes from fracking and the wells leak methane",["no change worth measuring","it made things worse","a bigger cut than switching to nuclear would give"],"The costs moved; they did not vanish."),
+];
+const ENE_N=[
+ ()=>{const m=R(2,20),h=R(2,12);return num(`${An(m)} ${m} kg box is lifted onto a shelf ${h} m above the floor. Find its gravitational potential energy. Use g = 10 m/s².`,m*10*h,'J',`GPE = mgh = (${m})(10)(${h}) = ${fmt(m*10*h)} J.`);},
+ ()=>{const m=pick([2,4,6,8,10,50,1000]),v=R(2,12);return num(`${An(m)} ${fmt(m)} kg object moves at ${v} m/s. Find its kinetic energy.`,0.5*m*v*v,'J',`KE = ½mv² = ½(${fmt(m)})(${v})² = ½(${fmt(m)})(${v*v}) = ${fmt(0.5*m*v*v)} J. Square the speed first.`);},
+ ()=>{const inn=pick([200,400,500,800,1000]),p=pick([15,20,25,40,60,75,80]),out=inn*p/100,k=R(0,2);return k===0?num(`A motor is supplied ${fmt(inn)} J and delivers ${fmt(out)} J of useful energy. Find its efficiency.`,p,'%',`${fmt(out)} ÷ ${fmt(inn)} × 100 = ${p}%.`):k===1?num(`A machine is ${p}% efficient and is supplied ${fmt(inn)} J. Find the useful energy it delivers.`,out,'J',`${p/100} × ${fmt(inn)} = ${fmt(out)} J.`):num(`A heater is supplied ${fmt(inn)} J and delivers ${fmt(out)} J of useful energy. Find the energy wasted.`,inn-out,'J',`${fmt(inn)} − ${fmt(out)} = ${fmt(inn-out)} J. Energy in = useful out + wasted.`);},
+ ()=>{const c=pick([[0.2,2],[0.45,3],[0.8,4],[1.25,5],[1.8,6],[3.2,8],[5,10],[7.2,12],[20,20]]),m=pick([0.25,0.5,2,3]);return num(`A ${m} kg ball falls from a height of ${c[0]} m. Find its speed just before it lands. Use g = 10 m/s².`,c[1],'m/s',`The mass cancels: v = √(2gh) = √(2 × 10 × ${c[0]}) = √${fmt(20*c[0])} = ${c[1]} m/s. The ${m} kg is never used.`);},
+ ()=>{const c=pick([[2,0.2],[4,0.8],[6,1.8],[8,3.2],[10,5],[20,20]]);return num(`A ball is thrown straight up at ${c[0]} m/s. Use conservation of energy to find how high it rises. Use g = 10 m/s².`,c[1],'m',`h = v² ÷ 2g = ${c[0]*c[0]} ÷ 20 = ${c[1]} m.`);},
+ ()=>{const m=pick([2,4,6,8]),v=R(3,9),ke=0.5*m*v*v;return num(`${An(m)} ${m} kg ball has ${fmt(ke)} J of kinetic energy. Find its speed.`,v,'m/s',`v² = 2KE ÷ m = ${fmt(2*ke)} ÷ ${m} = ${v*v}, so v = ${v} m/s.`);},
+ ()=>{const m=pick([40,50,60,70]),h=R(2,6);return num(`A ${m} kg skater starts from rest at the top of a ramp ${h} m high. Find her kinetic energy at the bottom, with no friction. Use g = 10 m/s².`,m*10*h,'J',`All the GPE becomes KE: mgh = (${m})(10)(${h}) = ${fmt(m*10*h)} J.`);},
+];
+
+/* ---------------- 6. momentum ---------------- */
+function kindQ(){const k=pick(['elastic','inelastic','perfectly inelastic']),kb=R(4,20)*2;const ka=k==='elastic'?kb:Math.round(kb*pick([0.5,0.6,0.75]));
+ const story=k==='perfectly inelastic'?'collide and stick together':'collide and bounce apart';
+ return mc(`Two carts ${story}. Their total kinetic energy is ${kb} J before and ${ka} J after. What kind of collision is it?`,k,['elastic','inelastic','perfectly inelastic','one where momentum was not conserved'].filter(x=>x!==k),k==='elastic'?'No kinetic energy was lost.':k==='inelastic'?'Energy was lost, but they separated.':'Sticking together is always perfectly inelastic.');}
+const MOM_C=[
+ kindQ,kindQ,
+ ()=>mc("The units of momentum are","kg·m/s",["N","J","kg·m/s²"],"Mass times velocity."),
+ ()=>mc("Momentum is a vector. In one dimension its direction is shown by","its sign: right is positive, left is negative",["its units","the mass","the color of the arrow"],"Dropping a sign is the most common mistake in a head-on collision."),
+ ()=>mc("A loaded truck is parked. Its momentum is","zero",["very large, because its mass is large","equal to its weight","impossible to know"],"p = mv, and v is zero."),
+ ()=>mc(pick(["An object’s velocity doubles while its mass stays the same. Its momentum","An object’s mass doubles while its velocity stays the same. Its momentum"]),"doubles",["stays the same","is cut in half","becomes four times as large"],"Nothing is squared in p = mv. The factor of four belongs to kinetic energy."),
+ ()=>mc("Which quantity is conserved in every collision, of every kind?","momentum",["kinetic energy","velocity","speed"],"Kinetic energy survives only the elastic ones."),
+ ()=>mc("Two objects collide and stick together. The collision is","perfectly inelastic",["elastic","impossible","frictionless"],"It also loses the most kinetic energy possible."),
+ ()=>mc("In an inelastic collision, where does the missing kinetic energy go?","into thermal energy, sound and bent or squashed material",["it is destroyed","into momentum","into gravitational potential energy"],"Energy is never destroyed, only moved somewhere less useful."),
+ ()=>mc("Can two real marbles have a perfectly elastic collision?","not quite: the click you hear is energy leaving as sound",["yes, any hard objects do","only if they stick together","only if they have equal mass"],"Steel balls and marbles come close. Atoms and gas molecules can do it."),
+ ()=>mc("Two identical carts roll toward each other at the same speed. Their total momentum is","zero",["twice the momentum of one cart","the momentum of one cart","impossible to know"],"Equal sizes, opposite signs."),
+ ()=>mc("Two skaters at rest push off from each other. Afterwards their total momentum is","zero",["positive","negative","twice the heavier skater’s momentum"],"It was zero before, so it is zero after. They carry equal and opposite momentum."),
+ ()=>mc("Which of these is a scalar quantity?",pick(["mass","time","temperature","energy"]),["velocity","force","momentum"],"A scalar has a size but no direction."),
+ ()=>mc("In the marble lab, momentum held up to within a few percent but only about half the kinetic energy was kept. That tells you","momentum and kinetic energy are different quantities that follow different rules",["the lab was done wrong","momentum was not conserved","the collision was elastic"],"Momentum is conserved in every collision. Kinetic energy is not."),
+];
+const MOM_N=[
+ ()=>{const m=pick([0.5,2,3,4,60,1200]),v=R(2,25);return Math.random()<.5?num(`Find the momentum of a ${fmt(m)} kg object moving at ${v} m/s.`,m*v,'kg·m/s',`p = mv = (${fmt(m)})(${v}) = ${fmt(m*v)} kg·m/s.`):num(`A ${fmt(m)} kg object has a momentum of ${fmt(m*v)} kg·m/s. Find its velocity.`,v,'m/s',`v = p ÷ m = ${fmt(m*v)} ÷ ${fmt(m)} = ${v} m/s.`);},
+ ()=>{const m1=R(2,6),v1=R(2,8),m2=R(2,6),v2=R(2,8);return num(`A ${m1} kg cart moves right at ${v1} m/s and a ${m2} kg cart moves left at ${v2} m/s. Find the total momentum, with its sign. Right is positive.`,m1*v1-m2*v2,'kg·m/s',`(${m1})(+${v1}) + (${m2})(−${v2}) = ${m1*v1} − ${m2*v2} = ${sg(m1*v1-m2*v2)} kg·m/s.`);},
+ ()=>{const m1=R(1,4),k=R(2,4),m2=(k-1)*m1,vf=R(1,4),v1=k*vf;return num(`A ${m1} kg cart moving at ${v1} m/s hits a ${m2} kg cart at rest. They stick together. Find their velocity afterwards.`,vf,'m/s',`Before: (${m1})(${v1}) = ${m1*v1} kg·m/s. Combined mass ${m1+m2} kg. v = ${m1*v1} ÷ ${m1+m2} = ${vf} m/s.`);},
+ ()=>{let m1,m2,v1,v2,vf;do{m1=R(2,6);m2=R(2,6);v1=R(2,8);v2=R(2,8);vf=(m1*v1-m2*v2)/(m1+m2);}while(vf===0||Math.abs(vf*2-Math.round(vf*2))>1e-9);
+   return num(`A ${m1} kg cart moving right at ${v1} m/s collides head-on with a ${m2} kg cart moving left at ${v2} m/s. They stick together. Find their velocity afterwards, with its sign. Right is positive.`,vf,'m/s',`(${m1})(+${v1}) + (${m2})(−${v2}) = ${sg(m1*v1-m2*v2)} kg·m/s. Combined mass ${m1+m2} kg. v = ${fmt(m1*v1-m2*v2)} ÷ ${m1+m2} = ${sg(vf)} m/s.`);},
+ ()=>{let M,m,v,V;do{M=pick([40,50,60,80]);m=pick([2,4,5]);v=pick([4,5,6,8,10]);V=m*v/M;}while(Math.abs(V*20-Math.round(V*20))>1e-9);
+   return num(`${An(M)} ${M} kg skater at rest throws a ${m} kg ball to the right at ${v} m/s. Find the skater’s velocity afterwards, with its sign. Right is positive.`,-V,'m/s',`Total p before = 0. Ball: (${m})(+${v}) = +${m*v} kg·m/s, so the skater has −${m*v}. v = −${m*v} ÷ ${M} = ${sg(-V)} m/s.`);},
+ ()=>{let m1,m2,a1,a2,v1;do{m1=R(1,4);m2=R(1,5);a1=R(-3,2);a2=R(2,6);v1=(m1*a1+m2*a2)/m1;}while(!Number.isInteger(v1)||v1<=0||a2-a1>v1||v1<=a1);
+   const after=a1<0?`bounces straight back at ${-a1} m/s`:a1===0?'stops dead':`keeps moving forward at ${a1} m/s`;
+   return num(`A ${m1} kg ball moving at ${v1} m/s hits a ${m2} kg ball at rest. The first ball ${after}. Find the velocity of the second ball.`,a2,'m/s',`Before: (${m1})(+${v1}) = +${m1*v1} kg·m/s. After: (${m1})(${sg(a1)}) + (${m2})v = ${m1*v1}, so ${m2}v = ${m1*v1-m1*a1} and v = +${a2} m/s.`);},
+];
+
+const TOPICS=[{id:'sci',name:'Science',c:SCI_C,n:SCI_N,nn:3},{id:'ast',name:'Astronomers',c:AST_C,n:[],nn:0},{id:'mot',name:'Motion',c:MOT_C,n:MOT_N,nn:5},
+ {id:'for',name:'Forces',c:FOR_C,n:FOR_N,nn:5},{id:'ene',name:'Energy',c:ENE_C,n:ENE_N,nn:5},{id:'mom',name:'Momentum',c:MOM_C,n:MOM_N,nn:5}];
+const PER=10;
+function buildZone(tp){const cs=shuffle(tp.c.slice()).slice(0,PER-tp.nn).map(f=>f());let ns=[];let bag=[];for(let i=0;i<tp.nn;i++){if(!bag.length)bag=shuffle(tp.n.slice());ns.push(bag.pop()());}
+ const seen=new Set();const all=shuffle(cs.concat(ns)).filter(q=>{if(seen.has(q.q))return false;seen.add(q.q);return true;});
+ let guard=0;while(all.length<PER&&guard++<50){const q=pick(tp.c.concat(tp.n))();if(!seen.has(q.q)){seen.add(q.q);all.push(q);}}return all;}
+
+/* ============================================================ practice engine */
+let P=null;
+function progress(){if(!P){$('fill').style.width='0%';$('knob').style.left='0%';$('plabel').textContent='Practice not started';return;}
+ const tot=P.zones.length*PER,done=P.zi*PER+P.qi+(P.answered?1:0),pct=Math.min(100,done/tot*100);$('fill').style.width=pct+'%';$('knob').style.left=pct+'%';
+ $('plabel').textContent=P.finished?'Finished':`${P.zones[P.zi].name} · ${Math.min(done+ (P.answered?0:1),tot)} of ${tot}`;}
+function startScreen(){P=null;progress();
+ $('prac').innerHTML=`<div class="card"><h2>Practice</h2><p>Ten questions per unit, one unit at a time. The numbers change every time you play, so you can run it as often as you like. You get one try per question, and the explanation appears either way.</p>
+ <p>For calculations: work it on paper in full format first, then type the number. Use g = 10 m/s². Include a minus sign when the answer is negative.</p>
+ <h3>Units to practice</h3><div class="topicpick">${TOPICS.map(t=>`<label><input type="checkbox" value="${t.id}" checked> ${t.name}</label>`).join('')}</div>
+ <p style="margin-top:12px"><input id="nm" placeholder="Your name" autocomplete="off"></p><p><button class="btn gold" id="startbtn">Start practice</button></p><div id="startwarn" style="color:var(--bad);font-weight:600"></div></div>`;
+ $('startbtn').onclick=()=>{const who=$('nm').value.trim();const ids=[...document.querySelectorAll('.topicpick input:checked')].map(x=>x.value);
+  if(!who){$('startwarn').textContent='Type your name first.';return;} if(!ids.length){$('startwarn').textContent='Pick at least one unit.';return;}
+  const zones=TOPICS.filter(t=>ids.includes(t.id));P={who,zones,zi:0,qi:0,qs:buildZone(zones[0]),scores:zones.map(()=>0),streak:0,count:0,answered:false,finished:false};showQ();};}
+function parseNum(s){const t=String(s).replace(/[−–]/g,'-').replace(/,/g,'').replace(/[^0-9.+-]/g,'');const v=parseFloat(t);return isFinite(v)?v:null;}
+function showQ(){const q=P.qs[P.qi],z=P.zones[P.zi];P.answered=false;window.__cur=q;progress();
+ let h=`<div class="card"><div class="zone">${z.name} · question ${P.qi+1} of ${PER} · score so far ${P.scores[P.zi]}</div><div class="stem">${q.q}</div>`;
+ if(q.fig)h+=`<div style="margin-bottom:10px">${q.fig}</div>`;
+ if(q.type==='mc')h+=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+ else h+=`<div class="numrow"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="answer"><span>${q.unit}</span></div>`;
+ h+=`<div id="fb"></div><button class="btn" id="chk">Check</button></div>`;$('prac').innerHTML=h;
+ let sel=null;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(P.answered)return;sel=+b.dataset.i;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));});
+ else{$('ans').focus();$('ans').onkeydown=e=>{if(e.key==='Enter')$('chk').click();};}
+ $('chk').onclick=()=>{if(P.answered){next();return;}
+  let ok;
+  if(q.type==='mc'){if(sel===null){$('fb').innerHTML='<div class="expl bad">Pick an answer first.</div>';return;}ok=sel===q.a;
+   document.querySelectorAll('.opt').forEach((b,i)=>{b.classList.remove('sel');b.disabled=true;if(i===q.a)b.classList.add('right');else if(i===sel)b.classList.add('wrong');});}
+  else{const v=parseNum($('ans').value);if(v===null){$('fb').innerHTML='<div class="expl bad">Type a number first.</div>';return;}
+   ok=Math.abs(v-q.ans)<=Math.max(0.05,Math.abs(q.ans)*0.02);$('ans').disabled=true;$('ans').classList.add(ok?'right':'wrong');}
+  P.answered=true;if(ok){P.scores[P.zi]++;P.streak++;}else P.streak=0;
+  $('fb').innerHTML=`<div class="expl ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite.'}</b> ${q.type==='num'&&!ok?'The answer is '+fmt(q.ans)+(q.unit?' '+q.unit:'')+'. ':''}${q.e}</div>`;
+  $('chk').textContent=P.qi+1<PER?'Next question':'Finish this unit';$('chk').classList.add('gold');
+  document.querySelector('.zone').textContent=`${z.name} · question ${P.qi+1} of ${PER} · score so far ${P.scores[P.zi]}`;progress();
+  P.count++;if(P.count%3===0){if(ok)say(P.streak>=3?fact():pick(QUIPS),7000);else say(pick(NUDGES));}};}
+function next(){P.qi++;if(P.qi<PER){showQ();window.scrollTo({top:0});return;}zoneEnd();}
+function zoneMsg(s){return s===PER?["Flawless. Mr. Murray approves of this effort!","Ten for ten. Mr. Murray is going to pretend he taught you that on purpose."]
+ :s>=8?["Great job! Keep studying hard and you’ll master it in no time.","Strong work. Mr. Murray looms over your studying, and nods in approval."]
+ :s>=5?["A solid start. Read the review tab once more, then run this unit again.","Halfway there. The explanations you just read are the fastest way up."]
+ :["This unit needs another look, and that is exactly what review is for. Open the tab, read it through, then try again.","Rough round. Mr. Murray has seen far worse turn into an A. Hit the review tab first."];}
+function zoneEnd(){const z=P.zones[P.zi],s=P.scores[P.zi],last=P.zi+1>=P.zones.length;P.qi=PER-1;P.answered=true;progress();
+ const m=pick(zoneMsg(s));
+ $('prac').innerHTML=`<div class="card" style="text-align:center"><div class="zone">${z.name} complete</div><div class="big">${s} / ${PER}</div><p style="font-size:17px;font-weight:600;margin-top:6px">${m}</p>
+ ${s>=8?`<div class="fact">${fact()}</div>`:''}
+ <p>${s<8?`<button class="btn alt" id="rev">Open the ${z.name} review</button> `:''}<button class="btn gold" id="nz">${last?'See my results':'On to '+P.zones[P.zi+1].name}</button></p></div>`;
+ if($('rev'))$('rev').onclick=()=>go(z.id);
+ $('nz').onclick=()=>{if(last){finish();return;}P.zi++;P.qi=0;P.qs=buildZone(P.zones[P.zi]);showQ();window.scrollTo({top:0});};window.scrollTo({top:0});}
+function finish(){P.finished=true;const tot=P.zones.length*PER,got=P.scores.reduce((a,b)=>a+b,0),pct=Math.round(got/tot*100);$('fill').style.width='100%';$('knob').style.left='100%';$('plabel').textContent='Finished';
+ const weak=P.zones.filter((z,i)=>P.scores[i]<8);
+ const overall=pct>=90?"Excellent. You are ready. Mr. Murray is quietly proud and will deny it.":pct>=75?"Good work. Tighten up the units listed below and you are in great shape.":pct>=50?"You have the foundation. Spend your time on the units listed below.":"Plenty to gain here, and time to gain it. Take the units below one tab at a time.";
+ $('prac').innerHTML=`<div class="card" style="text-align:center"><div class="zone">Practice results</div><h2>${P.who.replace(/[&<>]/g,'')}</h2><div class="big">${got} / ${tot}</div><p style="font-size:20px;font-weight:700;color:var(--navy)">${pct}%</p><p>${overall}</p>
+ <table class="t" style="text-align:left"><tr><th>Unit</th><th>Score</th><th>What to do</th></tr>${P.zones.map((z,i)=>`<tr><td>${z.name}</td><td>${P.scores[i]} / ${PER}</td><td>${P.scores[i]===PER?'Mastered.':P.scores[i]>=8?'In good shape.':`<button class="chip" data-go="${z.id}">Review ${z.name}</button>`}</td></tr>`).join('')}</table>
+ <div class="fact">${fact()}</div><p style="font-size:13px;color:var(--soft)">Completed ${new Date().toLocaleString()} · show this screen to Mr. Murray</p>
+ <p><button class="btn gold" id="again">Practice again with new numbers</button></p></div>`;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('again').onclick=startScreen;
+ say(weak.length?"Mr. Murray suggests: "+weak.map(z=>z.name).join(', ')+".":"Mr. Murray has nothing to add. That almost never happens.",8000);window.scrollTo({top:0});}
+startScreen();go('sci');
+
+</script>
+</body></html>
