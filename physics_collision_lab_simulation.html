@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collision Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f3f5f4;color:#1d2a30;font-size:16px;line-height:1.45}
+header{background:#1b4b5e;color:#fff;padding:14px 18px 0}
+header h1{margin:0 0 2px;font-size:22px}
+header p{margin:0 0 10px;font-size:14px;opacity:.9}
+.tabs{display:flex;gap:6px}
+.tab{background:#2f6276;color:#fff;border:0;border-radius:8px 8px 0 0;padding:9px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.tab.on{background:#f3f5f4;color:#1b4b5e}
+main{max-width:960px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #d6dedf;border-radius:12px;padding:14px 16px;margin:0 0 14px}
+canvas{width:100%;height:210px;display:block;background:#fbfcfc;border:1px solid #d6dedf;border-radius:10px}
+h2{font-size:17px;margin:0 0 8px;color:#1b4b5e}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.col{flex:1 1 260px;min-width:240px}
+label.sl{display:block;font-size:14px;margin:0 0 8px}
+label.sl b{display:inline-block;min-width:150px}
+input[type=range]{width:100%}
+.c1{color:#1f6f93}.c2{color:#c26a12}
+.btn{background:#1b4b5e;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.btn.alt{background:#e3eaeb;color:#1b4b5e}
+.btn.go{background:#dd8a22;color:#1d2a30}
+.btn:disabled{opacity:.45;cursor:default}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.kind{border:2px solid #c9d3d5;background:#fff;border-radius:8px;padding:9px 14px;font-size:15px;cursor:pointer}
+.kind.on{border-color:#1b4b5e;background:#e4eff2;font-weight:600}
+.kind.right{border-color:#2e8b57;background:#e3f4ea}
+.kind.wrong{border-color:#c0392b;background:#fbe9e7}
+table.d{border-collapse:collapse;width:100%;font-size:14.5px}
+table.d th,table.d td{border:1px solid #d6dedf;padding:6px 8px;text-align:right}
+table.d th:first-child,table.d td:first-child{text-align:left}
+table.d th{background:#eef3f3}
+.bars{margin-top:10px}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13.5px}
+.bar span.l{width:120px}
+.bar .t{flex:1;background:#eef3f3;border-radius:5px;height:18px;position:relative;overflow:hidden}
+.bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.bar .v{width:92px;text-align:right;font-variant-numeric:tabular-nums}
+.say{background:#eef6f8;border-left:4px solid #1b4b5e;border-radius:6px;padding:9px 12px;margin-top:10px;font-size:15px}
+.q{margin:12px 0 4px;font-weight:600}
+.in{font-size:16px;padding:8px 10px;border:2px solid #c9d3d5;border-radius:8px;width:120px}
+.in.right{border-color:#2e8b57;background:#e3f4ea}.in.wrong{border-color:#c0392b;background:#fbe9e7}
+.fb{margin:8px 0 0;font-size:15px}
+.ok{color:#2e8b57;font-weight:600}.no{color:#c0392b;font-weight:600}
+.prog{font-size:14px;color:#52666d;margin-bottom:8px}
+.big{font-size:44px;font-weight:700;color:#1b4b5e;margin:4px 0}
+.hide{display:none !important}
+.given{font-size:15px;margin:8px 0}
+.given span{display:inline-block;margin-right:16px}
+</style></head><body>
+<header>
+  <h1>Collision Lab</h1>
+  <p>Physics · Chapter 5 · right is positive, left is negative</p>
+  <div class="tabs"><button class="tab on" id="tabE">Explore</button><button class="tab" id="tabC">Challenge</button></div>
+</header>
+<main>
+
+<section id="explore">
+  <div class="card">
+    <canvas id="cvE"></canvas>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn go" id="playE">Play</button>
+      <button class="btn alt" id="resetE">Reset</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Set up the collision</h2>
+    <div class="row">
+      <div class="col">
+        <label class="sl c1"><b>Cart 1 mass: <span id="m1v"></span> kg</b><input type="range" id="m1" min="0.5" max="5" step="0.5" value="2"></label>
+        <label class="sl c1"><b>Cart 1 velocity: <span id="v1v"></span> m/s</b><input type="range" id="v1" min="-6" max="6" step="0.5" value="4"></label>
+      </div>
+      <div class="col">
+        <label class="sl c2"><b>Cart 2 mass: <span id="m2v"></span> kg</b><input type="range" id="m2" min="0.5" max="5" step="0.5" value="2"></label>
+        <label class="sl c2"><b>Cart 2 velocity: <span id="v2v"></span> m/s</b><input type="range" id="v2" min="-6" max="6" step="0.5" value="0"></label>
+      </div>
+    </div>
+    <div class="kinds" id="kindE">
+      <button class="kind on" data-k="elastic">Elastic</button>
+      <button class="kind" data-k="inelastic">Inelastic</button>
+      <button class="kind" data-k="perfect">Perfectly inelastic</button>
+    </div>
+    <label class="sl hide" id="bwrap"><b>Bounciness: <span id="bv"></span></b><input type="range" id="bounce" min="0.1" max="0.9" step="0.1" value="0.5"></label>
+  </div>
+  <div class="card">
+    <h2>What the numbers say</h2>
+    <table class="d" id="tblE"></table>
+    <div class="bars" id="barsE"></div>
+    <div class="say" id="sayE"></div>
+  </div>
+</section>
+
+<section id="challenge" class="hide">
+  <div class="card" id="startCard">
+    <h2>Challenge: 8 collisions, 18 points</h2>
+    <p style="margin:0 0 10px">Watch each collision, then answer. You get one try at each answer, so think before you press Check.</p>
+    <input class="in" id="nm" placeholder="Your name" style="width:260px">
+    <button class="btn go" id="startC">Start</button>
+    <div class="fb no hide" id="nmWarn">Type your name first.</div>
+  </div>
+  <div id="roundWrap" class="hide">
+    <div class="card">
+      <div class="prog" id="prog"></div>
+      <canvas id="cvC"></canvas>
+      <div style="margin-top:10px"><button class="btn alt" id="replayC">Replay</button></div>
+      <div class="given" id="given"></div>
+      <div id="qa"></div>
+    </div>
+  </div>
+  <div class="card hide" id="doneCard">
+    <h2>Finished</h2>
+    <div id="doneName" style="font-size:18px"></div>
+    <div class="big" id="doneScore"></div>
+    <div id="doneList" style="font-size:15px"></div>
+    <p style="margin:10px 0 0;color:#52666d">Show this screen to Mr. Murray.</p>
+  </div>
+</section>
+</main>
+
+<script>
+/* ---------------------------------------------------------- physics */
+const KIND_E={elastic:1,perfect:0};
+function outcome(m1,v1,m2,v2,e){
+  const p=m1*v1+m2*v2, M=m1+m2, rel=v1-v2;
+  if(rel<=0) return {hit:false,a1:v1,a2:v2};
+  return {hit:true,a1:(p-m2*e*rel)/M,a2:(p+m1*e*rel)/M};
+}
+const ke=(m,v)=>0.5*m*v*v;
+const f1=x=>{const r=Math.round(x*100)/100;return (Object.is(r,-0)?0:r).toString().replace('-','−');};
+const sg=x=>{const r=Math.round(x*100)/100;return (r>0?'+':'')+f1(r);};
+
+/* ------------------------------------------------------- the stage */
+function Stage(canvas){
+  const ctx=canvas.getContext('2d');
+  const S={canvas,ctx,p:null,raf:0,t:0,phase:'before',x1:0,x2:0,hide:{},onImpact:null,onEnd:null,holdAtImpact:false,flash:0};
+  const WORLD=16, C=8;
+  const wOf=m=>0.9+0.28*m;
+  function size(){const r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=Math.max(300,r.width)*d;canvas.height=210*d;S.d=d;S.W=canvas.width;S.H=canvas.height;}
+  S.load=function(p,opts){
+    cancelAnimationFrame(S.raf);S.p=p;S.hide=(opts&&opts.hide)||{};S.holdAtImpact=!!(opts&&opts.hold);
+    S.out=outcome(p.m1,p.v1,p.m2,p.v2,p.e);S.phase='before';S.t=0;S.flash=0;S.running=false;
+    const vmax=Math.max(Math.abs(p.v1),Math.abs(p.v2),1);
+    S.T=S.out.hit?Math.min(2.4,5.5/vmax):3;
+    if(S.out.hit){S.x1=C-p.v1*S.T;S.x2=C-p.v2*S.T;} else {S.x1=6;S.x2=10;}
+    S.draw();
+  };
+  S.play=function(from){
+    cancelAnimationFrame(S.raf);
+    if(from!=='impact'){S.load(S.p,{hide:S.hide,hold:S.holdAtImpact});}
+    S.running=true;let last=performance.now();
+    const step=now=>{
+      let dt=Math.min(0.05,(now-last)/1000);last=now;S.t+=dt;
+      if(S.phase==='before'){
+        S.x1+=S.p.v1*dt;S.x2+=S.p.v2*dt;
+        if(S.out.hit&&S.x1>=S.x2){S.x1=S.x2=C;S.phase='after';S.flash=1;S.tAfter=0;
+          if(S.onImpact)S.onImpact();
+          if(S.holdAtImpact){S.running=false;S.draw();return;}}
+        if(!S.out.hit&&S.t>3){S.running=false;S.draw();if(S.onEnd)S.onEnd();return;}
+      } else {
+        S.tAfter+=dt;S.x1+=S.out.a1*dt;S.x2+=S.out.a2*dt;S.flash=Math.max(0,S.flash-dt*3);
+        const w1=wOf(S.p.m1),w2=wOf(S.p.m2);
+        const off=(S.x1<-0.5||S.x2+w2>WORLD+0.5||S.x1-w1>WORLD||S.x2<0-w2);
+        if(S.tAfter>2.4||off){S.running=false;S.draw();if(S.onEnd)S.onEnd();return;}
+      }
+      S.draw();S.raf=requestAnimationFrame(step);
+    };
+    S.raf=requestAnimationFrame(step);
+  };
+  S.resume=function(){S.holdAtImpact=false;S.play('impact');};
+  function cart(xLeft,w,m,col,label,v,hidden){
+    const {ctx,W,H,d}=S,sc=W/WORLD,gy=H*0.78,h=(34+m*5)*d,x=xLeft*sc,ww=w*sc,y=gy-h-9*d;
+    ctx.fillStyle=col;ctx.beginPath();const r=7*d;
+    ctx.moveTo(x+r,y);ctx.arcTo(x+ww,y,x+ww,y+h,r);ctx.arcTo(x+ww,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+ww,y,r);ctx.fill();
+    ctx.fillStyle='#34444b';[x+ww*0.25,x+ww*0.75].forEach(cx=>{ctx.beginPath();ctx.arc(cx,gy-5*d,5*d,0,7);ctx.fill();});
+    ctx.fillStyle='#fff';ctx.font=`600 ${13*d}px sans-serif`;ctx.textAlign='center';ctx.fillText(label,x+ww/2,y+h/2+5*d);
+    /* velocity arrow */
+    const cx=x+ww/2, ay=y-16*d;ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineWidth=3*d;
+    ctx.font=`700 ${13*d}px sans-serif`;
+    if(hidden){ctx.fillText('v = ?',cx,ay-8*d);return;}
+    const len=Math.min(70,Math.abs(v)*11)*d*Math.sign(v);
+    if(Math.abs(v)>0.01){ctx.beginPath();ctx.moveTo(cx-len/2,ay);ctx.lineTo(cx+len/2,ay);ctx.stroke();
+      const hx=cx+len/2,s=Math.sign(v);ctx.beginPath();ctx.moveTo(hx+7*d*s,ay);ctx.lineTo(hx-3*d*s,ay-6*d);ctx.lineTo(hx-3*d*s,ay+6*d);ctx.fill();}
+    ctx.fillText(Math.abs(v)<0.005?'at rest':sg(v)+' m/s',cx,ay-10*d);
+  }
+  S.draw=function(){
+    if(!S.W)size();const {ctx,W,H,d,p}=S;ctx.clearRect(0,0,W,H);
+    const gy=H*0.78;ctx.strokeStyle='#7d8f95';ctx.lineWidth=2*d;ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();
+    ctx.fillStyle='#52666d';ctx.font=`700 ${13*d}px sans-serif`;ctx.textAlign='left';
+    ctx.fillText(S.phase==='before'?'BEFORE':'AFTER',12*d,22*d);
+    if(!p)return;
+    const w1=wOf(p.m1),w2=wOf(p.m2),after=S.phase==='after';
+    const stuck=after&&S.out.hit&&Math.abs(S.out.a1-S.out.a2)<1e-6;
+    cart(S.x1-w1,w1,p.m1,'#1f6f93',f1(p.m1)+' kg',after?S.out.a1:p.v1,after&&S.hide.a1);
+    cart(S.x2,w2,p.m2,'#c26a12',f1(p.m2)+' kg',after?S.out.a2:p.v2,after&&(S.hide.a2||(stuck&&S.hide.a1)));
+    if(S.flash>0){ctx.globalAlpha=S.flash;ctx.fillStyle='#f4c542';ctx.beginPath();ctx.arc(S.x1*W/WORLD,gy-30*d,26*d*(1.3-S.flash*0.3),0,7);ctx.fill();ctx.globalAlpha=1;}
+    if(!S.out.hit&&!S.running&&S.t>0){ctx.fillStyle='#c0392b';ctx.textAlign='center';ctx.fillText('These carts never meet. Make cart 1 faster than cart 2.',W/2,22*d);}
+  };
+  window.addEventListener('resize',()=>{size();S.draw();});
+  size();return S;
+}
+
+/* -------------------------------------------------------- explore */
+const $=id=>document.getElementById(id);
+const E=Stage($('cvE'));let kindE='elastic';
+function paramsE(){const e=kindE==='inelastic'?+$('bounce').value:KIND_E[kindE];return {m1:+$('m1').value,v1:+$('v1').value,m2:+$('m2').value,v2:+$('v2').value,e};}
+function bar(label,val,max,col,txt){return `<div class="bar"><span class="l">${label}</span><div class="t"><div class="f" style="width:${max?Math.min(100,Math.abs(val)/max*100):0}%;background:${col}"></div></div><span class="v">${txt}</span></div>`;}
+function refreshE(){
+  const p=paramsE(),o=outcome(p.m1,p.v1,p.m2,p.v2,p.e);
+  $('m1v').textContent=f1(p.m1);$('m2v').textContent=f1(p.m2);$('v1v').textContent=sg(p.v1);$('v2v').textContent=sg(p.v2);$('bv').textContent=p.e.toFixed(1);
+  const pb1=p.m1*p.v1,pb2=p.m2*p.v2,pa1=p.m1*o.a1,pa2=p.m2*o.a2;
+  const kb=ke(p.m1,p.v1)+ke(p.m2,p.v2),ka=ke(p.m1,o.a1)+ke(p.m2,o.a2);
+  $('tblE').innerHTML=`<tr><th></th><th class="c1">Cart 1</th><th class="c2">Cart 2</th><th>Total</th></tr>
+  <tr><td>Velocity before (m/s)</td><td>${sg(p.v1)}</td><td>${sg(p.v2)}</td><td></td></tr>
+  <tr><td>Velocity after (m/s)</td><td>${sg(o.a1)}</td><td>${sg(o.a2)}</td><td></td></tr>
+  <tr><td>Momentum before (kg·m/s)</td><td>${sg(pb1)}</td><td>${sg(pb2)}</td><td><b>${sg(pb1+pb2)}</b></td></tr>
+  <tr><td>Momentum after (kg·m/s)</td><td>${sg(pa1)}</td><td>${sg(pa2)}</td><td><b>${sg(pa1+pa2)}</b></td></tr>
+  <tr><td>Kinetic energy before (J)</td><td>${f1(ke(p.m1,p.v1))}</td><td>${f1(ke(p.m2,p.v2))}</td><td><b>${f1(kb)}</b></td></tr>
+  <tr><td>Kinetic energy after (J)</td><td>${f1(ke(p.m1,o.a1))}</td><td>${f1(ke(p.m2,o.a2))}</td><td><b>${f1(ka)}</b></td></tr>`;
+  const pm=Math.max(Math.abs(pb1+pb2),1),km=Math.max(kb,1);
+  $('barsE').innerHTML=bar('Total p before',pb1+pb2,pm,'#1b4b5e',sg(pb1+pb2)+' kg·m/s')+bar('Total p after',pa1+pa2,pm,'#1b4b5e',sg(pa1+pa2)+' kg·m/s')
+    +bar('Total KE before',kb,km,'#2e8b57',f1(kb)+' J')+bar('Total KE after',ka,km,'#2e8b57',f1(ka)+' J');
+  let s;
+  if(!o.hit) s='These carts never meet, so nothing changes. Cart 1 has to be moving right faster than cart 2.';
+  else{
+    const lost=kb-ka,pct=kb>0?Math.round(lost/kb*100):0;
+    const mom=`Total momentum is ${sg(pb1+pb2)} kg·m/s before and ${sg(pa1+pa2)} kg·m/s after. It is always the same. `;
+    if(kindE==='elastic') s=mom+`Kinetic energy is ${f1(kb)} J before and ${f1(ka)} J after: none is lost. That is what makes it <b>elastic</b>.`;
+    else if(kindE==='perfect') s=mom+`The carts stick together, so this is <b>perfectly inelastic</b>. ${f1(lost)} J of kinetic energy (${pct}%) became thermal energy, sound and squashing. No collision with these carts could lose more.`;
+    else s=mom+`The carts bounce apart, but ${f1(lost)} J of kinetic energy (${pct}%) became thermal energy and sound. Energy lost and still separate: <b>inelastic</b>.`;
+  }
+  $('sayE').innerHTML=s;E.load(p);
+}
+['m1','v1','m2','v2','bounce'].forEach(id=>$(id).addEventListener('input',refreshE));
+document.querySelectorAll('#kindE .kind').forEach(b=>b.addEventListener('click',()=>{kindE=b.dataset.k;document.querySelectorAll('#kindE .kind').forEach(x=>x.classList.toggle('on',x===b));$('bwrap').classList.toggle('hide',kindE!=='inelastic');refreshE();}));
+$('playE').addEventListener('click',()=>E.play());$('resetE').addEventListener('click',()=>E.load(paramsE()));
+refreshE();
+
+/* ------------------------------------------------------ challenge */
+const ROUNDS=[
+ {t:'see', m1:2,v1:4,m2:2,v2:0,e:0},
+ {t:'see', m1:1,v1:6,m2:1,v2:0,e:1},
+ {t:'see', m1:3,v1:4,m2:1,v2:0,e:0.5},
+ {t:'calc',m1:1,v1:4,m2:3,v2:0,e:1},
+ {t:'calc',m1:2,v1:3,m2:2,v2:-1,e:0.5},
+ {t:'pred',m1:3,v1:4,m2:1,v2:-4,e:0,ask:'both'},
+ {t:'pred',m1:2,v1:5,m2:3,v2:0,e:1,ask:'a2'},
+ {t:'pred',m1:4,v1:3,m2:2,v2:0,e:0.5,ask:'a2'},
+];
+const KINDS=[['elastic','Elastic'],['inelastic','Inelastic'],['perfect','Perfectly inelastic']];
+const WHERE=['It all stayed as kinetic energy','Some of it became thermal energy and sound','As much as possible became thermal energy, sound and squashing'];
+const kindOf=r=>r.e===1?'elastic':r.e===0?'perfect':'inelastic';
+const TOTAL=ROUNDS.reduce((a,r)=>a+(r.t==='calc'?3:2),0);
+const Cst=Stage($('cvC'));let ri=0,score=0,log=[],who='';
+const num=s=>{const t=String(s).replace(/[−–]/g,'-').replace(/[^0-9.+-]/g,'');const v=parseFloat(t);return isFinite(v)?v:null;};
+const close=(g,w)=>g!==null&&Math.abs(g-w)<=Math.max(0.05,Math.abs(w)*0.02);
+
+function choice(id,opts){return `<div class="kinds" id="${id}">`+opts.map((o,i)=>`<button class="kind" data-i="${i}">${o}</button>`).join('')+`</div>`;}
+function wire(id){const box=$(id);box.dataset.pick='';box.querySelectorAll('.kind').forEach(b=>b.addEventListener('click',()=>{if(box.dataset.lock)return;box.dataset.pick=b.dataset.i;box.querySelectorAll('.kind').forEach(x=>x.classList.toggle('on',x===b));}));}
+function markChoice(id,right){const box=$(id);box.dataset.lock='1';const pick=box.dataset.pick;box.querySelectorAll('.kind').forEach(b=>{b.classList.remove('on');if(+b.dataset.i===right)b.classList.add('right');else if(b.dataset.i===pick)b.classList.add('wrong');});return pick!==''&&+pick===right;}
+function markNum(id,want){const el=$(id);el.disabled=true;const ok=close(num(el.value),want);el.classList.add(ok?'right':'wrong');return ok;}
+function keLine(r,o){const kb=ke(r.m1,r.v1)+ke(r.m2,r.v2),ka=ke(r.m1,o.a1)+ke(r.m2,o.a2);return `<div class="given"><span>Total kinetic energy before: <b>${f1(kb)} J</b></span><span>after: <b>${f1(ka)} J</b></span></div>`;}
+
+function showRound(){
+  const r=ROUNDS[ri],o=outcome(r.m1,r.v1,r.m2,r.v2,r.e),k=kindOf(r),ki=KINDS.findIndex(x=>x[0]===k);
+  const kb=ke(r.m1,r.v1)+ke(r.m2,r.v2),ka=ke(r.m1,o.a1)+ke(r.m2,o.a2);
+  $('prog').textContent=`Collision ${ri+1} of ${ROUNDS.length}  ·  score so far ${score}`;
+  const qa=$('qa');let got=0;const max=r.t==='calc'?3:2;
+  const finish=txt=>{score+=got;log.push([ri+1,got,max]);qa.insertAdjacentHTML('beforeend',`<div class="fb">${txt}</div><div style="margin-top:10px"><button class="btn go" id="next">${ri+1<ROUNDS.length?'Next collision':'See my score'}</button></div>`);
+    $('prog').textContent=`Collision ${ri+1} of ${ROUNDS.length}  ·  score so far ${score}`;
+    $('next').addEventListener('click',()=>{ri++;ri<ROUNDS.length?showRound():done();});};
+  const why=k==='elastic'?`Elastic: kinetic energy was ${f1(kb)} J before and ${f1(ka)} J after.`:k==='perfect'?`Perfectly inelastic: they stuck together. Kinetic energy fell from ${f1(kb)} J to ${f1(ka)} J.`:`Inelastic: they separated, but kinetic energy fell from ${f1(kb)} J to ${f1(ka)} J.`;
+  const kindQ=`<div class="q">What kind of collision is it?</div>`+choice('qk',KINDS.map(x=>x[1]));
+
+  if(r.t==='see'){
+    Cst.onEnd=null;$('given').innerHTML=keLine(r,o);Cst.load(r);Cst.play();
+    qa.innerHTML=kindQ+`<div class="q">What happened to the kinetic energy?</div>`+choice('qw',WHERE)+`<div style="margin-top:10px"><button class="btn" id="chk">Check</button></div>`;
+    wire('qk');wire('qw');
+    $('chk').addEventListener('click',()=>{$('chk').remove();if(markChoice('qk',ki))got++;if(markChoice('qw',ki))got++;finish(`<span class="${got===max?'ok':'no'}">${got} of ${max}.</span> ${why}`);});
+  }
+  else if(r.t==='calc'){
+    Cst.onEnd=null;$('given').innerHTML='<i>No energy readout this time. Use KE = ½mv² and the numbers on the carts. Press Replay to see them again.</i>';Cst.load(r);Cst.play();
+    qa.innerHTML=`<div class="q">Total kinetic energy before (J)</div><input class="in" id="kb" inputmode="decimal">
+      <div class="q">Total kinetic energy after (J)</div><input class="in" id="ka" inputmode="decimal">`+kindQ+`<div style="margin-top:10px"><button class="btn" id="chk">Check</button></div>`;
+    wire('qk');
+    $('chk').addEventListener('click',()=>{$('chk').remove();if(markNum('kb',kb))got++;if(markNum('ka',ka))got++;if(markChoice('qk',ki))got++;finish(`<span class="${got===max?'ok':'no'}">${got} of ${max}.</span> ${why}`);});
+  }
+  else{
+    const want=r.ask==='both'?o.a1:o.a2;
+    const hide=r.ask==='both'?{a1:true,a2:true}:{a2:true};
+    Cst.onEnd=null;$('given').innerHTML='<i>The collision is paused at the moment of impact.</i>';Cst.load(r,{hide,hold:true});Cst.play();
+    const known=r.ask==='both'?'The carts stick together.':`After the collision, cart 1 moves at <b>${sg(o.a1)} m/s</b>.`;
+    qa.innerHTML=`<div class="q">${known} Use conservation of momentum to find the velocity of ${r.ask==='both'?'the two carts together':'cart 2'} (m/s).</div>
+      <input class="in" id="pv" inputmode="decimal"> <button class="btn" id="chk">Check and watch</button><div id="step2"></div>`;
+    $('chk').addEventListener('click',()=>{$('chk').remove();const ok=markNum('pv',want);if(ok)got++;
+      Cst.hide={};$('given').innerHTML=keLine(r,o);Cst.resume();
+      $('step2').innerHTML=`<div class="fb"><span class="${ok?'ok':'no'}">${ok?'Correct.':'Not quite.'}</span> Total momentum before = ${sg(r.m1*r.v1+r.m2*r.v2)} kg·m/s, so the answer is ${sg(want)} m/s.</div>`+kindQ+`<div style="margin-top:10px"><button class="btn" id="chk2">Check</button></div>`;
+      wire('qk');
+      $('chk2').addEventListener('click',()=>{$('chk2').remove();if(markChoice('qk',ki))got++;finish(`<span class="${got===max?'ok':'no'}">${got} of ${max}.</span> ${why}`);});
+    });
+  }
+}
+$('replayC').addEventListener('click',()=>{const r=ROUNDS[ri];if(!r)return;const held=r.t==='pred'&&$('chk');Cst.load(r,{hide:held?(r.ask==='both'?{a1:true,a2:true}:{a2:true}):{},hold:!!held});Cst.play();});
+function done(){$('roundWrap').classList.add('hide');$('doneCard').classList.remove('hide');$('doneName').textContent=who;$('doneScore').textContent=score+' / '+TOTAL;
+  $('doneList').innerHTML=log.map(([n,g,m])=>`Collision ${n}: ${g} of ${m}`).join('<br>');}
+$('startC').addEventListener('click',()=>{who=$('nm').value.trim();if(!who){$('nmWarn').classList.remove('hide');return;}
+  $('startCard').classList.add('hide');$('roundWrap').classList.remove('hide');Cst.W=0;showRound();});
+
+/* ------------------------------------------------------------ tabs */
+function tab(c){$('tabE').classList.toggle('on',!c);$('tabC').classList.toggle('on',c);$('explore').classList.toggle('hide',c);$('challenge').classList.toggle('hide',!c);
+  if(!c){E.W=0;E.draw();} else if(ROUNDS[ri]&&!$('roundWrap').classList.contains('hide')){Cst.W=0;Cst.draw();}}
+$('tabE').addEventListener('click',()=>tab(false));$('tabC').addEventListener('click',()=>tab(true));
+</script>
+</body></html>
