@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Momentum Unit Test</title>
+<style>
+:root{--ink:#17241c;--soft:#5c6d63;--line:#d8e1db;--bg:#f4f6f4;--card:#fff;
+--brand:#1e5f7a;--brandd:#17485c;--amber:#d98e2b;--ok:#1e7a4d;--no:#b3261e;--okbg:#e8f4ed;--nobg:#fdeceb;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:104px;}
+header{background:var(--brand);color:#fff;padding:20px 18px 18px;}
+header h1{margin:0;font-size:1.35rem;}
+header p{margin:5px 0 0;opacity:.9;font-size:.92rem;}
+nav{position:sticky;top:0;z-index:30;background:var(--brandd);display:flex;gap:7px;overflow-x:auto;padding:9px 12px;}
+nav button{flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:6px 13px;font-size:.8rem;cursor:pointer;white-space:nowrap;}
+nav button.done{background:var(--amber);color:#17241c;font-weight:600;}
+nav button .chip{margin-left:6px;opacity:.75;}
+main{max-width:860px;margin:0 auto;padding:16px 14px 0;}
+.sec h2{font-size:1.02rem;margin:22px 0 10px;color:var(--brandd);border-bottom:2px solid var(--line);padding-bottom:7px;}
+.sec h2 .rng{float:right;color:var(--soft);font-weight:400;font-size:.85rem;}
+.secnote{margin:-2px 0 11px;font-size:.88rem;color:var(--brandd);background:#e8f1f5;border-left:3px solid var(--brand);padding:7px 11px;border-radius:0 7px 7px 0;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin-bottom:11px;}
+.qn{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin-bottom:6px;}
+.stem{margin:0 0 11px;}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opts.tf{flex-direction:row;}
+.opts.tf .opt{flex:1 1 0;}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;}
+.opt:hover{border-color:var(--brand);}
+.opt .ol{flex:0 0 22px;height:22px;border-radius:50%;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--soft);}
+.opt.sel{border-color:var(--brand);background:#eaf2f6;}
+.opt.sel .ol{background:var(--brand);color:#fff;}
+.opt.ok{border-color:var(--ok);background:var(--okbg);}
+.opt.no{border-color:var(--no);background:var(--nobg);}
+.numwrap{display:flex;align-items:center;gap:9px;}
+.numwrap input{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:180px;}
+.numwrap input:focus{outline:2px solid var(--brand);outline-offset:1px;}
+.unit{color:var(--soft);font-size:.92rem;}
+.tray{display:flex;flex-wrap:wrap;gap:7px;min-height:46px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px;margin-bottom:11px;}
+.trayempty{color:var(--soft);font-size:.85rem;padding:4px 6px;}
+.tile{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font:inherit;font-size:.88rem;color:inherit;cursor:pointer;text-align:left;}
+.tile.pick{border-color:var(--amber);background:#fdf3e3;box-shadow:0 0 0 2px #f2dcb6;}
+.tile.ok{border-color:var(--ok);background:var(--okbg);}
+.tile.bad{border-color:var(--no);background:var(--nobg);}
+.srow{display:grid;grid-template-columns:34px minmax(120px,.8fr) minmax(170px,2fr);gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);}
+.srow:first-child{border-top:0;}
+.snum{color:var(--soft);font-size:.85rem;}
+.ssrc{font-weight:600;font-size:.95rem;}
+.mslot{min-height:42px;border:1px dashed var(--line);border-radius:9px;background:var(--bg);display:flex;align-items:center;padding:4px;}
+.mslot.live{border-color:var(--amber);background:#fdf8ef;}
+.srow .reveal{grid-column:1/-1;}
+.reveal{display:none;font-size:.88rem;margin-top:8px;padding:9px 11px;border-radius:8px;line-height:1.45;}
+.reveal.on{display:block;}
+.reveal.good{background:var(--okbg);border-left:3px solid var(--ok);}
+.reveal.bad{background:var(--nobg);border-left:3px solid var(--no);}
+.card.ok{border-color:#b6ddc8;}.card.no{border-color:#f0c4c0;}.card.part{border-color:#f0d8ae;}
+#gradebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--brandd);padding:12px 14px;display:flex;gap:10px;align-items:center;}
+#gradebar input{flex:1 1 auto;font:inherit;padding:11px 13px;border:0;border-radius:9px;min-width:0;}
+#gradebtn{flex:0 0 auto;background:var(--amber);color:#2a1c06;border:0;border-radius:9px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;}
+#gradebar.locked{justify-content:center;color:#fff;font-weight:600;}
+#scorecard{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:4px 0 20px;}
+#scorecard.on{display:block;}
+#scorecard .big{font-size:2.3rem;font-weight:700;color:var(--brandd);line-height:1.1;}
+#scorecard .pct{color:var(--soft);margin-bottom:12px;}
+#scorecard table{width:100%;border-collapse:collapse;font-size:.92rem;}
+#scorecard td,#scorecard th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);}
+#scorecard td:last-child,#scorecard th:last-child{text-align:right;}
+#overlay{display:none;position:fixed;inset:0;background:rgba(14,26,20,.55);z-index:60;align-items:center;justify-content:center;padding:20px;}
+#overlay.on{display:flex;}
+#modalbox{background:#fff;border-radius:13px;padding:20px;max-width:420px;width:100%;}
+#modalbox h2{margin:0 0 8px;font-size:1.05rem;}
+#modalbox p{margin:0 0 15px;color:var(--soft);font-size:.93rem;}
+#modalbox .row{display:flex;gap:9px;justify-content:flex-end;}
+#modalbox button{font:inherit;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;}
+#mgo{background:var(--bg);color:var(--ink);}
+#many{background:var(--amber);color:#2a1c06;font-weight:700;}
+@media (max-width:560px){.srow{grid-template-columns:28px 1fr;}.srow .mslot{grid-column:1/-1;}}
+.figbox{background:#fff;border:1px solid #cfd6dc;border-radius:10px;padding:8px;margin:8px 0 12px;text-align:center;}
+</style></head>
+<body>
+<header><h1>Momentum Unit Test</h1><p>Physics · answer everything, then press GRADE ME. You get one try. p = mv · KE = ½mv² · total momentum before = total momentum after · right is positive.</p></header>
+<nav id="nav"></nav>
+<main><div id="scorecard"></div>
+<section class="sec" id="sec0"><h2>Vocabulary <span class="rng">1–6</span></h2><div class="card" id="q0_0">
+  <div class="qn">Questions 1–6</div>
+  <p class="stem">Match each term to its meaning.</p>
+  <div class="tray" id="tray0_0"><span class="trayempty">all placed</span><button type="button" class="tile" id="tile0_0_4" data-k="0_0" data-i="4">the objects stick together</button><button type="button" class="tile" id="tile0_0_3" data-k="0_0" data-i="3">the objects separate, but some kinetic energy is lost</button><button type="button" class="tile" id="tile0_0_5" data-k="0_0" data-i="5">a quantity with a size and a direction</button><button type="button" class="tile" id="tile0_0_0" data-k="0_0" data-i="0">an object’s mass times its velocity</button><button type="button" class="tile" id="tile0_0_1" data-k="0_0" data-i="1">the total momentum before a collision equals the total after</button><button type="button" class="tile" id="tile0_0_2" data-k="0_0" data-i="2">a collision in which no kinetic energy is lost</button></div>
+  <div class="slots"><div class="srow"><div class="snum">1.</div><div class="ssrc">Momentum</div><div class="mslot" id="slot0_0_0" data-k="0_0" data-i="0"></div><div class="reveal" id="rv0_0_0"></div></div><div class="srow"><div class="snum">2.</div><div class="ssrc">Conservation of momentum</div><div class="mslot" id="slot0_0_1" data-k="0_0" data-i="1"></div><div class="reveal" id="rv0_0_1"></div></div><div class="srow"><div class="snum">3.</div><div class="ssrc">Elastic collision</div><div class="mslot" id="slot0_0_2" data-k="0_0" data-i="2"></div><div class="reveal" id="rv0_0_2"></div></div><div class="srow"><div class="snum">4.</div><div class="ssrc">Inelastic collision</div><div class="mslot" id="slot0_0_3" data-k="0_0" data-i="3"></div><div class="reveal" id="rv0_0_3"></div></div><div class="srow"><div class="snum">5.</div><div class="ssrc">Perfectly inelastic collision</div><div class="mslot" id="slot0_0_4" data-k="0_0" data-i="4"></div><div class="reveal" id="rv0_0_4"></div></div><div class="srow"><div class="snum">6.</div><div class="ssrc">Vector</div><div class="mslot" id="slot0_0_5" data-k="0_0" data-i="5"></div><div class="reveal" id="rv0_0_5"></div></div></div>
+</div></section>
+<section class="sec" id="sec1"><h2>Multiple Choice <span class="rng">7–14</span></h2><div class="card" id="q1_0">
+  <div class="qn">Question 7</div>
+  <p class="stem">Momentum is a vector because it has</p>
+  <div class="opts"><button type="button" class="opt" id="o1_0_0" data-k="1_0" data-i="0"><span class="ol">a</span><span>a size only</span></button><button type="button" class="opt" id="o1_0_1" data-k="1_0" data-i="1"><span class="ol">b</span><span>a size and a direction</span></button><button type="button" class="opt" id="o1_0_2" data-k="1_0" data-i="2"><span class="ol">c</span><span>units of joules</span></button><button type="button" class="opt" id="o1_0_3" data-k="1_0" data-i="3"><span class="ol">d</span><span>no units</span></button></div>
+  <div class="reveal" id="rv1_0"></div>
+</div><div class="card" id="q1_1">
+  <div class="qn">Question 8</div>
+  <p class="stem">An object’s velocity doubles while its mass stays the same. Its momentum</p>
+  <div class="opts"><button type="button" class="opt" id="o1_1_0" data-k="1_1" data-i="0"><span class="ol">a</span><span>doubles</span></button><button type="button" class="opt" id="o1_1_1" data-k="1_1" data-i="1"><span class="ol">b</span><span>stays the same</span></button><button type="button" class="opt" id="o1_1_2" data-k="1_1" data-i="2"><span class="ol">c</span><span>is four times as large</span></button><button type="button" class="opt" id="o1_1_3" data-k="1_1" data-i="3"><span class="ol">d</span><span>is half as large</span></button></div>
+  <div class="reveal" id="rv1_1"></div>
+</div><div class="card" id="q1_2">
+  <div class="qn">Question 9</div>
+  <p class="stem">A 2 kg cart moving right at 3 m/s hits an identical cart moving left at 3 m/s. They stick together. Afterwards the carts</p>
+  <div class="opts"><button type="button" class="opt" id="o1_2_0" data-k="1_2" data-i="0"><span class="ol">a</span><span>move right at 3 m/s</span></button><button type="button" class="opt" id="o1_2_1" data-k="1_2" data-i="1"><span class="ol">b</span><span>move left at 3 m/s</span></button><button type="button" class="opt" id="o1_2_2" data-k="1_2" data-i="2"><span class="ol">c</span><span>are at rest</span></button><button type="button" class="opt" id="o1_2_3" data-k="1_2" data-i="3"><span class="ol">d</span><span>move right at 6 m/s</span></button></div>
+  <div class="reveal" id="rv1_2"></div>
+</div><div class="card" id="q1_3">
+  <div class="qn">Question 10</div>
+  <p class="stem">Which quantity is conserved in every kind of collision?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_3_0" data-k="1_3" data-i="0"><span class="ol">a</span><span>kinetic energy</span></button><button type="button" class="opt" id="o1_3_1" data-k="1_3" data-i="1"><span class="ol">b</span><span>the speed of each object</span></button><button type="button" class="opt" id="o1_3_2" data-k="1_3" data-i="2"><span class="ol">c</span><span>momentum</span></button><button type="button" class="opt" id="o1_3_3" data-k="1_3" data-i="3"><span class="ol">d</span><span>the velocity of each object</span></button></div>
+  <div class="reveal" id="rv1_3"></div>
+</div><div class="card" id="q1_4">
+  <div class="qn">Question 11</div>
+  <p class="stem">Two steel balls collide and bounce apart. The total kinetic energy is 20 J before and 20 J after. What kind of collision is it?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_4_0" data-k="1_4" data-i="0"><span class="ol">a</span><span>inelastic</span></button><button type="button" class="opt" id="o1_4_1" data-k="1_4" data-i="1"><span class="ol">b</span><span>perfectly inelastic</span></button><button type="button" class="opt" id="o1_4_2" data-k="1_4" data-i="2"><span class="ol">c</span><span>momentum was not conserved</span></button><button type="button" class="opt" id="o1_4_3" data-k="1_4" data-i="3"><span class="ol">d</span><span>elastic</span></button></div>
+  <div class="reveal" id="rv1_4"></div>
+</div><div class="card" id="q1_5">
+  <div class="qn">Question 12</div>
+  <p class="stem">Two carts collide and bounce apart. The total kinetic energy is 30 J before and 18 J after. What kind of collision is it?</p>
+  <div class="opts"><button type="button" class="opt" id="o1_5_0" data-k="1_5" data-i="0"><span class="ol">a</span><span>elastic</span></button><button type="button" class="opt" id="o1_5_1" data-k="1_5" data-i="1"><span class="ol">b</span><span>inelastic</span></button><button type="button" class="opt" id="o1_5_2" data-k="1_5" data-i="2"><span class="ol">c</span><span>perfectly inelastic</span></button><button type="button" class="opt" id="o1_5_3" data-k="1_5" data-i="3"><span class="ol">d</span><span>momentum was not conserved</span></button></div>
+  <div class="reveal" id="rv1_5"></div>
+</div><div class="card" id="q1_6">
+  <div class="qn">Question 13</div>
+  <p class="stem">In an inelastic collision, the missing kinetic energy</p>
+  <div class="opts"><button type="button" class="opt" id="o1_6_0" data-k="1_6" data-i="0"><span class="ol">a</span><span>becomes thermal energy and sound</span></button><button type="button" class="opt" id="o1_6_1" data-k="1_6" data-i="1"><span class="ol">b</span><span>is destroyed</span></button><button type="button" class="opt" id="o1_6_2" data-k="1_6" data-i="2"><span class="ol">c</span><span>becomes momentum</span></button><button type="button" class="opt" id="o1_6_3" data-k="1_6" data-i="3"><span class="ol">d</span><span>becomes mass</span></button></div>
+  <div class="reveal" id="rv1_6"></div>
+</div><div class="card" id="q1_7">
+  <div class="qn">Question 14</div>
+  <p class="stem">A cannon at rest fires a cannonball forward, and the cannon rolls backward. The cannon rolls backward because</p>
+  <div class="opts"><button type="button" class="opt" id="o1_7_0" data-k="1_7" data-i="0"><span class="ol">a</span><span>the cannonball has no momentum</span></button><button type="button" class="opt" id="o1_7_1" data-k="1_7" data-i="1"><span class="ol">b</span><span>kinetic energy is conserved</span></button><button type="button" class="opt" id="o1_7_2" data-k="1_7" data-i="2"><span class="ol">c</span><span>the cannon is heavier</span></button><button type="button" class="opt" id="o1_7_3" data-k="1_7" data-i="3"><span class="ol">d</span><span>the total momentum must stay zero</span></button></div>
+  <div class="reveal" id="rv1_7"></div>
+</div></section>
+<section class="sec" id="sec2"><h2>True or False <span class="rng">15–18</span></h2><div class="card tfcard" id="q2_0">
+  <div class="qn">Question 15</div>
+  <p class="stem">A parked bus has zero momentum.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_0_1" data-k="2_0" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_0_0" data-k="2_0" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_0"></div>
+</div><div class="card tfcard" id="q2_1">
+  <div class="qn">Question 16</div>
+  <p class="stem">Kinetic energy can be negative.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_1_1" data-k="2_1" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_1_0" data-k="2_1" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_1"></div>
+</div><div class="card tfcard" id="q2_2">
+  <div class="qn">Question 17</div>
+  <p class="stem">Momentum is conserved only in elastic collisions.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_2_1" data-k="2_2" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_2_0" data-k="2_2" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_2"></div>
+</div><div class="card tfcard" id="q2_3">
+  <div class="qn">Question 18</div>
+  <p class="stem">If right is positive, a cart moving left has negative momentum.</p>
+  <div class="opts tf">
+    <button type="button" class="opt" id="o2_3_1" data-k="2_3" data-i="1"><span class="ol">T</span><span>True</span></button>
+    <button type="button" class="opt" id="o2_3_0" data-k="2_3" data-i="0"><span class="ol">F</span><span>False</span></button>
+  </div>
+  <div class="reveal" id="rv2_3"></div>
+</div></section>
+<section class="sec" id="sec3"><h2>Calculations (3 points each) <span class="rng">19–23</span></h2><p class="secnote">Work each one out on paper first. Right is positive: type a minus sign for anything moving left.</p><div class="card" id="q3_0">
+  <div class="qn">Question 19 · 3 points</div>
+  <p class="stem">Find the momentum of a 1,200 kg car moving at 18 m/s.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_0" data-k="3_0" placeholder="answer"><span class="unit">kg·m/s</span></div>
+  <div class="reveal" id="rv3_0"></div>
+</div><div class="card" id="q3_1">
+  <div class="qn">Question 20 · 3 points</div>
+  <p class="stem">A 0.45 kg soccer ball has a momentum of 9.0 kg·m/s. Find its velocity.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_1" data-k="3_1" placeholder="answer"><span class="unit">m/s</span></div>
+  <div class="reveal" id="rv3_1"></div>
+</div><div class="card" id="q3_2">
+  <div class="qn">Question 21 · 3 points</div>
+  <p class="stem">A 2.0 kg cart moving at 9.0 m/s runs into a 1.0 kg cart at rest. They stick together. Find their velocity afterwards.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_2" data-k="3_2" placeholder="answer"><span class="unit">m/s</span></div>
+  <div class="reveal" id="rv3_2"></div>
+</div><div class="card" id="q3_3">
+  <div class="qn">Question 22 · 3 points</div>
+  <p class="stem">A 2.0 kg cart moving right at 3.0 m/s collides head-on with a 3.0 kg cart moving left at 7.0 m/s. They stick together. Find their velocity afterwards.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_3" data-k="3_3" placeholder="answer"><span class="unit">m/s</span></div>
+  <div class="reveal" id="rv3_3"></div>
+</div><div class="card" id="q3_4">
+  <div class="qn">Question 23 · 3 points</div>
+  <p class="stem">A 0.50 kg ball moving right at 4.0 m/s hits a 1.5 kg ball at rest. The 0.50 kg ball bounces straight back at 2.0 m/s. Find the velocity of the 1.5 kg ball.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in3_4" data-k="3_4" placeholder="answer"><span class="unit">m/s</span></div>
+  <div class="reveal" id="rv3_4"></div>
+</div></section>
+<section class="sec" id="sec4"><h2>Multi-Part Problems <span class="rng">24–31</span></h2><p class="secnote">Questions about the same collision share the same numbers.</p><div class="card" id="q4_0">
+  <div class="qn">Question 24</div>
+  <p class="stem">A 2.0 kg cart moving right at 6.0 m/s hits a 4.0 kg cart at rest. Afterwards the 2.0 kg cart is at rest and the 4.0 kg cart moves right at 3.0 m/s. Find the total momentum before the collision.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in4_0" data-k="4_0" placeholder="answer"><span class="unit">kg·m/s</span></div>
+  <div class="reveal" id="rv4_0"></div>
+</div><div class="card" id="q4_1">
+  <div class="qn">Question 25</div>
+  <p class="stem">For the same collision, find the total momentum after.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in4_1" data-k="4_1" placeholder="answer"><span class="unit">kg·m/s</span></div>
+  <div class="reveal" id="rv4_1"></div>
+</div><div class="card" id="q4_2">
+  <div class="qn">Question 26 · 2 points</div>
+  <p class="stem">For the same collision, find the total kinetic energy before.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in4_2" data-k="4_2" placeholder="answer"><span class="unit">J</span></div>
+  <div class="reveal" id="rv4_2"></div>
+</div><div class="card" id="q4_3">
+  <div class="qn">Question 27 · 2 points</div>
+  <p class="stem">For the same collision, find the total kinetic energy after.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in4_3" data-k="4_3" placeholder="answer"><span class="unit">J</span></div>
+  <div class="reveal" id="rv4_3"></div>
+</div><div class="card" id="q4_4">
+  <div class="qn">Question 28</div>
+  <p class="stem">What kind of collision was it?</p>
+  <div class="opts"><button type="button" class="opt" id="o4_4_0" data-k="4_4" data-i="0"><span class="ol">a</span><span>elastic</span></button><button type="button" class="opt" id="o4_4_1" data-k="4_4" data-i="1"><span class="ol">b</span><span>perfectly inelastic</span></button><button type="button" class="opt" id="o4_4_2" data-k="4_4" data-i="2"><span class="ol">c</span><span>inelastic</span></button><button type="button" class="opt" id="o4_4_3" data-k="4_4" data-i="3"><span class="ol">d</span><span>momentum was not conserved</span></button></div>
+  <div class="reveal" id="rv4_4"></div>
+</div><div class="card" id="q4_5">
+  <div class="qn">Question 29</div>
+  <p class="stem">How can you tell what kind of collision it was?</p>
+  <div class="opts"><button type="button" class="opt" id="o4_5_0" data-k="4_5" data-i="0"><span class="ol">a</span><span>the carts stuck together</span></button><button type="button" class="opt" id="o4_5_1" data-k="4_5" data-i="1"><span class="ol">b</span><span>the carts separated, and kinetic energy was lost</span></button><button type="button" class="opt" id="o4_5_2" data-k="4_5" data-i="2"><span class="ol">c</span><span>no kinetic energy was lost</span></button><button type="button" class="opt" id="o4_5_3" data-k="4_5" data-i="3"><span class="ol">d</span><span>momentum was lost</span></button></div>
+  <div class="reveal" id="rv4_5"></div>
+</div><div class="card" id="q4_6">
+  <div class="qn">Question 30</div>
+  <p class="stem">A 50 kg student stands at rest on roller skates and throws a 2.0 kg fruitcake to the right at 15 m/s. What was the total momentum of the student and the fruitcake before the throw?</p>
+  <div class="opts"><button type="button" class="opt" id="o4_6_0" data-k="4_6" data-i="0"><span class="ol">a</span><span>zero</span></button><button type="button" class="opt" id="o4_6_1" data-k="4_6" data-i="1"><span class="ol">b</span><span>30 kg·m/s</span></button><button type="button" class="opt" id="o4_6_2" data-k="4_6" data-i="2"><span class="ol">c</span><span>750 kg·m/s</span></button><button type="button" class="opt" id="o4_6_3" data-k="4_6" data-i="3"><span class="ol">d</span><span>780 kg·m/s</span></button></div>
+  <div class="reveal" id="rv4_6"></div>
+</div><div class="card" id="q4_7">
+  <div class="qn">Question 31 · 3 points</div>
+  <p class="stem">For the same throw, find the student’s velocity afterwards.</p>
+  <div class="numwrap"><input type="text" inputmode="decimal" id="in4_7" data-k="4_7" placeholder="answer"><span class="unit">m/s</span></div>
+  <div class="reveal" id="rv4_7"></div>
+</div></section>
+</main>
+<div id="gradebar"><input id="nameinput" placeholder="Type your name" autocomplete="name"><button id="gradebtn">GRADE ME</button></div>
+<div id="overlay"><div id="modalbox"><h2 id="mtitle"></h2><p id="mtext"></p><div class="row"><button id="mgo">Go back</button><button id="many">Grade anyway</button></div></div></div>
+
+<script>
+const SECTIONS=[{"name":"Vocabulary","items":[{"t":"match","tiles":[{"text":"an object’s mass times its velocity","e":""},{"text":"the total momentum before a collision equals the total after","e":""},{"text":"a collision in which no kinetic energy is lost","e":""},{"text":"the objects separate, but some kinetic energy is lost","e":""},{"text":"the objects stick together","e":""},{"text":"a quantity with a size and a direction","e":""}]}]},{"name":"Multiple Choice","items":[{"t":"mc","a":1,"o":["a size only","a size and a direction","units of joules","no units"],"e":"","p":1},{"t":"mc","a":0,"o":["doubles","stays the same","is four times as large","is half as large"],"e":"","p":1},{"t":"mc","a":2,"o":["move right at 3 m/s","move left at 3 m/s","are at rest","move right at 6 m/s"],"e":"Total momentum is +6 − 6 = 0.","p":1},{"t":"mc","a":2,"o":["kinetic energy","the speed of each object","momentum","the velocity of each object"],"e":"","p":1},{"t":"mc","a":3,"o":["inelastic","perfectly inelastic","momentum was not conserved","elastic"],"e":"No kinetic energy was lost.","p":1},{"t":"mc","a":1,"o":["elastic","inelastic","perfectly inelastic","momentum was not conserved"],"e":"Energy was lost, but they separated.","p":1},{"t":"mc","a":0,"o":["becomes thermal energy and sound","is destroyed","becomes momentum","becomes mass"],"e":"","p":1},{"t":"mc","a":3,"o":["the cannonball has no momentum","kinetic energy is conserved","the cannon is heavier","the total momentum must stay zero"],"e":"Zero before, so the two momenta must cancel after.","p":1}]},{"name":"True or False","items":[{"t":"tf","a":1,"e":"","p":1},{"t":"tf","a":0,"e":"The velocity is squared.","p":1},{"t":"tf","a":0,"e":"It is conserved in every collision.","p":1},{"t":"tf","a":1,"e":"","p":1}]},{"name":"Calculations (3 points each)","items":[{"t":"num","a":21600,"disp":"21600","u":"kg·m/s","e":"p = mv = (1,200)(18) = 21,600 kg·m/s","p":3},{"t":"num","a":20,"disp":"20","u":"m/s","e":"v = p ÷ m = 9.0 ÷ 0.45 = 20 m/s","p":3},{"t":"num","a":6,"disp":"6","u":"m/s","e":"(2.0)(9.0) = 18 kg·m/s. Combined mass 3.0 kg. v = 18 ÷ 3.0 = 6 m/s","p":3},{"t":"num","a":-3,"disp":"−3","u":"m/s","e":"(2.0)(+3.0) + (3.0)(−7.0) = 6.0 − 21 = −15 kg·m/s. Combined mass 5.0 kg. v = −15 ÷ 5.0 = −3 m/s (to the left)","p":3},{"t":"num","a":2,"disp":"2","u":"m/s","e":"Before: (0.50)(+4.0) = +2.0 kg·m/s. After: (0.50)(−2.0) + (1.5)v = 2.0, so 1.5v = 3.0 and v = +2 m/s","p":3}]},{"name":"Multi-Part Problems","items":[{"t":"num","a":12,"disp":"12","u":"kg·m/s","e":"(2.0)(6.0) + 0 = 12 kg·m/s","p":1},{"t":"num","a":12,"disp":"12","u":"kg·m/s","e":"0 + (4.0)(3.0) = 12 kg·m/s","p":1},{"t":"num","a":36,"disp":"36","u":"J","e":"½(2.0)(6.0)² = 36 J","p":2},{"t":"num","a":18,"disp":"18","u":"J","e":"½(4.0)(3.0)² = 18 J","p":2},{"t":"mc","a":2,"o":["elastic","perfectly inelastic","inelastic","momentum was not conserved"],"e":"The carts separated and kinetic energy was lost.","p":1},{"t":"mc","a":1,"o":["the carts stuck together","the carts separated, and kinetic energy was lost","no kinetic energy was lost","momentum was lost"],"e":"","p":1},{"t":"mc","a":0,"o":["zero","30 kg·m/s","750 kg·m/s","780 kg·m/s"],"e":"Both were at rest.","p":1},{"t":"num","a":-0.6,"disp":"−0.6","u":"m/s","e":"Fruitcake: (2.0)(+15) = +30 kg·m/s, so the student has −30. v = −30 ÷ 50 = −0.6 m/s","p":3}]}];
+const META=[{"name":"Vocabulary","first":1,"last":6},{"name":"Multiple Choice","first":7,"last":14},{"name":"True or False","first":15,"last":18},{"name":"Calculations (3 points each)","first":19,"last":23},{"name":"Multi-Part Problems","first":24,"last":31}];
+const TOTAL=45;
+const HIDE=true;
+let graded=false;
+const pick={}, placed={}, typed={};
+
+function normNum(s){
+  if(s===null||s===undefined)return null;
+  const t=String(s).replace(/[−–]/g,'-').replace(/[, ]/g,'').replace(/[^0-9eE.+-]/g,'');
+  if(t==='')return null;
+  const v=parseFloat(t);
+  return isFinite(v)?v:null;
+}
+/* a 1% band, so 3.00 and 2.99 and 3 all count */
+function numOk(got,want){
+  if(got===null)return false;
+  return Math.abs(got-want)<=Math.max(0.01,Math.abs(want)*0.01);
+}
+
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+  if(graded)return;
+  const k=b.dataset.k;
+  document.querySelectorAll('#q'+k+' .opt').forEach(o=>o.classList.remove('sel'));
+  b.classList.add('sel'); pick[k]=+b.dataset.i; chips();
+}));
+
+let held=null;
+function clearLive(){document.querySelectorAll('.mslot.live').forEach(s=>s.classList.remove('live'));}
+function refreshTray(k){
+  const tray=document.getElementById('tray'+k); if(!tray)return;
+  const e=tray.querySelector('.trayempty');
+  if(e)e.style.display=tray.querySelectorAll('.tile').length?'none':'block';
+}
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{
+  if(graded)return;
+  const k=t.dataset.k;
+  if(t.parentElement.classList.contains('mslot')){
+    delete placed[k+'|'+t.parentElement.dataset.i];
+    document.getElementById('tray'+k).appendChild(t); refreshTray(k); chips(); return;
+  }
+  if(held===t){held.classList.remove('pick');held=null;clearLive();return;}
+  if(held)held.classList.remove('pick');
+  held=t; t.classList.add('pick'); clearLive();
+  document.querySelectorAll('#q'+k+' .mslot').forEach(s=>s.classList.add('live'));
+}));
+document.querySelectorAll('.mslot').forEach(slot=>slot.addEventListener('click',()=>{
+  if(graded||!held)return;
+  const k=slot.dataset.k;
+  if(held.dataset.k!==k)return;
+  const sitting=slot.querySelector('.tile');
+  if(sitting){document.getElementById('tray'+k).appendChild(sitting);delete placed[k+'|'+slot.dataset.i];}
+  slot.appendChild(held); placed[k+'|'+slot.dataset.i]=+held.dataset.i;
+  held.classList.remove('pick'); held=null; clearLive(); refreshTray(k); chips();
+}));
+document.querySelectorAll('input[data-k]').forEach(inp=>inp.addEventListener('input',()=>{
+  if(graded)return; typed[inp.dataset.k]=inp.value; chips();
+}));
+
+function answeredIn(si){
+  let done=0,tot=0;
+  SECTIONS[si].items.forEach((it,ii)=>{
+    const k=si+'_'+ii;
+    if(it.t==='match'){it.tiles.forEach((_,ti)=>{tot++;if(placed[k+'|'+ti]!==undefined)done++;});}
+    else if(it.t==='num'){tot++;if((typed[k]||'').trim()!=='')done++;}
+    else{tot++;if(pick[k]!==undefined)done++;}
+  });
+  return [done,tot];
+}
+const nav=document.getElementById('nav');
+META.forEach((m,si)=>{
+  const b=document.createElement('button');
+  b.innerHTML=m.name.replace(/^Part [A-D] \u2014 /,'')+' <span class="chip" id="chip'+si+'"></span>';
+  b.onclick=()=>document.getElementById('sec'+si).scrollIntoView({behavior:'smooth',block:'start'});
+  nav.appendChild(b);
+});
+function chips(){
+  META.forEach((m,si)=>{
+    const [d,t]=answeredIn(si);
+    const el=document.getElementById('chip'+si); if(el)el.textContent=d+'/'+t;
+    nav.children[si].classList.toggle('done',d===t);
+  });
+}
+chips();
+
+function showModal(title,text,showAny){
+  document.getElementById('mtitle').textContent=title;
+  document.getElementById('mtext').textContent=text;
+  document.getElementById('many').style.display=showAny?'':'none';
+  document.getElementById('overlay').classList.add('on');
+}
+document.getElementById('mgo').onclick=()=>document.getElementById('overlay').classList.remove('on');
+document.getElementById('many').onclick=()=>{document.getElementById('overlay').classList.remove('on');doGrade();};
+document.getElementById('gradebtn').onclick=()=>{
+  if(graded)return;
+  if(!document.getElementById('nameinput').value.trim()){
+    showModal('Name needed','Type your name in the box before grading, so you can show this to Mr. Murray.',false);return;}
+  let miss=0; META.forEach((m,si)=>{const[d,t]=answeredIn(si);miss+=t-d;});
+  if(miss>0){showModal('Still blank','You have '+miss+' unanswered '+(miss===1?'question':'questions')+'. Go back, or grade it as it stands.',true);return;}
+  doGrade();
+};
+function say(id,good,html){
+  const el=document.getElementById(id); if(!el)return;
+  el.className='reveal on '+(good?'good':'bad'); el.innerHTML=html;
+}
+function doGrade(){
+  graded=true;
+  let score=0; const rows=[];
+  SECTIONS.forEach((sec,si)=>{
+    let sgot=0,stot=0;
+    sec.items.forEach((it,ii)=>{
+      const k=si+'_'+ii, card=document.getElementById('q'+k);
+      if(it.t==='match'){
+        let right=0;
+        it.tiles.forEach((tk,ti)=>{
+          stot++;
+          const ok=placed[k+'|'+ti]===ti;
+          if(ok){right++;score++;sgot++;}
+          const slot=document.getElementById('slot'+k+'_'+ti);
+          const tile=slot?slot.querySelector('.tile'):null;
+          if(tile)tile.classList.add(ok?'ok':'bad');
+          say('rv'+k+'_'+ti,ok,HIDE?(ok?'Correct':'Not correct'):'<b>'+tk.text+'</b> \u2014 '+tk.e);
+        });
+        card.classList.add(right===it.tiles.length?'ok':(right===0?'no':'part'));
+        return;
+      }
+      const P=it.p||1; stot+=P;
+      if(it.t==='num'){
+        const ok=numOk(normNum(typed[k]),it.a);
+        if(ok){score+=P;sgot+=P;}
+        const inp=document.getElementById('in'+k); if(inp)inp.disabled=true;
+        card.classList.add(ok?'ok':'no');
+        say('rv'+k,ok,HIDE?(ok?'Correct':'Not correct'):'<b>'+it.disp+' '+it.u+'</b> \u2014 '+it.e);
+      }else{
+        const got=pick[k], ok=got===it.a;
+        if(ok){score+=P;sgot+=P;}
+        const chosen=document.getElementById('o'+k+'_'+got); if(chosen)chosen.classList.add(ok?'ok':'no');
+        const right=document.getElementById('o'+k+'_'+it.a); if(right&&!HIDE)right.classList.add('ok');
+        card.classList.add(ok?'ok':'no');
+        const label=it.t==='tf'?(it.a?'True':'False'):(String.fromCharCode(97+it.a)+') '+it.o[it.a]);
+        say('rv'+k,ok,HIDE?(ok?'Correct':'Not correct'):'<b>'+label+'</b> \u2014 '+it.e);
+      }
+    });
+    rows.push([sec.name,sgot,stot]);
+  });
+  const sc=document.getElementById('scorecard');
+  sc.innerHTML='<div class="big">'+score+' / '+TOTAL+'</div>'
+    +'<div class="pct">'+Math.round(score/TOTAL*100)+'% \u00b7 '+document.getElementById('nameinput').value.trim()+' \u00b7 '+new Date().toLocaleString()+'</div>'
+    +'<table><tr><th>Part</th><th>Score</th></tr>'
+    +rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+' / '+r[2]+'</td></tr>').join('')+'</table>';
+  sc.classList.add('on');
+  document.querySelectorAll('.opt,.tile').forEach(o=>o.disabled=true);
+  const bar=document.getElementById('gradebar');
+  bar.classList.add('locked'); bar.innerHTML='Graded and locked \u2014 scroll up for your score';
+  sc.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script></body></html>
