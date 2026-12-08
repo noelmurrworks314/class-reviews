@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemistry Midterm Review</title>
+<style>
+:root{--navy:#2a4d3e;--navy2:#1d3a2e;--gold:#c8952d;--gold-soft:#f6ead2;--ink:#22303e;--soft:#55636f;
+ --paper:#f7f5ef;--card:#fff;--good:#2e7d4f;--good-bg:#e3f2e9;--bad:#b3392e;--bad-bg:#f9e5e2;--line:#d9d4c8;--c1:#1f6f93;--c2:#c26a12;--c3:#6a3fa0;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;padding-bottom:60px}
+header{background:var(--navy);color:#fff;padding:16px 18px 12px}
+header .kick{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700;text-transform:uppercase}
+header h1{font-family:Georgia,serif;font-size:25px;margin:3px 0 2px}
+header p{margin:0;font-size:13.5px;opacity:.88}
+#bar{position:sticky;top:0;z-index:40;background:var(--navy2);padding:8px 10px 9px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:7px}
+.tab{flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tab.on{background:#fff;color:var(--navy)}
+.tab.prac{background:var(--gold);color:#2b1d05}
+.tab.prac.on{background:#fff;color:#7a5410;box-shadow:0 0 0 2px var(--gold) inset}
+#prow{display:flex;align-items:center;gap:10px;padding-left:14px}
+#track{flex:1;height:10px;background:rgba(255,255,255,.2);border-radius:99px;position:relative}
+#fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);border-radius:99px;transition:width .4s}
+#knob{position:absolute;top:-9px;left:0;width:28px;height:28px;margin-left:-14px;transition:left .4s}
+#plabel{flex:0 0 auto;color:#fff;font-size:12px;opacity:.9;min-width:150px;text-align:right}
+main{max-width:920px;margin:0 auto;padding:16px 14px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 4px rgba(30,40,60,.05)}
+h2{font-family:Georgia,serif;font-size:20px;color:var(--navy);margin:0 0 6px}
+h3{font-size:15px;color:#7a5410;margin:14px 0 5px}
+p{margin:0 0 9px}
+.dir{font-size:13.5px;color:var(--soft);font-style:italic;margin-bottom:10px}
+.eq{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 4px}
+.pill{background:#fff;border:2px solid var(--navy);border-radius:8px;padding:5px 11px;font-family:Georgia,serif;font-size:15px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--gold-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.mini{border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:#fbfaf6}
+.mini b{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+.chip{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#2b1d05}
+.chip.sm{padding:5px 10px;font-size:12.5px}
+.detail{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;min-height:48px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.col{flex:1 1 280px;min-width:250px}
+label.sl{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
+input[type=range]{width:100%}
+select,input.tx{font-size:15px;padding:7px 10px;border:2px solid var(--line);border-radius:9px;font-family:inherit;background:#fff}
+.read{font-size:14.5px;background:#f4f2ec;border-radius:9px;padding:9px 12px}
+.read b{color:var(--navy)}
+svg{max-width:100%;height:auto}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 20px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn.gold{background:var(--gold);color:#2b1d05}
+.btn.alt{background:#e9e6dc;color:var(--navy)}
+.btn.sm{padding:7px 13px;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:default}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.flash{perspective:800px;height:138px;cursor:pointer}
+.finner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flash.flip .finner{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center}
+.ffront{background:var(--navy);color:#fff;font-weight:700;font-size:15.5px}
+.fback{background:var(--gold-soft);border:2px solid var(--gold);color:var(--ink);transform:rotateY(180deg);font-size:13px;line-height:1.35}
+.tw{overflow-x:auto}
+.scen{background:#f4f2ec;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:11px 14px;font-size:15px;font-style:italic;margin-bottom:10px}
+.stepc{border:2px solid var(--gold);background:var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-bottom:8px}
+.stepc .sn{font-weight:800;color:#7a2e2a;margin-right:6px}
+.stepc .alg{font-family:Georgia,serif;font-size:15.5px;display:block;margin-top:3px}
+/* sort game */
+.sortwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0}
+.bin{border:2px dashed var(--navy);border-radius:12px;padding:8px;min-height:92px;background:#fbfaf6}
+.bin h4{margin:0 0 6px;font-size:13.5px;color:var(--navy);text-align:center}
+.bin.good{border-color:var(--good);background:var(--good-bg)}
+.pool{display:flex;flex-wrap:wrap;gap:7px;min-height:44px;padding:8px;border:2px solid var(--line);border-radius:12px;background:#fff;margin:8px 0}
+.tok{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--ink)}
+.tok.sel{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 2px var(--gold)}
+.tok.right{border-color:var(--good);background:var(--good-bg)}.tok.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.bin .tok{margin:3px}
+/* periodic table */
+.pt{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;max-width:100%}
+.el{aspect-ratio:1;border:1px solid var(--line);border-radius:5px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;font-family:inherit;color:var(--ink);padding:0}
+.el.on{outline:3px solid var(--gold)}
+.el.m{background:#dbe9f6}.el.n{background:#fbe3d6}.el.md{background:#e8e0f5}.el.ng{background:#e3f2e9}.el.blank{border:0;background:transparent;cursor:default}
+.meter{height:12px;background:#eee;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--c2)}
+/* balancing */
+.beq{font-family:Georgia,serif;font-size:19px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.beq input{width:44px;font-size:18px;text-align:center;padding:5px 2px;border:2px solid var(--line);border-radius:8px}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tally span{border-radius:8px;padding:4px 9px;font-size:13.5px;font-weight:700;background:#f4f2ec}
+.tally span.ok{background:var(--good-bg);color:var(--good)}.tally span.no{background:var(--bad-bg);color:var(--bad)}
+/* equilibrium bars */
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fbfcfc}
+.barc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.barc i{display:block;width:70%;background:var(--c1);border-radius:6px 6px 0 0;transition:height .6s}
+.barc span{font-size:12px;font-weight:700;margin-top:4px;text-align:center}
+.lewis{font-family:Georgia,serif}
+/* practice */
+.zone{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:700;margin-bottom:6px}
+.stem{font-size:17px;font-weight:600;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.opt{border:2px solid var(--line);border-radius:10px;padding:10px 13px;font-size:15px;cursor:pointer;background:#fff;text-align:left;font-family:inherit;color:inherit}
+.opt.sel{border-color:var(--gold);background:var(--gold-soft);font-weight:600}
+.opt.right{border-color:var(--good);background:var(--good-bg);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.numrow{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.numrow input{font-size:17px;padding:9px 11px;width:150px;border:2px solid var(--line);border-radius:9px}
+.numrow input.right{border-color:var(--good);background:var(--good-bg)}
+.numrow input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.expl{font-size:14.5px;border-radius:9px;padding:10px 13px;margin:0 0 12px}
+.expl.good{background:var(--good-bg);border-left:4px solid var(--good)}
+.expl.bad{background:var(--bad-bg);border-left:4px solid var(--bad)}
+.big{font-family:Georgia,serif;font-size:50px;font-weight:800;color:var(--gold);line-height:1.1}
+.fact{background:var(--gold-soft);border:2px dashed var(--gold);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
+.topicpick label{display:block;font-size:15px;margin:4px 0}
+#nm{font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:9px;width:min(280px,100%)}
+#bubble{position:fixed;right:12px;top:104px;z-index:60;transform:translate(0,40px);opacity:0;pointer-events:none;display:flex;align-items:flex-start;gap:9px;max-width:min(520px,92vw);transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .4s}
+#bubble.on{transform:translate(0,0);opacity:1}
+#bubble .say{background:#fff;border:3px solid var(--gold);border-radius:16px;padding:9px 14px;font-size:14.5px;font-weight:600;color:var(--ink);position:relative;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#bubble .say:before{content:"";position:absolute;left:-12px;top:14px;border:6px solid transparent;border-right-color:var(--gold)}
+#bubble svg{flex:0 0 46px}
+@media (max-width:560px){#plabel{min-width:0;font-size:11px}header h1{font-size:21px}.pt{gap:2px}.el{font-size:9px}}
+</style></head><body>
+<header>
+  <div class="kick">Chemistry · Mrs. Murray</div>
+  <h1>Midterm Review</h1>
+  <p>Five units. Tap a tab to review it, play with the models, then hit Practice: ten questions per unit, new problems every time.</p>
+</header>
+<div id="bar">
+  <div id="tabs"></div>
+  <div id="prow"><div id="track"><div id="fill"></div><div id="knob"></div></div><div id="plabel">Practice not started</div></div>
+</div>
+<div id="bubble"><span id="bface"></span><div class="say" id="btext"></div></div>
+<main>
+
+<!-- =============================== UNIT 1 INTRO -->
+<section class="pane" id="pane-intro">
+ <div class="card"><h2>Physical or chemical?</h2>
+  <p>A <b>physical change</b> changes how a substance looks or where it is, but it is still the same substance (ice → water). A <b>chemical change</b> makes a <b>new substance</b> with new properties (iron → rust). A <b>chemical property</b> describes how a substance <i>can</i> react; a <b>physical property</b> can be observed without changing what it is.</p>
+  <div class="dir">Tap a card, then tap the bin it belongs in. Green means right. Clear the pool to win.</div>
+  <div id="sort1"></div>
+ </div>
+ <div class="card"><h2>Classifying matter</h2>
+  <div id="classfig"></div>
+  <div class="grid">
+   <div class="mini"><b>Element</b><br>One kind of atom. Cannot be broken down chemically. On the periodic table. (Cu, O₂, He)</div>
+   <div class="mini"><b>Compound</b><br>Two or more elements chemically bonded in a fixed ratio. One formula. (H₂O, NaCl, CO₂)</div>
+   <div class="mini"><b>Homogeneous mixture</b><br>Evenly mixed; looks like one thing. Also called a solution. (air, salt water, brass)</div>
+   <div class="mini"><b>Heterogeneous mixture</b><br>You can see the parts. Not uniform. (sand in water, salad, granite)</div>
+  </div>
+  <p style="margin-top:10px"><b>Pure substance</b> = element or compound (one formula). <b>Mixture</b> = two or more substances physically together, in any ratio, separable by physical means.</p>
+  <div class="dir">Sort these.</div>
+  <div id="sort2"></div>
+ </div>
+ <div class="card"><h2>Separating mixtures</h2>
+  <table class="t"><tr><th>Method</th><th>Uses this difference</th><th>Example</th></tr>
+  <tr><td>Filtration</td><td>particle size</td><td>sand out of water</td></tr>
+  <tr><td>Evaporation</td><td>one part evaporates, the other does not</td><td>salt out of salt water</td></tr>
+  <tr><td>Distillation</td><td>boiling points</td><td>alcohol out of water</td></tr>
+  <tr><td>Magnet</td><td>magnetism</td><td>iron filings out of sand</td></tr>
+  <tr><td>Decanting / settling</td><td>density</td><td>oil off water</td></tr></table>
+ </div>
+ <div class="card"><h2>Key terms</h2><div class="dir">Say the definition out loud before you flip.</div><div class="fgrid" id="flash1"></div></div>
+</section>
+
+<!-- =============================== UNIT 2 ATOM -->
+<section class="pane" id="pane-atom">
+ <div class="card"><h2>How the model of the atom changed</h2>
+  <div class="dir">Tap each scientist in order. Every new model came from a new piece of evidence.</div>
+  <div class="chips" id="histchips"></div>
+  <div class="row"><div class="col" id="histfig"></div><div class="col"><div class="detail" id="histdetail">Tap a name.</div></div></div>
+ </div>
+ <div class="card"><h2>Build an atom</h2>
+  <div class="dir">Slide the counts. The symbol, mass number, charge, and Bohr model update live. Change neutrons: isotope. Change electrons: ion. Change protons: a different element.</div>
+  <div class="row"><div class="col">
+   <label class="sl">Protons: <span id="pv"></span><input type="range" id="pr" min="1" max="20" value="11"></label>
+   <label class="sl">Neutrons: <span id="nv"></span><input type="range" id="ne" min="0" max="24" value="12"></label>
+   <label class="sl">Electrons: <span id="ev"></span><input type="range" id="el" min="0" max="22" value="11"></label>
+   <div class="read" id="atomread"></div></div>
+   <div class="col" id="atomfig"></div></div>
+  <div class="eq" style="margin-top:8px"><span class="pill">mass number = protons + neutrons</span><span class="pill">charge = protons − electrons</span><span class="pill">atomic number = protons = the element</span></div>
+ </div>
+ <div class="card"><h2>Periodic table explorer</h2>
+  <div class="dir">Tap an element. Watch the Bohr model, the valence electrons, the ion it forms, and the electronegativity meter. Go across a period and down a group and look for the patterns.</div>
+  <div class="pt" id="ptable"></div>
+  <div class="row" style="margin-top:10px"><div class="col" id="ptfig"></div><div class="col"><div class="read" id="ptread">Tap an element.</div><h3>Electronegativity (pull on shared electrons)</h3><div class="meter"><i id="enbar" style="width:0"></i></div><div style="font-size:13px;color:var(--soft);margin-top:4px">F is the strongest (4.0). Metals are weak. Noble gases don’t bond, so no value.</div></div></div>
+  <table class="t" style="margin-top:10px"><tr><th>Family</th><th>Group</th><th>Valence e⁻</th><th>Behavior</th></tr>
+  <tr><td>Alkali metals</td><td>1</td><td>1</td><td>Most reactive metals. Lose 1 e⁻ → 1+ ion.</td></tr>
+  <tr><td>Alkaline earth metals</td><td>2</td><td>2</td><td>Reactive metals. Lose 2 e⁻ → 2+ ion.</td></tr>
+  <tr><td>Transition metals</td><td>3–12</td><td>varies</td><td>Many form more than one charge → Roman numerals in names.</td></tr>
+  <tr><td>Halogens</td><td>17</td><td>7</td><td>Most reactive nonmetals. Gain 1 e⁻ → 1− ion.</td></tr>
+  <tr><td>Noble gases</td><td>18</td><td>8 (He: 2)</td><td>Full outer level. Unreactive.</td></tr></table>
+  <p><b>Same group → same valence electrons → same chemistry.</b> Same period → same number of energy levels. Metalloids (B, Si, Ge, As, Sb, Te) sit on the staircase.</p>
+ </div>
+ <div class="card"><h2>Nuclear chemistry</h2>
+  <div class="fgrid" id="flash2"></div>
+  <h3>Decay changes the element</h3>
+  <div class="dir">Pick a nuclide. The number of protons decides the element, so losing or gaining a proton makes a new element.</div>
+  <div class="chips" id="decaychips"></div><div class="detail" id="decaydetail"></div>
+  <h3>Half-life</h3>
+  <div class="dir">Each press is one half-life. Half of what is left decays — never all of it.</div>
+  <div class="row"><div class="col" id="hlfig"></div><div class="col"><div class="read" id="hlread"></div><p style="margin-top:8px"><button class="btn gold sm" id="hlbtn">One half-life passes</button> <button class="btn alt sm" id="hlreset">Reset</button></p></div></div>
+  <table class="t"><tr><th></th><th>Fission</th><th>Fusion</th></tr><tr><td>What happens</td><td>A large nucleus splits</td><td>Small nuclei join</td></tr><tr><td>Where</td><td>Nuclear power plants</td><td>The Sun and stars</td></tr><tr><td>Fuel</td><td>Uranium-235</td><td>Hydrogen</td></tr></table>
+ </div>
+</section>
+
+<!-- =============================== UNIT 3 ELECTRONS -->
+<section class="pane" id="pane-elec">
+ <div class="card"><h2>The three rules</h2>
+  <div class="grid">
+   <div class="mini"><b>Aufbau principle</b><br>Fill the lowest-energy orbital first. 1s → 2s → 2p → 3s → 3p → 4s → 3d.</div>
+   <div class="mini"><b>Pauli exclusion principle</b><br>An orbital holds at most 2 electrons, and they must have opposite spins (↑↓).</div>
+   <div class="mini"><b>Hund’s rule</b><br>In a sublevel, put one electron in each orbital (all ↑) before pairing any.</div>
+  </div>
+  <table class="t" style="margin-top:10px"><tr><th>Sublevel</th><th>Orbitals</th><th>Max electrons</th></tr><tr><td>s</td><td>1</td><td>2</td></tr><tr><td>p</td><td>3</td><td>6</td></tr><tr><td>d</td><td>5</td><td>10</td></tr></table>
+  <p>Level 1 holds 2, level 2 holds 8, level 3 holds 8 (through calcium). The superscripts in a configuration add up to the number of electrons.</p>
+ </div>
+ <div class="card"><h2>Configuration builder</h2>
+  <div class="dir">Pick an element, then add electrons one at a time and watch the three rules in action. Or press “Fill all.”</div>
+  <div class="row"><div class="col"><select id="cfgsel"></select> <button class="btn gold sm" id="cfgadd">Add an electron</button> <button class="btn alt sm" id="cfgfill">Fill all</button> <button class="btn alt sm" id="cfgreset">Reset</button>
+  <div class="read" id="cfgread" style="margin-top:10px"></div></div></div>
+  <div id="cfgfig" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><h2>Bohr model and Lewis dot symbol</h2>
+  <div class="dir">Same element as above. The Bohr model shows energy levels (2, 8, 8). The Lewis symbol shows only the valence electrons — the ones that do the bonding.</div>
+  <div class="row"><div class="col" id="bohr2"></div><div class="col"><div id="lewisatom"></div><div class="read" id="bohrread"></div></div></div>
+ </div>
+ <div class="card"><h2>Name that Bohr model</h2>
+  <div class="dir">Count the electrons on the rings (or the protons in the nucleus). Tap the element.</div>
+  <div class="row"><div class="col" id="bq_fig"></div><div class="col"><div class="chips" id="bq_opts"></div><div class="detail" id="bq_fb">Which element is this?</div><p><button class="btn alt sm" id="bq_new">New model</button></p></div></div>
+ </div>
+</section>
+
+<!-- =============================== UNIT 4 BONDS -->
+<section class="pane" id="pane-bond">
+ <div class="card"><h2>What kind of bond?</h2>
+  <div class="grid">
+   <div class="mini"><b>Ionic</b><br>Metal + nonmetal. Electrons <b>transferred</b>. Ions attract in a crystal lattice. High melting point, brittle, conducts only when dissolved or melted.</div>
+   <div class="mini"><b>Covalent</b><br>Nonmetal + nonmetal. Electrons <b>shared</b> in molecules. Low melting point, often liquid/gas, does not conduct.</div>
+   <div class="mini"><b>Polar covalent</b><br>Shared <b>unequally</b> — the more electronegative atom is δ−. (H–O, H–Cl)</div>
+   <div class="mini"><b>Nonpolar covalent</b><br>Shared equally — same or very similar electronegativity. (Cl–Cl, C–H)</div>
+   <div class="mini"><b>Metallic</b><br>Metal + metal. A “sea” of delocalized electrons. Conducts as a solid, malleable, shiny.</div>
+  </div>
+  <div class="dir" style="margin-top:10px">Pick two elements. The model uses metal/nonmetal and the electronegativity difference.</div>
+  <div class="row"><div class="col"><select id="bA"></select> and <select id="bB"></select></div><div class="col"><div class="detail" id="bondread"></div></div></div>
+ </div>
+ <div class="card"><h2>Naming and formulas</h2>
+  <div class="tw"><table class="t"><tr><th>Type</th><th>How to name it</th><th>Examples</th></tr>
+  <tr><td>Ionic, fixed-charge metal</td><td>metal name + nonmetal with “-ide” (or the polyatomic ion name). No prefixes. Criss-cross charges for the formula.</td><td>NaCl sodium chloride · Al₂O₃ aluminum oxide · Ca(NO₃)₂ calcium nitrate</td></tr>
+  <tr><td>Ionic, transition metal</td><td>Roman numeral = the metal’s charge (work it out from the anion).</td><td>FeCl₃ iron (III) chloride · CuO copper (II) oxide · PbO₂ lead (IV) oxide</td></tr>
+  <tr><td>Covalent</td><td>Prefixes on both (mono- only on the second): mono, di, tri, tetra, penta, hexa. Second ends in “-ide.”</td><td>CO carbon monoxide · N₂O₄ dinitrogen tetroxide · PCl₅ phosphorus pentachloride</td></tr>
+  <tr><td>Acid</td><td>-ide → hydro___ic acid · -ate → ___ic acid · -ite → ___ous acid</td><td>HCl hydrochloric · H₂SO₄ sulfuric · H₂SO₃ sulfurous</td></tr></table></div>
+  <div class="dir">Name it in your head, then reveal.</div>
+  <div class="row"><div class="col"><div class="stem lewis" id="nmq" style="font-size:24px"></div><p><button class="btn gold sm" id="nmreveal">Reveal</button> <button class="btn alt sm" id="nmnew">New one</button></p></div><div class="col"><div class="detail" id="nmans">—</div></div></div>
+ </div>
+ <div class="card"><h2>Lewis structures</h2>
+  <div class="dir">Tap a formula. Count the valence electrons, then check: every atom (except H) wants 8, bonds are lines, lone pairs are dots, ions get brackets and charges.</div>
+  <div class="chips" id="lwchips"></div>
+  <div class="row"><div class="col" id="lwfig"></div><div class="col"><div class="detail" id="lwread"></div></div></div>
+ </div>
+ <div class="card"><h2>Shape (VSEPR) and polarity</h2>
+  <div class="dir">Electron pairs repel, so they spread as far apart as possible. Set the pairs on the central atom.</div>
+  <div class="row"><div class="col"><label class="sl">Bonding pairs on the central atom: <span id="bpv"></span><input type="range" id="bp" min="2" max="4" value="4"></label><label class="sl">Lone pairs on the central atom: <span id="lpv"></span><input type="range" id="lp" min="0" max="2" value="0"></label><div class="read" id="shaperead"></div></div><div class="col" id="shapefig"></div></div>
+  <table class="t"><tr><th>Bonding</th><th>Lone</th><th>Shape</th><th>Example</th><th>Polar?</th></tr>
+  <tr><td>2</td><td>0</td><td>linear</td><td>CO₂</td><td>no (symmetric)</td></tr><tr><td>3</td><td>0</td><td>trigonal planar</td><td>BF₃</td><td>no</td></tr><tr><td>4</td><td>0</td><td>tetrahedral</td><td>CH₄, CCl₄</td><td>no, if all four are the same</td></tr><tr><td>3</td><td>1</td><td>trigonal pyramidal</td><td>NH₃</td><td>yes</td></tr><tr><td>2</td><td>2</td><td>bent</td><td>H₂O</td><td>yes</td></tr></table>
+ </div>
+ <div class="card"><h2>Intermolecular forces</h2>
+  <p><b>Intra</b>molecular = the bonds inside a molecule. <b>Inter</b>molecular = the attractions between molecules — much weaker, and the thing that sets boiling point, surface tension, and viscosity. Stronger IMF → higher boiling point.</p>
+  <div class="grid">
+   <div class="mini"><b>London dispersion (weakest)</b><br>Every molecule has it; it is the only one for nonpolar molecules and noble gases. Grows with size.</div>
+   <div class="mini"><b>Dipole–dipole (middle)</b><br>Polar molecules: δ+ of one attracts δ− of the next. (HCl, HBr)</div>
+   <div class="mini"><b>Hydrogen bonding (strongest)</b><br>H bonded to N, O, or F. (H₂O, NH₃, HF) Why water has such a high boiling point and surface tension.</div>
+  </div>
+  <div class="dir" style="margin-top:10px">Sort each substance by its strongest IMF.</div>
+  <div id="sort3"></div>
+ </div>
+</section>
+
+<!-- =============================== UNIT 5 REACTIONS -->
+<section class="pane" id="pane-rxn">
+ <div class="card"><h2>Reading a reaction</h2>
+  <div class="eq"><span class="pill">reactants → products</span><span class="pill">(s) (l) (g) (aq)</span><span class="pill">Δ = heat added</span><span class="pill">⇌ = reversible</span></div>
+  <p><b>Coefficient</b> = how many units (in front). <b>Subscript</b> = how many atoms in the formula (never change it to balance!). <b>Law of Conservation of Mass:</b> atoms are rearranged, never created or destroyed, so mass before = mass after — that is <i>why</i> we balance.</p>
+  <div class="row"><div class="col"><label class="sl">Mass of reactant A: <span id="maV"></span> g<input type="range" id="ma" min="5" max="100" step="5" value="24"></label><label class="sl">Mass of reactant B: <span id="mbV"></span> g<input type="range" id="mb" min="5" max="100" step="5" value="16"></label></div><div class="col"><div class="read" id="massread"></div></div></div>
+  <h3>Evidence a reaction happened</h3>
+  <div class="chips" style="pointer-events:none"><span class="chip">color change</span><span class="chip">gas / bubbles</span><span class="chip">precipitate (solid)</span><span class="chip">temperature change</span><span class="chip">light</span></div>
+  <p style="font-size:14px">None of these is proof by itself — boiling water bubbles too. The real test: did a <b>new substance</b> form?</p>
+ </div>
+ <div class="card"><h2>Balancing trainer</h2>
+  <div class="dir">Type coefficients. The atom tally updates as you type — green when both sides match. Leave a 1 blank.</div>
+  <div id="balbox"></div>
+  <p><button class="btn alt sm" id="balnew">New equation</button> <button class="btn gold sm" id="balshow">Show me</button></p>
+ </div>
+ <div class="card"><h2>Five types of reactions</h2>
+  <table class="t"><tr><th>Type</th><th>Pattern</th><th>Example</th></tr>
+  <tr><td>Synthesis</td><td>A + B → AB</td><td>2Na + Cl₂ → 2NaCl</td></tr>
+  <tr><td>Decomposition</td><td>AB → A + B</td><td>2H₂O → 2H₂ + O₂ (electrolysis)</td></tr>
+  <tr><td>Single replacement</td><td>A + BC → AC + B</td><td>Zn + CuSO₄ → ZnSO₄ + Cu</td></tr>
+  <tr><td>Double replacement</td><td>AB + CD → AD + CB</td><td>AgNO₃ + NaCl → AgCl + NaNO₃ · acid + base → salt + water (neutralization)</td></tr>
+  <tr><td>Combustion</td><td>CₓHᵧ + O₂ → CO₂ + H₂O</td><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td></tr></table>
+  <div class="dir">Sort these equations.</div>
+  <div id="sort4"></div>
+ </div>
+ <div class="card"><h2>Will it react? The activity series</h2>
+  <div class="eq"><span class="pill">Li K Ba Ca Na Mg Al Zn Fe Ni Sn Pb (H) Cu Ag Au</span><span class="pill">F₂ Cl₂ Br₂ I₂</span></div>
+  <p>A free element can only replace an element that is <b>below</b> it on the series. Above H means it reacts with acids to make H₂.</p>
+  <div class="row"><div class="col"><select id="asA"></select> + <select id="asB"></select></div><div class="col"><div class="detail" id="asread"></div></div></div>
+  <h3>Predicting products — the recipe</h3>
+  <table class="t"><tr><th>If you see…</th><th>Then…</th></tr>
+  <tr><td>two elements</td><td>synthesis: combine, criss-cross charges</td></tr>
+  <tr><td>one compound, heated</td><td>decomposition: carbonate → oxide + CO₂ · hydroxide → oxide + H₂O · chlorate → chloride + O₂ · binary → elements</td></tr>
+  <tr><td>element + compound</td><td>single replacement: check the series, swap, criss-cross</td></tr>
+  <tr><td>two compounds (aq)</td><td>double replacement: swap partners, criss-cross</td></tr>
+  <tr><td>CₓHᵧ + O₂</td><td>combustion: CO₂ + H₂O</td></tr></table>
+ </div>
+ <div class="card"><h2>Equilibrium and Le Châtelier</h2>
+  <p>At <b>equilibrium</b> the forward and reverse rates are equal, so concentrations stop changing (the reaction keeps going). <b>Le Châtelier:</b> stress the system and it shifts to undo the stress.</p>
+  <div class="dir">Pick a reaction, then apply a stress and watch where it shifts.</div>
+  <div class="chips" id="eqchips"></div>
+  <div class="lewis" id="eqtitle" style="font-size:19px;margin:4px 0 8px"></div>
+  <div class="bars" id="eqbars"></div>
+  <div class="chips" id="stresschips" style="margin-top:10px"></div>
+  <div class="detail" id="eqread">Choose a stress.</div>
+  <table class="t" style="margin-top:10px"><tr><th>Stress</th><th>Shift</th></tr><tr><td>Add a substance</td><td>away from it</td></tr><tr><td>Remove a substance</td><td>toward it</td></tr><tr><td>Raise temperature</td><td>away from the heat term (endothermic direction)</td></tr><tr><td>Lower temperature</td><td>toward the heat term</td></tr><tr><td>Raise pressure</td><td>toward fewer moles of gas</td></tr><tr><td>Add a solid</td><td>no shift — solids don’t count</td></tr></table>
+ </div>
+</section>
+
+<!-- =============================== PRACTICE -->
+<section class="pane" id="pane-prac"><div id="prac"></div></section>
+</main>
+<script>
+/* ============================================================ helpers */
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(p=>p[1]);
+const fmt=x=>{const r=Math.round(x*100)/100;return (Object.is(r,-0)?0:r).toLocaleString('en-US',{maximumFractionDigits:2}).replace('-','−');};
+const SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+const sub=s=>String(s).replace(/[0-9]/g,d=>SUB[d]);
+const FACE=s=>`<svg width="${s}" height="${s}" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#f6ead2" stroke="#c8952d" stroke-width="3"/><path d="M8 20 Q10 6 23 6 Q36 6 38 20 Q36 13 23 12 Q10 13 8 20z" fill="#5a3a1e"/><circle cx="16" cy="24" r="5.5" fill="none" stroke="#22303e" stroke-width="1.8"/><circle cx="30" cy="24" r="5.5" fill="none" stroke="#22303e" stroke-width="1.8"/><line x1="21.5" y1="24" x2="24.5" y2="24" stroke="#22303e" stroke-width="1.8"/><circle cx="16" cy="24" r="2" fill="#22303e"/><circle cx="30" cy="24" r="2" fill="#22303e"/><path d="M15 33 Q23 39 31 33" fill="none" stroke="#22303e" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+$('bface').innerHTML=FACE(46);$('knob').innerHTML=FACE(28);
+
+/* ============================================================ Mrs. Murray */
+const QUIPS=["Mrs. Murray adjusts her glasses and nods.","Mrs. Murray is pretending not to be impressed.","Mrs. Murray’s dog just did a victory lap around the room. He does that for everything, but still.","Somewhere, Mrs. Murray just felt that.","Mrs. Murray raises her cocoa in your direction.","Mrs. Murray approves. Do not let it go to your head.","Mrs. Murray saw that. Carry on.","Right formula AND right charge? Mrs. Murray may need to sit down. She sits down a lot lately.","Mrs. Murray wrote that one down to show the baby someday."];
+const NUDGES=["Mrs. Murray has seen worse. Read the explanation and keep going.","Mrs. Murray says: that one is on the midterm. Read why.","Mrs. Murray peers over her glasses. Just slightly.","Close only counts in horseshoes and Le Châtelier shifts. Read the fix.","Mrs. Murray’s dog could have guessed that one. Possibly did.","Mrs. Murray believes in you slightly more than this answer suggests."];
+const FACTS=["Fun fact: Mrs. Murray’s dog has never once been tired.","Fun fact: Mrs. Murray can name every bone in the body but not where she put her keys.","Fun fact: Mrs. Murray’s cocoa-to-coffee ratio is a trade secret.","Fun fact: Mrs. Murray’s glasses have witnessed more Lewis structures than any glasses alive.","Fun fact: Mrs. Murray does not know if the baby is a boy or a girl, but she knows it is made of atoms.","Fun fact: Mrs. Murray’s dog treats the activity series as a to-do list.","Fun fact: Mrs. Murray has never gotten her dog to sit still for a full half-life.","Fun fact: Mrs. Murray once explained the femur to a chemistry class by accident. Nobody minded.","Fun fact: Mrs. Murray considers cocoa both a homogeneous mixture and a food group.","Fun fact: baby Murray is already, technically, enrolled in chemistry.","Fun fact: Mrs. Murray’s dog has more kinetic energy than the whole periodic table.","Fun fact: Mrs. Murray can spot an unbalanced equation from across the room, even without her glasses.","Fun fact: Mrs. Murray’s lab coat has a cocoa stain shaped like Ohio.","Fun fact: Mrs. Murray has been “about to take the dog for a short walk” since Tuesday.","Fun fact: Mrs. Murray says the strongest intermolecular force in cocoa is hydrogen bonding. The strongest force in the dog is unknown to science."];
+let factBag=[],bubT=0;
+function fact(){if(!factBag.length)factBag=shuffle(FACTS.slice());return factBag.pop();}
+function say(t,ms){$('bubble').style.top=Math.max(8,$('bar').getBoundingClientRect().bottom+8)+'px';$('btext').textContent=t;$('bubble').classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>$('bubble').classList.remove('on'),ms||6000);}
+
+/* ============================================================ tabs */
+const TABS=[['intro','Intro'],['atom','The Atom'],['elec','Electrons'],['bond','Bonds'],['rxn','Reactions'],['prac','Practice']];
+let curTab='intro';
+TABS.forEach(([id,name])=>{const b=document.createElement('button');b.className='tab'+(id==='prac'?' prac':'');b.id='tab-'+id;b.textContent=name;b.onclick=()=>go(id);$('tabs').appendChild(b);});
+function go(id){curTab=id;TABS.forEach(([t])=>{$('tab-'+t).classList.toggle('on',t===id);$('pane-'+t).classList.toggle('on',t===id);});window.scrollTo({top:0});}
+
+/* ============================================================ element data */
+const E=[
+ [1,'H','hydrogen',1,1,1,'n',2.20,1,'1+',53,[1]],[2,'He','helium',4,18,1,'ng',null,2,'0',31,[2]],
+ [3,'Li','lithium',7,1,2,'m',0.98,1,'1+',167,[2,1]],[4,'Be','beryllium',9,2,2,'m',1.57,2,'2+',112,[2,2]],[5,'B','boron',11,13,2,'md',2.04,3,'3+',87,[2,3]],[6,'C','carbon',12,14,2,'n',2.55,4,'—',67,[2,4]],[7,'N','nitrogen',14,15,2,'n',3.04,5,'3−',56,[2,5]],[8,'O','oxygen',16,16,2,'n',3.44,6,'2−',48,[2,6]],[9,'F','fluorine',19,17,2,'n',3.98,7,'1−',42,[2,7]],[10,'Ne','neon',20,18,2,'ng',null,8,'0',38,[2,8]],
+ [11,'Na','sodium',23,1,3,'m',0.93,1,'1+',190,[2,8,1]],[12,'Mg','magnesium',24,2,3,'m',1.31,2,'2+',145,[2,8,2]],[13,'Al','aluminum',27,13,3,'m',1.61,3,'3+',118,[2,8,3]],[14,'Si','silicon',28,14,3,'md',1.90,4,'—',111,[2,8,4]],[15,'P','phosphorus',31,15,3,'n',2.19,5,'3−',98,[2,8,5]],[16,'S','sulfur',32,16,3,'n',2.58,6,'2−',88,[2,8,6]],[17,'Cl','chlorine',35,17,3,'n',3.16,7,'1−',79,[2,8,7]],[18,'Ar','argon',40,18,3,'ng',null,8,'0',71,[2,8,8]],
+ [19,'K','potassium',39,1,4,'m',0.82,1,'1+',243,[2,8,8,1]],[20,'Ca','calcium',40,2,4,'m',1.00,2,'2+',194,[2,8,8,2]],
+ [26,'Fe','iron',56,8,4,'m',1.83,2,'2+ or 3+',156,[2,8,14,2]],[29,'Cu','copper',63,11,4,'m',1.90,1,'1+ or 2+',145,[2,8,18,1]],[30,'Zn','zinc',65,12,4,'m',1.65,2,'2+',142,[2,8,18,2]],
+ [35,'Br','bromine',80,17,4,'n',2.96,7,'1−',94,[2,8,18,7]],[36,'Kr','krypton',84,18,4,'ng',null,8,'0',88,[2,8,18,8]]
+].map(a=>({z:a[0],sym:a[1],name:a[2],A:a[3],g:a[4],p:a[5],cat:a[6],en:a[7],val:a[8],ion:a[9],r:a[10],sh:a[11]}));
+const byZ=z=>E.find(e=>e.z===z), bySym=s=>E.find(e=>e.sym===s);
+const CAT={m:'metal',n:'nonmetal',md:'metalloid',ng:'noble gas'};
+const FAM=e=>e.g===1&&e.z>1?'alkali metal':e.g===2?'alkaline earth metal':e.g===17?'halogen':e.g===18?'noble gas':(e.g>=3&&e.g<=12)?'transition metal':'';
+const CFG_ORDER=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6]];
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','10':'¹⁰'};
+function config(n){let left=n,out=[];for(const [s,cap] of CFG_ORDER){if(left<=0)break;const k=Math.min(cap,left);out.push([s,k]);left-=k;}return out;}
+const cfgStr=n=>config(n).map(([s,k])=>s+SUP[k]).join('');
+function shellsFrom(n){const sh=[];let left=n;for(const cap of [2,8,8,18]){if(left<=0)break;const k=Math.min(cap,left);sh.push(k);left-=k;}return sh;}
+
+/* ============================================================ drawing */
+function bohrSvg(p,n,sh,size,rscale){size=size||260;const c=size/2;const nsh=Math.max(sh.length,1);const base=rscale||1;let s=`<svg viewBox="0 0 ${size} ${size}" width="${size}">`;
+ const maxR=c-14;const rings=sh.map((k,i)=>(28+ (maxR-28)*(i+1)/Math.max(nsh,3))*base);
+ s+=`<circle cx="${c}" cy="${c}" r="${22*base}" fill="#f6ead2" stroke="#c8952d" stroke-width="2"/><text x="${c}" y="${c-2}" text-anchor="middle" font-size="${10*base}" font-weight="bold">${p} p⁺</text><text x="${c}" y="${c+10*base}" text-anchor="middle" font-size="${10*base}">${n} n⁰</text>`;
+ sh.forEach((k,i)=>{const r=rings[i];s+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#2a4d3e" stroke-width="1.6"/>`;for(let j=0;j<k;j++){const a=2*Math.PI*j/k-Math.PI/2;s+=`<circle cx="${(c+r*Math.cos(a)).toFixed(1)}" cy="${(c+r*Math.sin(a)).toFixed(1)}" r="${4.5*base}" fill="#1f6f93"/>`;}});
+ return s+'</svg>';}
+function lewisAtomSvg(sym,val,size){size=size||120;const c=size/2;const pos=[[0,-1],[1,0],[0,1],[-1,0]];let dots=[];for(let i=0;i<val;i++){const side=pos[i%4];const k=Math.floor(i/4);const off=k===0?-7:7;const px=side[0]?c+side[0]*30:c+off,py=side[1]?c+side[1]*30:c+off;dots.push([px,py]);}
+ return `<svg viewBox="0 0 ${size} ${size}" width="${size}"><text x="${c}" y="${c+11}" text-anchor="middle" font-size="34" font-weight="bold" font-family="Georgia,serif">${sym}</text>${dots.map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="4" fill="#22303e"/>`).join('')}</svg>`;}
+function orbSvg(n,W){const cfg=config(n);const boxes=[];let x=10;const B=30,g=4;const out=[];
+ for(const [s,cap] of CFG_ORDER){if(s==='3d'||s==='4p'){if(n<=20)break;}const nb=cap/2;const filled=(cfg.find(c=>c[0]===s)||[s,0])[1];
+  const arr=new Array(nb).fill(0);for(let i=0;i<filled;i++){arr[i%nb]++;}
+  const x0=x;for(let i=0;i<nb;i++){out.push(`<rect x="${x}" y="14" width="${B}" height="${B}" fill="#fff" stroke="#22303e" stroke-width="1.8"/>`);
+   if(arr[i]>=1)out.push(`<line x1="${x+10}" y1="38" x2="${x+10}" y2="20" stroke="#1f6f93" stroke-width="2.5"/><polygon points="${x+10},17 ${x+6},24 ${x+14},24" fill="#1f6f93"/>`);
+   if(arr[i]===2)out.push(`<line x1="${x+20}" y1="20" x2="${x+20}" y2="38" stroke="#c26a12" stroke-width="2.5"/><polygon points="${x+20},41 ${x+16},34 ${x+24},34" fill="#c26a12"/>`);
+   x+=B+g;}
+  out.push(`<text x="${(x0+x-g)/2}" y="60" text-anchor="middle" font-size="12" font-weight="bold">${s}</text>`);x+=14;}
+ return `<svg viewBox="0 0 ${x} 68" width="${Math.min(W||x,x)}">${out.join('')}</svg>`;}
+
+/* ============================================================ sort game */
+function sortGame(id,bins,items,onwin){const box=$(id);let sel=null;const left=shuffle(items.slice());
+ box.innerHTML=`<div class="pool"></div><div class="sortwrap">${bins.map((b,i)=>`<div class="bin" data-i="${i}"><h4>${b}</h4></div>`).join('')}</div><div class="read" style="margin-top:6px;font-size:13.5px">Tap a card, then a bin.</div>`;
+ const pool=box.querySelector('.pool'),msg=box.querySelector('.read');
+ const render=()=>{pool.innerHTML=left.map((it,i)=>`<button class="tok" data-i="${i}">${it.t}</button>`).join('')||'<span style="color:var(--good);font-weight:700">All sorted!</span>';
+  pool.querySelectorAll('.tok').forEach(t=>t.onclick=()=>{sel=+t.dataset.i;pool.querySelectorAll('.tok').forEach(x=>x.classList.toggle('sel',x===t));msg.textContent='Now tap a bin.';});};
+ box.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{if(sel===null){msg.textContent='Pick a card first.';return;}const it=left[sel];const ok=it.bin===+b.dataset.i;
+  if(ok){left.splice(sel,1);sel=null;const t=document.createElement('span');t.className='tok right';t.textContent=it.t;b.appendChild(t);msg.innerHTML='<b style="color:var(--good)">Right.</b> '+(it.why||'');if(!left.length){box.querySelectorAll('.bin').forEach(x=>x.classList.add('good'));msg.innerHTML='<b style="color:var(--good)">All sorted.</b> '+(onwin||'');}}
+  else{msg.innerHTML='<b style="color:var(--bad)">Not that bin.</b> '+(it.why||'');const tk=pool.querySelector('.tok.sel');if(tk){tk.classList.add('wrong');setTimeout(()=>tk.classList.remove('wrong'),700);}}
+  render();});
+ render();}
+
+/* ============================================================ UNIT 1 */
+sortGame('sort1',['Physical change','Chemical change','Physical property','Chemical property'],[
+ {t:'ice melting',bin:0,why:'Still water.'},{t:'paper torn in half',bin:0,why:'Still paper.'},{t:'sugar dissolving',bin:0,why:'Still sugar — you could evaporate it back out.'},{t:'water boiling',bin:0,why:'Liquid to gas, still H₂O. The bubbles are water vapor.'},
+ {t:'iron rusting',bin:1,why:'Rust is a new substance.'},{t:'wood burning',bin:1,why:'Ash, CO₂ and water are new substances.'},{t:'bread toasting',bin:1,why:'Browning is a new substance forming.'},{t:'milk souring',bin:1,why:'New compounds — that smell is the evidence.'},
+ {t:'density',bin:2},{t:'melting point',bin:2},{t:'color',bin:2},{t:'flammability',bin:3,why:'How it CAN react.'},{t:'reacts with acid',bin:3},{t:'ability to rust',bin:3}],'If a new substance forms, it was chemical.');
+$('classfig').innerHTML=`<svg viewBox="0 0 640 170" width="640" style="max-width:100%"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2a4d3e"/></marker></defs>
+<rect x="260" y="8" width="120" height="34" rx="8" fill="#2a4d3e"/><text x="320" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">MATTER</text>
+<rect x="90" y="66" width="150" height="34" rx="8" fill="#f6ead2" stroke="#c8952d" stroke-width="2"/><text x="165" y="88" text-anchor="middle" font-size="12.5" font-weight="bold">Pure substance</text>
+<rect x="400" y="66" width="150" height="34" rx="8" fill="#f6ead2" stroke="#c8952d" stroke-width="2"/><text x="475" y="88" text-anchor="middle" font-size="12.5" font-weight="bold">Mixture</text>
+<line x1="300" y1="42" x2="180" y2="64" stroke="#2a4d3e" stroke-width="2" marker-end="url(#ar)"/><line x1="340" y1="42" x2="460" y2="64" stroke="#2a4d3e" stroke-width="2" marker-end="url(#ar)"/>
+<text x="235" y="52" text-anchor="middle" font-size="10.5" fill="#55636f">one formula</text><text x="410" y="52" text-anchor="middle" font-size="10.5" fill="#55636f">any ratio</text>
+<rect x="20" y="124" width="120" height="34" rx="8" fill="#fff" stroke="#2a4d3e" stroke-width="2"/><text x="80" y="146" text-anchor="middle" font-size="12">Element</text>
+<rect x="170" y="124" width="120" height="34" rx="8" fill="#fff" stroke="#2a4d3e" stroke-width="2"/><text x="230" y="146" text-anchor="middle" font-size="12">Compound</text>
+<rect x="340" y="124" width="130" height="34" rx="8" fill="#fff" stroke="#2a4d3e" stroke-width="2"/><text x="405" y="146" text-anchor="middle" font-size="12">Homogeneous</text>
+<rect x="490" y="124" width="130" height="34" rx="8" fill="#fff" stroke="#2a4d3e" stroke-width="2"/><text x="555" y="146" text-anchor="middle" font-size="12">Heterogeneous</text>
+<line x1="150" y1="100" x2="90" y2="122" stroke="#2a4d3e" stroke-width="2" marker-end="url(#ar)"/><line x1="180" y1="100" x2="222" y2="122" stroke="#2a4d3e" stroke-width="2" marker-end="url(#ar)"/><line x1="460" y1="100" x2="415" y2="122" stroke="#2a4d3e" stroke-width="2" marker-end="url(#ar)"/><line x1="490" y1="100" x2="545" y2="122" stroke="#2a4d3e" stroke-width="2" marker-end="url(#ar)"/></svg>`;
+sortGame('sort2',['Element','Compound','Homogeneous mixture','Heterogeneous mixture'],[
+ {t:'copper wire',bin:0},{t:'oxygen gas (O₂)',bin:0,why:'Two atoms, but one kind of atom.'},{t:'helium',bin:0},
+ {t:'table salt (NaCl)',bin:1},{t:'carbon dioxide',bin:1},{t:'water',bin:1},
+ {t:'air',bin:2,why:'Evenly mixed gases.'},{t:'salt water',bin:2},{t:'brass',bin:2,why:'A metal alloy is a solid solution.'},{t:'sweet tea',bin:2},
+ {t:'sand in water',bin:3},{t:'salad',bin:3},{t:'granite',bin:3,why:'You can see the different crystals.'},{t:'chocolate chip cookie',bin:3}],'Same formula every time = pure substance.');
+const FLASH1=[["Pure substance","One formula: an element or a compound. Fixed composition."],["Mixture","Two or more substances physically together, any ratio, separable physically."],["Homogeneous","Uniform throughout; looks like one thing (a solution)."],["Heterogeneous","Parts you can see; not uniform."],["Physical change","Looks different, same substance. Melting, dissolving, cutting."],["Chemical change","A new substance with new properties forms. Burning, rusting."],["Physical property","Observed without changing the substance: color, density, melting point."],["Chemical property","How it can react: flammability, reactivity with acid, rusting."]];
+$('flash1').innerHTML=FLASH1.map(c=>`<div class="flash"><div class="finner"><div class="fface ffront">${c[0]}</div><div class="fface fback">${c[1]}</div></div></div>`).join('');
+document.querySelectorAll('#flash1 .flash').forEach(f=>f.onclick=()=>f.classList.toggle('flip'));
+
+/* ============================================================ UNIT 2 */
+const HIST=[["Dalton","Solid, indivisible sphere. Atoms of an element are identical; atoms combine in whole-number ratios; atoms are rearranged, not destroyed. <b>Evidence:</b> the laws of definite and multiple proportions. <b>Revised later:</b> atoms are NOT indivisible, and isotopes exist.",'<circle cx="110" cy="80" r="46" fill="#1f6f93"/>'],
+ ["Thomson","Discovered the <b>electron</b> with the cathode ray tube: a beam bent toward a positive plate, so it carried negative charge. His <b>plum-pudding</b> model: electrons scattered through a cloud of positive charge.",'<circle cx="110" cy="80" r="46" fill="#f6ead2" stroke="#c8952d" stroke-width="2"/>'+[[90,60],[128,70],[100,98],[132,100],[112,82]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#1f6f93"/><text x="${p[0]}" y="${p[1]+3}" font-size="8" text-anchor="middle" fill="#fff">−</text>`).join('')],
+ ["Rutherford","<b>Gold foil:</b> most alpha particles went straight through, a few bounced back. So the atom is <b>mostly empty space</b> with a tiny, dense, <b>positive nucleus</b>. Replaced plum-pudding.",'<circle cx="110" cy="80" r="50" fill="none" stroke="#b9b09a" stroke-dasharray="4 4"/><circle cx="110" cy="80" r="7" fill="#c8952d"/><circle cx="110" cy="30" r="4" fill="#1f6f93"/><circle cx="160" cy="80" r="4" fill="#1f6f93"/><circle cx="75" cy="115" r="4" fill="#1f6f93"/>'],
+ ["Bohr","Electrons orbit in <b>fixed energy levels</b> at set distances. <b>Evidence:</b> hydrogen’s line spectrum — only certain colors of light, so only certain jumps are allowed.",'<circle cx="110" cy="80" r="8" fill="#c8952d"/><circle cx="110" cy="80" r="26" fill="none" stroke="#2a4d3e"/><circle cx="110" cy="80" r="46" fill="none" stroke="#2a4d3e"/><circle cx="110" cy="54" r="4" fill="#1f6f93"/><circle cx="110" cy="106" r="4" fill="#1f6f93"/><circle cx="156" cy="80" r="4" fill="#1f6f93"/>'],
+ ["Schrödinger & Heisenberg","The <b>electron cloud</b> (quantum) model: you cannot know an electron’s exact path, only the region where it is <b>most likely</b> to be — an orbital. <b>Evidence:</b> the wave mathematics of electrons.",'<circle cx="110" cy="80" r="8" fill="#c8952d"/>'+Array.from({length:70},(_,i)=>{const a=Math.random()*6.28,r=12+Math.pow(Math.random(),0.7)*44;return `<circle cx="${(110+r*Math.cos(a)).toFixed(0)}" cy="${(80+r*Math.sin(a)).toFixed(0)}" r="2" fill="#1f6f93" opacity=".6"/>`;}).join('')]];
+$('histchips').innerHTML=HIST.map((h,i)=>`<button class="chip" data-i="${i}">${i+1}. ${h[0]}</button>`).join('');
+function histShow(i){$('histchips').querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));$('histfig').innerHTML=`<svg viewBox="0 0 220 160" width="220">${HIST[i][2]}<text x="110" y="150" text-anchor="middle" font-size="12" font-weight="bold">${HIST[i][0]}</text></svg>`;$('histdetail').innerHTML='<b>'+HIST[i][0]+'.</b> '+HIST[i][1];}
+$('histchips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>histShow(+c.dataset.i));histShow(0);
+function atomShow(){const p=+$('pr').value,n=+$('ne').value,el=+$('el').value;const e=byZ(p);$('pv').textContent=p;$('nv').textContent=n;$('ev').textContent=el;
+ const ch=p-el,chs=ch===0?'0 (neutral atom)':Math.abs(ch)+(ch>0?'+ (cation — lost electrons)':'− (anion — gained electrons)');
+ $('atomfig').innerHTML=bohrSvg(p,n,shellsFrom(el),250);
+ $('atomread').innerHTML=`<b>${e.name}</b> (${e.sym}) — the ${p} protons decide that.<br><b>Mass number</b> = ${p} + ${n} = <b>${p+n}</b> &nbsp;→&nbsp; ${e.sym}-${p+n}<br><b>Charge</b> = ${p} − ${el} = <b>${chs}</b><br>`+(n!==e.A-p?`${n} neutrons makes this an <b>isotope</b> (the common one has ${e.A-p}). Same element, different mass.`:'This is the most common isotope.');}
+['pr','ne','el'].forEach(i=>$(i).oninput=atomShow);atomShow();
+/* periodic table */
+(function(){let h='';for(let p=1;p<=4;p++)for(let g=1;g<=18;g++){const e=E.find(x=>x.p===p&&x.g===g);h+=e?`<button class="el ${e.cat}" data-z="${e.z}">${e.sym}</button>`:`<div class="el blank"></div>`;}$('ptable').innerHTML=h;
+ $('ptable').querySelectorAll('button').forEach(b=>b.onclick=()=>ptShow(+b.dataset.z));})();
+function ptShow(z){const e=byZ(z);$('ptable').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.z===z));
+ const scale=0.55+0.45*(e.r-31)/(243-31);$('ptfig').innerHTML=bohrSvg(e.z,e.A-e.z,e.sh,250,scale);
+ $('enbar').style.width=(e.en?e.en/4*100:0)+'%';
+ $('ptread').innerHTML=`<b>${e.name} (${e.sym})</b> — atomic number ${e.z}, mass number ${e.A}<br>Group ${e.g}, period ${e.p} · <b>${CAT[e.cat]}</b>${FAM(e)?' · '+FAM(e):''}<br>Electron levels: ${e.sh.join('-')} → <b>${e.val} valence electron${e.val>1?'s':''}</b><br>Ion it forms: <b>${e.ion}</b> · Electronegativity: <b>${e.en?e.en.toFixed(2):'none'}</b><br>Configuration: ${cfgStr(e.z)}<br><span style="font-size:13px;color:var(--soft)">Atomic radius ${e.r} pm — the model is drawn to scale with the others. Across a period atoms shrink and pull harder; down a group they grow and pull less.</span>`;}
+ptShow(11);
+const FLASH2=[["Alpha (α)","2 protons + 2 neutrons (a helium nucleus). Charge 2+. Stopped by paper or skin. Atomic number drops by 2."],["Beta (β)","A high-energy electron shot out of the nucleus (a neutron turns into a proton). Charge 1−. Stopped by aluminum foil. Atomic number goes UP by 1."],["Gamma (γ)","High-energy light. No mass, no charge. Needs lead or thick concrete. Element does not change."],["Half-life","Time for half of a radioactive sample to decay. After 2 half-lives, ¼ is left; after 3, ⅛."],["Fission","A large nucleus splits into smaller ones + energy. Nuclear power plants (uranium-235)."],["Fusion","Small nuclei join into a bigger one + lots of energy. The Sun (hydrogen → helium)."]];
+$('flash2').innerHTML=FLASH2.map(c=>`<div class="flash"><div class="finner"><div class="fface ffront">${c[0]}</div><div class="fface fback">${c[1]}</div></div></div>`).join('');
+document.querySelectorAll('#flash2 .flash').forEach(f=>f.onclick=()=>f.classList.toggle('flip'));
+const DECAY=[["Uranium-238 (alpha)","²³⁸U (92 p) → ²³⁴Th (90 p) + α (⁴He)","Alpha takes away 2 protons and 2 neutrons. 92 → 90 protons, so uranium becomes <b>thorium</b>."],["Carbon-14 (beta)","¹⁴C (6 p) → ¹⁴N (7 p) + β⁻","A neutron becomes a proton and shoots out an electron. 6 → 7 protons: carbon becomes <b>nitrogen</b>. Mass number stays 14."],["Radon-222 (alpha)","²²²Rn (86 p) → ²¹⁸Po (84 p) + α","86 → 84 protons: radon becomes <b>polonium</b>."],["Cobalt-60 (gamma)","⁶⁰Co* → ⁶⁰Co + γ","Only energy leaves. Same protons, same element."]];
+$('decaychips').innerHTML=DECAY.map((d,i)=>`<button class="chip" data-i="${i}">${d[0]}</button>`).join('');
+$('decaychips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('decaychips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));const d=DECAY[+c.dataset.i];$('decaydetail').innerHTML=`<span class="lewis" style="font-size:18px">${d[1]}</span><br>${d[2]}`;});
+$('decaychips').querySelector('.chip').click();
+let hl=0;function hlShow(){const left=100/Math.pow(2,hl);let dots='';for(let i=0;i<100;i++){const alive=i<Math.round(left);dots+=`<rect x="${(i%10)*18+4}" y="${Math.floor(i/10)*18+4}" width="15" height="15" rx="3" fill="${alive?'#1f6f93':'#e3ded2'}"/>`;}
+ $('hlfig').innerHTML=`<svg viewBox="0 0 190 190" width="190">${dots}</svg>`;$('hlread').innerHTML=`<b>${hl} half-life${hl===1?'':'s'}</b> passed<br>Remaining: <b>${fmt(left)}%</b> of the original (1/${Math.pow(2,hl)})<br>Decayed: ${fmt(100-left)}%`;}
+$('hlbtn').onclick=()=>{if(hl<6)hl++;hlShow();};$('hlreset').onclick=()=>{hl=0;hlShow();};hlShow();
+
+/* ============================================================ UNIT 3 */
+const CFG_ELS=E.filter(e=>e.z<=20);
+$('cfgsel').innerHTML=CFG_ELS.map(e=>`<option value="${e.z}">${e.z} — ${e.name} (${e.sym})</option>`).join('');$('cfgsel').value=8;
+let cfgN=0;
+function cfgShow(){const z=+$('cfgsel').value,e=byZ(z);const n=cfgN;$('cfgfig').innerHTML=orbSvg(n||0,860);
+ const c=config(n);const last=c[c.length-1];let note='';
+ if(n===0)note='No electrons yet. Press “Add an electron.”';else{const [s,k]=last;const cap=s.endsWith('p')?6:2;const nb=cap/2;note=k<=nb?`Electron ${n} went into ${s} <b>unpaired</b> (Hund’s rule: spread out first).`:`Electron ${n} <b>paired up</b> in ${s} with opposite spin (Pauli). All ${nb} orbitals already had one.`;if(k===1&&c.length>1)note=`Electron ${n} started the next sublevel, <b>${s}</b> (Aufbau: lowest energy available).`;}
+ $('cfgread').innerHTML=`<b>${e.name}</b>: ${n} of ${z} electrons placed<br><span class="lewis" style="font-size:18px">${n?cfgStr(n):'—'}</span><br>${note}`+(n===z?`<br><b>Done.</b> Valence electrons: <b>${e.val}</b> (the outermost level, n = ${e.p}).`:'');
+ $('bohr2').innerHTML=bohrSvg(z,e.A-z,e.sh,230);$('lewisatom').innerHTML=lewisAtomSvg(e.sym,e.val,120);
+ $('bohrread').innerHTML=`<b>${e.name}</b>: levels ${e.sh.join('-')}<br>Valence electrons: <b>${e.val}</b> → Lewis symbol shows ${e.val} dot${e.val>1?'s':''}<br>Group ${e.g}: ${e.g<=2?'group number = valence electrons':e.g>=13?'group number − 10 = valence electrons':''}`;}
+$('cfgsel').onchange=()=>{cfgN=0;cfgShow();};$('cfgadd').onclick=()=>{if(cfgN<+$('cfgsel').value)cfgN++;cfgShow();};$('cfgfill').onclick=()=>{cfgN=+$('cfgsel').value;cfgShow();};$('cfgreset').onclick=()=>{cfgN=0;cfgShow();};cfgShow();
+let bqAns=null;
+function bqNew(){const e=pick(CFG_ELS.filter(x=>x.z>=3));bqAns=e;$('bq_fig').innerHTML=bohrSvg(e.z,e.A-e.z,e.sh,230);const opts=shuffle([e].concat(shuffle(CFG_ELS.filter(x=>x.z!==e.z&&x.z>=3)).slice(0,3)));
+ $('bq_opts').innerHTML=opts.map(o=>`<button class="chip" data-z="${o.z}">${o.name}</button>`).join('');$('bq_fb').textContent='Which element is this? Count the electrons.';
+ $('bq_opts').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const ok=+c.dataset.z===bqAns.z;c.classList.add('on');$('bq_fb').innerHTML=ok?`<b style="color:var(--good)">Yes — ${bqAns.name}.</b> ${bqAns.sh.join(' + ')} = ${bqAns.z} electrons, ${bqAns.val} valence.`:`<b style="color:var(--bad)">No.</b> Count again: ${bqAns.sh.join(' + ')} = ${bqAns.z}, so it is ${bqAns.name}.`;});}
+$('bq_new').onclick=bqNew;bqNew();
+
+/* ============================================================ UNIT 4 */
+const BOND_ELS=E.filter(e=>e.cat!=='ng'&&e.z!==1||e.z===1);
+['bA','bB'].forEach(id=>$(id).innerHTML=E.filter(e=>e.cat!=='ng').map(e=>`<option value="${e.sym}">${e.name}</option>`).join(''));
+$('bA').value='Na';$('bB').value='Cl';
+function bondShow(){const a=bySym($('bA').value),b=bySym($('bB').value);const d=Math.abs(a.en-b.en);let t,why;
+ const metal=x=>x.cat==='m';
+ if(metal(a)&&metal(b)){t='metallic bond';why='Two metals share a sea of delocalized electrons.';}
+ else if(metal(a)!==metal(b)){t='ionic bond';why=`${metal(a)?a.name:b.name} (metal) transfers electrons to ${metal(a)?b.name:a.name} (nonmetal). Ions form and attract. ΔEN = ${d.toFixed(2)}.`;}
+ else if(d<0.4){t='nonpolar covalent bond';why=`Both nonmetals, nearly equal pull (ΔEN = ${d.toFixed(2)}): electrons shared equally.`;}
+ else{t='polar covalent bond';const neg=a.en>b.en?a:b;why=`Both nonmetals, unequal pull (ΔEN = ${d.toFixed(2)}): shared unequally. <b>${neg.name}</b> is the δ− end.`;}
+ $('bondread').innerHTML=`<b>${a.sym} – ${b.sym}: ${t}.</b> ${why}`;}
+$('bA').onchange=bondShow;$('bB').onchange=bondShow;bondShow();
+const NAMES=[['NaCl','sodium chloride'],['MgO','magnesium oxide'],['K₂S','potassium sulfide'],['AlCl₃','aluminum chloride'],['CaBr₂','calcium bromide'],['Li₃N','lithium nitride'],['FeCl₂','iron (II) chloride'],['FeCl₃','iron (III) chloride'],['CuO','copper (II) oxide'],['Cu₂O','copper (I) oxide'],['PbO₂','lead (IV) oxide'],['NaOH','sodium hydroxide'],['Ca(NO₃)₂','calcium nitrate'],['NH₄Cl','ammonium chloride'],['Na₂SO₄','sodium sulfate'],['K₃PO₄','potassium phosphate'],['CO','carbon monoxide'],['CO₂','carbon dioxide'],['N₂O₄','dinitrogen tetroxide'],['PCl₅','phosphorus pentachloride'],['SF₆','sulfur hexafluoride'],['N₂O','dinitrogen monoxide'],['CCl₄','carbon tetrachloride'],['P₂O₅','diphosphorus pentoxide'],['SO₃','sulfur trioxide'],['HCl','hydrochloric acid'],['H₂SO₄','sulfuric acid'],['HNO₃','nitric acid'],['H₂SO₃','sulfurous acid']];
+let nmCur=null;function nmNew(){nmCur=pick(NAMES);$('nmq').textContent=nmCur[0];$('nmans').textContent='—';}
+$('nmnew').onclick=nmNew;$('nmreveal').onclick=()=>{$('nmans').innerHTML='<b>'+nmCur[1]+'</b>';};nmNew();
+/* Lewis gallery */
+function LW(atoms,bonds,dots,w,h,extra){let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" class="lewis">`;bonds.forEach(b=>{const [a1,a2,o]=b;const [x1,y1]=atoms[a1],[x2,y2]=atoms[a2];const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;const g=18;[1,2,3].slice(0,o).forEach((_,i)=>{const off=(i-(o-1)/2)*6;s+=`<line x1="${x1+ux*g+nx*off}" y1="${y1+uy*g+ny*off}" x2="${x2-ux*g+nx*off}" y2="${y2-uy*g+ny*off}" stroke="#22303e" stroke-width="2.5"/>`;});});
+ atoms.forEach(a=>{s+=`<text x="${a[0]}" y="${a[1]+9}" text-anchor="middle" font-size="26" font-weight="bold">${a[2]}</text>`;});
+ dots.forEach(d=>{const [ai,side]=d;const [x,y]=atoms[ai];const o=24,sp=6;const pts={N:[[x-sp,y-o],[x+sp,y-o]],S:[[x-sp,y+o],[x+sp,y+o]],E:[[x+o,y-sp],[x+o,y+sp]],W:[[x-o,y-sp],[x-o,y+sp]]}[side];pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#22303e"/>`);});
+ return s+(extra||'')+'</svg>';}
+const LEWIS=[
+ ['H₂O',()=>LW([[110,50,'O'],[50,110,'H'],[170,110,'H']],[[0,1,1],[0,2,1]],[[0,'N'],[0,'E']],220,150),'Valence: 6 + 1 + 1 = 8. Two single bonds use 4, two lone pairs on O use 4. <b>Bent</b>, polar.'],
+ ['CO₂',()=>LW([[110,70,'C'],[40,70,'O'],[180,70,'O']],[[0,1,2],[0,2,2]],[[1,'N'],[1,'S'],[2,'N'],[2,'S']],220,140),'Valence: 4 + 6 + 6 = 16. Two double bonds (8) + two lone pairs on each O (8). <b>Linear</b>, nonpolar (symmetric).'],
+ ['NH₃',()=>LW([[110,60,'N'],[50,110,'H'],[110,120,'H'],[170,110,'H']],[[0,1,1],[0,2,1],[0,3,1]],[[0,'N']],220,150),'Valence: 5 + 3 = 8. Three single bonds + one lone pair on N. <b>Trigonal pyramidal</b>, polar.'],
+ ['CH₄',()=>LW([[110,75,'C'],[110,20,'H'],[110,130,'H'],[50,75,'H'],[170,75,'H']],[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],[],220,150),'Valence: 4 + 4 = 8. Four single bonds, no lone pairs. <b>Tetrahedral</b>, nonpolar.'],
+ ['N₂',()=>LW([[70,70,'N'],[150,70,'N']],[[0,1,3]],[[0,'W'],[1,'E']],220,140),'Valence: 5 + 5 = 10. A <b>triple bond</b> (6) + one lone pair each (4). Nonpolar.'],
+ ['O₂',()=>LW([[70,70,'O'],[150,70,'O']],[[0,1,2]],[[0,'W'],[0,'N'],[1,'E'],[1,'N']],220,140),'Valence: 12. A <b>double bond</b> (4) + two lone pairs each (8).'],
+ ['HCl',()=>LW([[60,70,'H'],[150,70,'Cl']],[[0,1,1]],[[1,'N'],[1,'E'],[1,'S']],220,140),'Valence: 1 + 7 = 8. One bond + three lone pairs on Cl. Polar: Cl is δ−.'],
+ ['CCl₄',()=>LW([[110,75,'C'],[110,20,'Cl'],[110,130,'Cl'],[40,75,'Cl'],[180,75,'Cl']],[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],[[1,'N'],[1,'W'],[1,'E'],[2,'S'],[2,'W'],[2,'E'],[3,'N'],[3,'S'],[3,'W'],[4,'N'],[4,'S'],[4,'E']],220,150),'Valence: 4 + 28 = 32. Four bonds (8) + three lone pairs on each Cl (24). Tetrahedral and <b>nonpolar</b> — the polar bonds cancel.'],
+ ['NaCl (ionic)',()=>LW([[50,70,'Na'],[160,70,'Cl']],[],[[1,'N'],[1,'S'],[1,'E'],[1,'W']],220,140,'<text x="78" y="48" font-size="16">+</text><rect x="125" y="36" width="70" height="68" fill="none" stroke="#22303e" stroke-width="2"/><text x="200" y="48" font-size="16">−</text>'),'Na gave its 1 electron to Cl. Write the ions: Na⁺ with no dots, [Cl]⁻ with 8 dots in brackets.'],
+ ['MgCl₂ (ionic)',()=>LW([[40,70,'Mg'],[130,70,'Cl'],[220,70,'Cl']],[],[[1,'N'],[1,'S'],[1,'E'],[1,'W'],[2,'N'],[2,'S'],[2,'E'],[2,'W']],280,140,'<text x="68" y="46" font-size="15">2+</text><rect x="96" y="36" width="68" height="68" fill="none" stroke="#22303e" stroke-width="2"/><text x="168" y="46" font-size="15">−</text><rect x="186" y="36" width="68" height="68" fill="none" stroke="#22303e" stroke-width="2"/><text x="258" y="46" font-size="15">−</text>'),'Mg gives 2 electrons — one to each Cl. Mg²⁺ and two [Cl]⁻, each with 8 dots.']];
+$('lwchips').innerHTML=LEWIS.map((l,i)=>`<button class="chip" data-i="${i}">${l[0]}</button>`).join('');
+$('lwchips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('lwchips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));const l=LEWIS[+c.dataset.i];$('lwfig').innerHTML=l[1]();$('lwread').innerHTML='<b>'+l[0]+'.</b> '+l[2];});
+$('lwchips').querySelector('.chip').click();
+const SHAPES={'2,0':['linear','CO₂, BeCl₂','nonpolar if both ends match'],'3,0':['trigonal planar','BF₃','nonpolar if all three match'],'4,0':['tetrahedral','CH₄, CCl₄','nonpolar if all four match'],'3,1':['trigonal pyramidal','NH₃','polar — the lone pair makes it lopsided'],'2,2':['bent','H₂O, H₂S','polar'],'2,1':['bent','SO₂','polar'],'4,1':['—','not in this course',''],'4,2':['—','not in this course',''],'3,2':['—','not in this course','']};
+function shapeShow(){const bp=+$('bp').value,lp=+$('lp').value;$('bpv').textContent=bp;$('lpv').textContent=lp;const k=bp+','+lp;const s=SHAPES[k]||['—','',''];
+ const c=[110,80];let pts=[];const tot=bp+lp;
+ if(tot===2)pts=[[-1,0],[1,0]];else if(tot===3)pts=[[0,-1],[-0.87,0.5],[0.87,0.5]];else pts=[[0,-1],[-0.87,0.5],[0.87,0.5],[0.3,0.2]];
+ let sv=`<svg viewBox="0 0 220 170" width="220"><circle cx="${c[0]}" cy="${c[1]}" r="16" fill="#2a4d3e"/><text x="${c[0]}" y="${c[1]+5}" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">A</text>`;
+ pts.forEach((p,i)=>{const x=c[0]+p[0]*62,y=c[1]+p[1]*62;if(i<bp)sv+=`<line x1="${c[0]}" y1="${c[1]}" x2="${x}" y2="${y}" stroke="#22303e" stroke-width="3"/><circle cx="${x}" cy="${y}" r="12" fill="#1f6f93"/>`;else sv+=`<ellipse cx="${x}" cy="${y}" rx="14" ry="9" fill="#c8952d" opacity=".8"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="bold">lone</text>`;});
+ $('shapefig').innerHTML=sv+'</svg>';
+ $('shaperead').innerHTML=s[0]==='—'?'That combination is beyond this course. Try 2–4 bonding pairs with 0–2 lone pairs (total ≤ 4).':`<b>${s[0]}</b> — e.g., ${s[1]}<br>${bp+lp} electron domains spread out; lone pairs push the bonds closer together.<br>Polarity: ${s[2]}.`;}
+$('bp').oninput=shapeShow;$('lp').oninput=shapeShow;shapeShow();
+sortGame('sort3',['London dispersion only','Dipole–dipole','Hydrogen bonding'],[
+ {t:'CH₄',bin:0,why:'Nonpolar.'},{t:'CO₂',bin:0,why:'Polar bonds but symmetric → nonpolar.'},{t:'Ne',bin:0,why:'Noble gas atoms.'},{t:'I₂',bin:0},{t:'CCl₄',bin:0,why:'Tetrahedral, symmetric.'},
+ {t:'HCl',bin:1,why:'Polar, but H is on Cl, not N/O/F.'},{t:'HBr',bin:1},{t:'SO₂',bin:1,why:'Bent and polar.'},
+ {t:'H₂O',bin:2},{t:'NH₃',bin:2},{t:'HF',bin:2},{t:'CH₃OH',bin:2,why:'It has an O–H.'}],'H on N, O, or F → hydrogen bonding. Polar without that → dipole–dipole. Nonpolar → dispersion only.');
+
+/* ============================================================ UNIT 5 */
+function massShow(){const a=+$('ma').value,b=+$('mb').value;$('maV').textContent=a;$('mbV').textContent=b;$('massread').innerHTML=`${a} g + ${b} g of reactants → <b>${a+b} g</b> of products, no more and no less.<br>If you only recovered ${a+b-R(1,9)} g, some product was a gas that escaped — the mass is not gone, it is in the air.`;}
+$('ma').oninput=massShow;$('mb').oninput=massShow;massShow();
+/* balancing */
+const BAL=[
+ {r:[['H₂',{H:2}],['O₂',{O:2}]],p:[['H₂O',{H:2,O:1}]],c:[2,1,2]},
+ {r:[['Na',{Na:1}],['Cl₂',{Cl:2}]],p:[['NaCl',{Na:1,Cl:1}]],c:[2,1,2]},
+ {r:[['Al',{Al:1}],['O₂',{O:2}]],p:[['Al₂O₃',{Al:2,O:3}]],c:[4,3,2]},
+ {r:[['Fe',{Fe:1}],['Cl₂',{Cl:2}]],p:[['FeCl₃',{Fe:1,Cl:3}]],c:[2,3,2]},
+ {r:[['KClO₃',{K:1,Cl:1,O:3}]],p:[['KCl',{K:1,Cl:1}],['O₂',{O:2}]],c:[2,2,3]},
+ {r:[['CH₄',{C:1,H:4}],['O₂',{O:2}]],p:[['CO₂',{C:1,O:2}],['H₂O',{H:2,O:1}]],c:[1,2,1,2]},
+ {r:[['C₃H₈',{C:3,H:8}],['O₂',{O:2}]],p:[['CO₂',{C:1,O:2}],['H₂O',{H:2,O:1}]],c:[1,5,3,4]},
+ {r:[['C₂H₆',{C:2,H:6}],['O₂',{O:2}]],p:[['CO₂',{C:1,O:2}],['H₂O',{H:2,O:1}]],c:[2,7,4,6]},
+ {r:[['Zn',{Zn:1}],['HCl',{H:1,Cl:1}]],p:[['ZnCl₂',{Zn:1,Cl:2}],['H₂',{H:2}]],c:[1,2,1,1]},
+ {r:[['Al',{Al:1}],['HCl',{H:1,Cl:1}]],p:[['AlCl₃',{Al:1,Cl:3}],['H₂',{H:2}]],c:[2,6,2,3]},
+ {r:[['N₂',{N:2}],['H₂',{H:2}]],p:[['NH₃',{N:1,H:3}]],c:[1,3,2]},
+ {r:[['Mg',{Mg:1}],['N₂',{N:2}]],p:[['Mg₃N₂',{Mg:3,N:2}]],c:[3,1,1]},
+ {r:[['Ca(OH)₂',{Ca:1,O:2,H:2}],['HNO₃',{H:1,N:1,O:3}]],p:[['Ca(NO₃)₂',{Ca:1,N:2,O:6}],['H₂O',{H:2,O:1}]],c:[1,2,1,2]},
+ {r:[['Pb(NO₃)₂',{Pb:1,N:2,O:6}],['KI',{K:1,I:1}]],p:[['PbI₂',{Pb:1,I:2}],['KNO₃',{K:1,N:1,O:3}]],c:[1,2,1,2]},
+ {r:[['Fe₂O₃',{Fe:2,O:3}],['CO',{C:1,O:1}]],p:[['Fe',{Fe:1}],['CO₂',{C:1,O:2}]],c:[1,3,2,3]},
+ {r:[['Na',{Na:1}],['H₂O',{H:2,O:1}]],p:[['NaOH',{Na:1,O:1,H:1}],['H₂',{H:2}]],c:[2,2,2,1]}];
+let balCur=null;
+function balNew(){balCur=pick(BAL);const all=balCur.r.concat(balCur.p);let h='<div class="beq">';all.forEach((s,i)=>{h+=(i===balCur.r.length?'<span style="margin:0 6px">→</span>':i>0?'<span>+</span>':'')+`<input id="bc${i}" inputmode="numeric" maxlength="2" placeholder=" "><span>${s[0]}</span>`;});
+ $('balbox').innerHTML=h+'</div><div class="tally" id="tally"></div><div class="read" id="balmsg"></div>';all.forEach((s,i)=>$('bc'+i).oninput=balCheck);balCheck();}
+function balCheck(){const all=balCur.r.concat(balCur.p);const co=all.map((s,i)=>{const v=parseInt($('bc'+i).value);return isNaN(v)||v<1?1:v;});const els={};
+ all.forEach((s,i)=>{for(const k in s[1]){els[k]=els[k]||[0,0];els[k][i<balCur.r.length?0:1]+=co[i]*s[1][k];}});
+ let ok=true;$('tally').innerHTML=Object.keys(els).map(k=>{const [a,b]=els[k];const m=a===b;if(!m)ok=false;return `<span class="${m?'ok':'no'}">${k}: ${a} | ${b}</span>`;}).join('');
+ const min=Math.min(...co);const reduced=co.every(c=>c%2===0)&&!balCur.c.every(c=>c%2===0);
+ $('balmsg').innerHTML=ok?(reduced?'<b style="color:var(--c2)">Balanced, but every coefficient can be divided by 2 — use the smallest whole numbers.</b>':'<b style="color:var(--good)">Balanced!</b> Every element matches left and right.'):'Left | right counts. Change coefficients (never subscripts) until every one is green.';
+ if(ok&&!reduced&&!balCur.done){balCur.done=true;say(pick(QUIPS),5000);}}
+$('balnew').onclick=balNew;$('balshow').onclick=()=>{balCur.c.forEach((c,i)=>$('bc'+i).value=c===1?'':c);balCheck();};balNew();
+sortGame('sort4',['Synthesis','Decomposition','Single replacement','Double replacement','Combustion'],[
+ {t:'2Mg + O₂ → 2MgO',bin:0},{t:'CaO + H₂O → Ca(OH)₂',bin:0,why:'Two things become one.'},{t:'CaCO₃ → CaO + CO₂',bin:1},{t:'2H₂O → 2H₂ + O₂',bin:1,why:'Electrolysis.'},
+ {t:'Zn + 2HCl → ZnCl₂ + H₂',bin:2},{t:'Cl₂ + 2NaBr → 2NaCl + Br₂',bin:2},{t:'AgNO₃ + NaCl → AgCl + NaNO₃',bin:3},{t:'HCl + NaOH → NaCl + H₂O',bin:3,why:'Neutralization is a double replacement.'},
+ {t:'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O',bin:4},{t:'2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O',bin:4}],'Element + compound = single. Two compounds swapping = double. Hydrocarbon + O₂ = combustion.');
+const ACT=['Li','K','Ba','Ca','Na','Mg','Al','Zn','Fe','Ni','Sn','Pb','H','Cu','Ag','Au'];
+const AS_METALS=['K','Ca','Na','Mg','Al','Zn','Fe','Cu','Ag'];const AS_CPDS=[['CuSO₄','Cu','SO₄'],['ZnCl₂','Zn','Cl'],['AgNO₃','Ag','NO₃'],['HCl','H','Cl'],['FeCl₂','Fe','Cl'],['Pb(NO₃)₂','Pb','NO₃'],['MgSO₄','Mg','SO₄'],['NaCl','Na','Cl']];
+$('asA').innerHTML=AS_METALS.map(m=>`<option>${m}</option>`).join('');$('asB').innerHTML=AS_CPDS.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join('');
+function asShow(){const m=$('asA').value,c=AS_CPDS.find(x=>x[0]===$('asB').value);const iA=ACT.indexOf(m),iB=ACT.indexOf(c[1]);
+ if(iA<iB)$('asread').innerHTML=`<b>Reaction.</b> ${m} is <b>above</b> ${c[1]} on the series, so it kicks ${c[1]} out: ${m} + ${c[0]} → ${m}-${c[2]} compound + ${c[1]}${c[1]==='H'?'₂ gas':''}. Then criss-cross the charges and balance.`;
+ else if(iA===iB)$('asread').innerHTML='Same element on both sides — nothing to swap.';
+ else $('asread').innerHTML=`<b>No reaction.</b> ${m} is <b>below</b> ${c[1]} on the series, so it cannot replace it. Write “no reaction.”`;}
+$('asA').onchange=asShow;$('asB').onchange=asShow;asShow();
+/* Le Chatelier */
+const EQR=[{t:'N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + heat',sp:['N₂','H₂','NH₃'],side:[0,0,1],gasL:4,gasR:2,heat:1},
+ {t:'N₂O₄(g) + heat ⇌ 2NO₂(g)',sp:['N₂O₄','NO₂'],side:[0,1],gasL:1,gasR:2,heat:0},
+ {t:'2SO₂(g) + O₂(g) ⇌ 2SO₃(g) + heat',sp:['SO₂','O₂','SO₃'],side:[0,0,1],gasL:3,gasR:2,heat:1},
+ {t:'H₂(g) + I₂(g) ⇌ 2HI(g)',sp:['H₂','I₂','HI'],side:[0,0,1],gasL:2,gasR:2,heat:null},
+ {t:'CaCO₃(s) ⇌ CaO(s) + CO₂(g)   (+ heat on the left)',sp:['CaCO₃ (s)','CaO (s)','CO₂'],side:[0,1,1],gasL:0,gasR:1,heat:0,solid:[true,true,false]}];
+let eqI=0,lv=[];
+function eqSet(i){eqI=i;const r=EQR[i];lv=r.sp.map(()=>50);$('eqchips').querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('on',j===i));$('eqtitle').textContent=r.t;
+ let st=[];r.sp.forEach((s,k)=>{if(!(r.solid&&r.solid[k])){st.push(['add',k,'Add '+s]);st.push(['rem',k,'Remove '+s]);}else st.push(['solid',k,'Add more '+s]);});
+ if(r.heat!==null){st.push(['heat',1,'Raise temperature']);st.push(['heat',-1,'Lower temperature']);}st.push(['pres',1,'Increase pressure']);st.push(['pres',-1,'Decrease pressure']);
+ $('stresschips').innerHTML=st.map((s,k)=>`<button class="chip sm" data-k="${k}">${s[2]}</button>`).join('');$('stresschips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>eqStress(st[+c.dataset.k]));$('eqread').textContent='Choose a stress.';eqBars();}
+function eqBars(){const r=EQR[eqI];$('eqbars').innerHTML=r.sp.map((s,k)=>`<div class="barc"><i style="height:${lv[k]}%;background:${r.side[k]?'#c26a12':'#1f6f93'}"></i><span>${s}</span></div>`).join('');}
+function eqStress(s){const r=EQR[eqI];let dir=0,why='';const [kind,k,label]=s;
+ if(kind==='add'){dir=r.side[k]?-1:1;lv[k]=Math.min(95,lv[k]+30);why=`You added ${r.sp[k]}, so the system shifts <b>away</b> from it to use some up.`;}
+ else if(kind==='rem'){dir=r.side[k]?1:-1;lv[k]=Math.max(5,lv[k]-30);why=`You removed ${r.sp[k]}, so the system shifts <b>toward</b> it to replace some.`;}
+ else if(kind==='solid'){dir=0;why=`${r.sp[k]} is a solid. Solids are not part of the equilibrium expression — <b>no shift</b>.`;}
+ else if(kind==='heat'){const heatSide=r.heat;if(k===1){dir=heatSide===1?-1:1;why=`Heat is a ${heatSide===1?'product':'reactant'}. Adding heat shifts <b>away</b> from the heat term (the endothermic direction).`;}else{dir=heatSide===1?1:-1;why=`Removing heat shifts <b>toward</b> the heat term (the exothermic direction).`;}}
+ else if(kind==='pres'){if(r.gasL===r.gasR){dir=0;why=`Both sides have ${r.gasL} moles of gas, so pressure has <b>no effect</b>.`;}else{const fewer=r.gasL<r.gasR?-1:1;dir=k===1?fewer:-fewer;why=k===1?`Higher pressure shifts toward <b>fewer moles of gas</b> (${r.gasL} left vs. ${r.gasR} right).`:`Lower pressure shifts toward <b>more moles of gas</b> (${r.gasL} left vs. ${r.gasR} right).`;}}
+ if(dir!==0)r.sp.forEach((sp,j)=>{if(r.solid&&r.solid[j])return;const prod=r.side[j]===1;const up=(dir===1&&prod)||(dir===-1&&!prod);lv[j]=Math.max(5,Math.min(95,lv[j]+(up?14:-14)));});
+ eqBars();$('eqread').innerHTML=`<b>${label}:</b> ${why}<br><b>Shift: ${dir===1?'→ forward (toward products)':dir===-1?'← reverse (toward reactants)':'none'}.</b> `+(dir?`Reactants ${dir===1?'↓':'↑'}, products ${dir===1?'↑':'↓'}.`:'');}
+$('eqchips').innerHTML=EQR.map((r,i)=>`<button class="chip" data-i="${i}">${r.sp.join(' / ')}</button>`).join('');$('eqchips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>eqSet(+c.dataset.i));eqSet(0);
+</script>
+<script>
+/* ============================================================ question builders */
+function mc(q,right,wrongs,e,fig){const opts=shuffle([right].concat(wrongs));return {type:'mc',q,opts,a:opts.indexOf(right),e,fig};}
+function num(q,ans,unit,e,fig){return {type:'num',q,ans:Math.round(ans*1000)/1000,unit,e,fig};}
+const others=(list,not,n)=>shuffle(list.filter(x=>x!==not)).slice(0,n);
+
+/* ---------------- 1. intro ---------------- */
+const PROPS=[['color','P'],['density','P'],['melting point','P'],['boiling point','P'],['hardness','P'],['conducts electricity','P'],['flammability','C'],['reacts with acid','C'],['ability to rust','C'],['ability to tarnish','C'],['toxicity','C']];
+const CHG=[['ice melting','P'],['glass shattering','P'],['sugar dissolving','P'],['water boiling','P'],['cutting paper','P'],['bending a wire','P'],['iron rusting','C'],['wood burning','C'],['bread toasting','C'],['milk souring','C'],['a battery discharging','C'],['baking soda fizzing in vinegar','C'],['a banana turning brown','C'],['fireworks exploding','C']];
+const CLS=[['copper wire','element'],['oxygen gas','element'],['helium','element'],['gold','element'],['table salt','compound'],['carbon dioxide','compound'],['distilled water','compound'],['sugar','compound'],['air','homogeneous mixture'],['salt water','homogeneous mixture'],['brass','homogeneous mixture'],['sweet tea','homogeneous mixture'],['vinegar','homogeneous mixture'],['sand in water','heterogeneous mixture'],['salad','heterogeneous mixture'],['granite','heterogeneous mixture'],['a chocolate chip cookie','heterogeneous mixture'],['orange juice with pulp','heterogeneous mixture']];
+const CLSN=['element','compound','homogeneous mixture','heterogeneous mixture'];
+const INTRO_C=[
+ ()=>{const p=pick(PROPS);return mc(`“${p[0]}” is a`,p[1]==='P'?'physical property':'chemical property',[p[1]==='P'?'chemical property':'physical property','physical change','chemical change'],p[1]==='P'?'You can observe it without changing what the substance is.':'It describes how the substance CAN react — you only see it by changing the substance.');},
+ ()=>{const want=pick(['P','C']);const r=pick(PROPS.filter(x=>x[1]===want)),w=shuffle(PROPS.filter(x=>x[1]!==want)).slice(0,3);return mc(`Which is a ${want==='P'?'physical':'chemical'} property?`,r[0],w.map(x=>x[0]),want==='P'?'Physical properties are observed without a reaction. The others all describe reacting.':'A chemical property describes how it reacts. The others are observed without any reaction.');},
+ ()=>{const c=pick(CHG);return mc(`${c[0].charAt(0).toUpperCase()+c[0].slice(1)} is a`,c[1]==='P'?'physical change':'chemical change',[c[1]==='P'?'chemical change':'physical change','physical property','chemical property'],c[1]==='P'?'No new substance forms; it is the same stuff in a different form.':'A new substance with new properties is produced.');},
+ ()=>{const want=pick(['P','C']);const r=pick(CHG.filter(x=>x[1]===want)),w=shuffle(CHG.filter(x=>x[1]!==want)).slice(0,3);return mc(`Which is a ${want==='P'?'physical':'chemical'} change?`,r[0],w.map(x=>x[0]),want==='P'?'Only this one keeps the same substance. The others make new substances.':'Only this one makes a new substance.');},
+ ()=>{const c=pick(CLS);return mc(`${c[0].charAt(0).toUpperCase()+c[0].slice(1)} is best classified as a(n)`,c[1],others(CLSN,c[1],3),{element:'One kind of atom; on the periodic table.',compound:'Elements chemically bonded in a fixed ratio — one formula.','homogeneous mixture':'Evenly mixed; looks like one thing, but the ratio can vary.','heterogeneous mixture':'You can see the different parts.'}[c[1]]);},
+ ()=>{const want=pick(CLSN);const r=pick(CLS.filter(x=>x[1]===want)),w=shuffle(CLS.filter(x=>x[1]!==want)).slice(0,3);return mc(`Which is a(n) ${want}?`,r[0],w.map(x=>x[0]),`${r[0]} is a(n) ${want}. ${{element:'One kind of atom.',compound:'Fixed ratio of elements, one formula.','homogeneous mixture':'Uniform throughout.','heterogeneous mixture':'Visibly different parts.'}[want]}`);},
+ ()=>mc("Which is a pure substance?",pick(['carbon dioxide','distilled water','table salt','oxygen gas','pure gold']),shuffle(['lemonade','air','soil','brass','sea water','milk']).slice(0,3),"A pure substance is an element or a compound: one formula, fixed composition. Mixtures can be in any ratio."),
+ ()=>mc("Which is NOT a pure substance?",pick(['sea water','air','brass','lemonade','soil']),shuffle(['gold','table salt','oxygen gas','carbon dioxide','distilled water']).slice(0,3),"Mixtures are not pure substances; they have no single formula."),
+ ()=>mc("The difference between a compound and a mixture is that a compound",'has its elements chemically bonded in a fixed ratio',['can be separated by filtering','is always a liquid','can have any ratio of ingredients'],"A compound has one formula; a mixture can be mixed in any proportion and separated physically."),
+ ()=>{const m=pick([['sand from water','filtration','particle size'],['salt from salt water','evaporation','only the water evaporates'],['alcohol from water','distillation','different boiling points'],['iron filings from sand','a magnet','iron is magnetic']]);return mc(`The best way to separate ${m[0]} is`,m[1],others(['filtration','evaporation','distillation','a magnet'],m[1],3),`${m[1]} works because of ${m[2]}.`);},
+ ()=>mc("Which statement about a physical change is true?",'the substance is the same before and after',['a new substance forms','it always releases heat','it cannot be reversed'],"Melting, dissolving, and cutting keep the substance; only its form changes."),
+ ()=>mc("Boiling water produces lots of bubbles. This is",'a physical change — the bubbles are water vapor',['a chemical change — a gas is produced','a chemical change — the temperature changed','a chemical property'],"Gas production is only evidence of a reaction if the gas is a NEW substance. Steam is still H₂O."),
+];
+
+/* ---------------- 2. atom ---------------- */
+const SCI=[['Dalton','the solid, indivisible-sphere model; atoms combine in whole-number ratios','the laws of definite and multiple proportions'],['Thomson','the discovery of the electron and the plum-pudding model','the cathode ray tube'],['Rutherford','the small, dense, positive nucleus with mostly empty space around it','the gold foil experiment'],['Bohr','electrons in fixed energy levels','the line spectrum of hydrogen'],['Schrödinger and Heisenberg','the electron cloud — orbitals as regions of probability','the wave mathematics of electrons']];
+const MAIN=E.filter(e=>e.z<=20&&e.z>=3);
+const ATOM_C=[
+ ()=>{const s=pick(SCI);return mc(`Which scientist is responsible for ${s[1]}?`,s[0],others(SCI.map(x=>x[0]),s[0],3),`${s[0]}: ${s[1]}. Evidence: ${s[2]}.`);},
+ ()=>{const s=pick(SCI);return mc(`${s[0]}’s model was based on`,s[2],others(SCI.map(x=>x[2]),s[2],3),`${s[0]}: ${s[1]}.`);},
+ ()=>mc("Rutherford saw that most alpha particles passed straight through the gold foil but a few bounced back. He concluded that",'the atom is mostly empty space with a tiny, dense, positive nucleus',['electrons are spread through a positive pudding','atoms are solid spheres','electrons orbit in fixed levels'],"Only a concentrated positive center could bounce a positive alpha particle backward."),
+ ()=>mc("Which idea from Dalton’s atomic theory is now known to be incorrect?",'atoms are indivisible',['all matter is made of atoms','atoms combine in whole-number ratios','atoms are rearranged, not destroyed, in reactions'],"Thomson’s electron and Rutherford’s nucleus showed atoms have parts."),
+ ()=>mc("Thomson’s cathode ray experiment showed that atoms contain",'negatively charged particles (electrons)',['neutrons','a nucleus','energy levels'],"The ray bent toward the positive plate, so it carried negative charge."),
+ ()=>mc("In the Bohr model, electrons",'orbit the nucleus in fixed energy levels',['are mixed throughout a positive sphere','are located in the nucleus','have no definite energy'],"Bohr explained hydrogen’s line spectrum with allowed levels and jumps between them."),
+ ()=>mc("The electron cloud model describes",'the regions where electrons are most likely to be found',['the exact path of each electron','the size of the nucleus','the number of neutrons'],"Schrödinger and Heisenberg: probability, not paths."),
+ ()=>{const e=pick(MAIN),p=e.z,n=e.A-e.z;return mc(`An atom has ${p} protons, ${n} neutrons, and ${p} electrons. Its mass number is`,String(p+n),[String(p),String(n),String(p+n+p)].filter((v,i,a)=>a.indexOf(v)===i&&v!==String(p+n)).slice(0,3).concat(String(2*n+1)).slice(0,3),`Mass number = protons + neutrons = ${p} + ${n} = ${p+n}.`);},
+ ()=>mc("Isotopes of the same element have different numbers of",'neutrons',['protons','electrons','energy levels'],"Same protons (same element), different neutrons (different mass)."),
+ ()=>{const e=pick(MAIN.filter(x=>x.ion!=='—'&&x.ion!=='0'));const ch=parseInt(e.ion),sign=e.ion.includes('+')?1:-1;const el=e.z-sign*ch;return mc(`An ion has ${e.z} protons and ${el} electrons. Its charge is`,e.ion,others(['1+','2+','3+','1−','2−','3−','0'],e.ion,3),`Charge = protons − electrons = ${e.z} − ${el} = ${e.ion}. ${sign>0?'Fewer electrons than protons → positive (cation).':'More electrons than protons → negative (anion).'}`);},
+ ()=>{const e=pick(MAIN.filter(x=>x.ion!=='—'&&x.ion!=='0'));return mc(`What ion does ${e.name} form?`,e.sym+e.ion.replace('1',''),others(['Na⁺','Mg²⁺','Al³⁺','Cl⁻','O²⁻','N³⁻','K⁺','S²⁻','Ca²⁺','F⁻'].map(x=>x).filter(x=>!x.startsWith(e.sym)),null,3),`${e.name} has ${e.val} valence electrons, so it ${e.ion.includes('+')?'loses '+e.val+' to get a full outer level → '+e.ion:'gains '+(8-e.val)+' to fill its outer level → '+e.ion}.`);},
+ ()=>mc("Elements in the same group (column) of the periodic table have the same number of",'valence electrons',['protons','neutrons','energy levels'],"That is why a group behaves alike. Same PERIOD = same number of energy levels."),
+ ()=>mc("The most reactive metals are the",'alkali metals (group 1)',['alkaline earth metals (group 2)','transition metals','halogens (group 17)'],"One valence electron that is easily lost. Reactivity increases down the group."),
+ ()=>mc("The most reactive nonmetals are the",'halogens (group 17)',['noble gases','alkali metals','metalloids'],"Seven valence electrons: one short of a full level, so they grab electrons aggressively."),
+ ()=>mc("Noble gases are unreactive because",'their outer energy level is full',['they have no electrons','they are metals','they are very heavy'],"A full outer level means no reason to gain, lose, or share."),
+ ()=>{const v=pick([[1,'alkali metal'],[2,'alkaline earth metal'],[7,'halogen'],[8,'noble gas']]);return mc(`An element with ${v[0]} valence electrons is most likely a(n)`,v[1],others(['alkali metal','alkaline earth metal','halogen','noble gas','transition metal'],v[1],3),`Group 1 → 1, group 2 → 2, group 17 → 7, group 18 → 8.`);},
+ ()=>{const e=pick(E.filter(x=>x.z<=20&&x.z>2));return mc(`${e.name} is a`,CAT[e.cat],others(['metal','nonmetal','metalloid','noble gas'],CAT[e.cat],3),`${e.name} is in group ${e.g}, period ${e.p}: a ${CAT[e.cat]}${FAM(e)?' ('+FAM(e)+')':''}.`);},
+ ()=>mc("Which element is a metalloid?",pick(['silicon','boron','germanium','arsenic']),shuffle(['sodium','chlorine','iron','neon','calcium','sulfur']).slice(0,3),"Metalloids sit on the staircase line: B, Si, Ge, As, Sb, Te."),
+ ()=>mc("An alpha particle is made of",'2 protons and 2 neutrons',['1 electron','1 proton','high-energy light'],"It is a helium nucleus with a 2+ charge, stopped by paper."),
+ ()=>mc("Which type of radiation is a high-energy electron emitted from the nucleus?",'beta',['alpha','gamma','neutron'],"A neutron becomes a proton and ejects an electron. Atomic number goes up by 1."),
+ ()=>mc("Which radiation has no mass and no charge and needs lead to stop it?",'gamma',['alpha','beta','a proton'],"Gamma is high-energy light."),
+ ()=>mc("The process that powers the Sun, where small nuclei combine, is",'fusion',['fission','alpha decay','combustion'],"Fission splits a large nucleus; that is what power plants use."),
+ ()=>mc("Radioactive decay can change one element into another because it changes the number of",'protons',['electrons','energy levels','molecules'],"Protons define the element. Alpha decay removes 2; beta decay adds 1."),
+ ()=>{const k=pick([1,2,3]);return mc(`After ${k} half-life${k>1?'s':''}, what fraction of a radioactive sample is left?`,['1/2','1/4','1/8'][k-1],others(['1/2','1/4','1/8','none','all of it'],['1/2','1/4','1/8'][k-1],3),"Each half-life cuts what is LEFT in half. It never reaches zero.");},
+];
+const ATOM_N=[
+ ()=>{const e=pick(MAIN);const k=R(0,2);return k===0?num(`An atom of ${e.name} has a mass number of ${e.A}. How many neutrons does it have?`,e.A-e.z,'',`Neutrons = mass number − atomic number = ${e.A} − ${e.z} = ${e.A-e.z}.`):k===1?num(`How many protons does an atom of ${e.name} have?`,e.z,'',`Atomic number ${e.z} = protons. Use the periodic table.`):num(`An atom has ${e.z} protons and ${e.A-e.z} neutrons. What is its mass number?`,e.A,'',`${e.z} + ${e.A-e.z} = ${e.A}.`);},
+ ()=>{const e=pick(MAIN.filter(x=>x.ion!=='—'&&x.ion!=='0'));const ch=parseInt(e.ion)*(e.ion.includes('+')?1:-1);return num(`How many electrons does the ion ${e.sym}${e.ion.replace('1','')} have?`,e.z-ch,'',`Protons − charge = ${e.z} − (${ch>0?'+':''}${ch}) = ${e.z-ch} electrons.`);},
+];
+
+/* ---------------- 3. electrons ---------------- */
+const ELEC_C=[
+ ()=>{const e=pick(MAIN);return mc(`A Bohr model shows electrons arranged ${e.sh.join('-')}. Which element is it?`,e.name,others(MAIN.map(x=>x.name),e.name,3),`${e.sh.join(' + ')} = ${e.z} electrons = atomic number ${e.z} = ${e.name}.`);},
+ ()=>{const e=pick(MAIN);return mc(`A Bohr model shows electrons arranged ${e.sh.join('-')}. How many valence electrons does it have?`,String(e.val),others(['1','2','3','4','5','6','7','8'],String(e.val),3),`The outer level holds ${e.val}. Valence electrons are only the outermost ones.`);},
+ ()=>{const e=pick(MAIN);return mc(`${cfgStr(e.z)} is the electron configuration of`,e.name,others(MAIN.map(x=>x.name),e.name,3),`The superscripts add to ${e.z}, so it is ${e.name}.`);},
+ ()=>{const e=pick(MAIN);return mc(`The electron configuration of ${e.name} is`,cfgStr(e.z),others(MAIN.map(x=>cfgStr(x.z)),cfgStr(e.z),3),`${e.name} has ${e.z} electrons: fill 1s, 2s, 2p, 3s, 3p, 4s in order (Aufbau).`);},
+ ()=>{const r=pick([['Aufbau principle','electrons fill the lowest-energy orbitals first'],['Pauli exclusion principle','an orbital holds at most two electrons, with opposite spins'],['Hund’s rule','electrons spread out one per orbital in a sublevel before pairing']]);return mc(`Which rule says that ${r[1]}?`,r[0],others(['Aufbau principle','Pauli exclusion principle','Hund’s rule','octet rule'],r[0],3),`${r[0]}: ${r[1]}.`);},
+ ()=>{const r=pick([['Aufbau principle','electrons fill the lowest-energy orbitals first'],['Pauli exclusion principle','an orbital holds at most two electrons, with opposite spins'],['Hund’s rule','electrons spread out one per orbital in a sublevel before pairing']]);return mc(`The ${r[0]} says that`,r[1],others(['electrons fill the lowest-energy orbitals first','an orbital holds at most two electrons, with opposite spins','electrons spread out one per orbital in a sublevel before pairing','atoms want eight valence electrons'],r[1],3),`${r[0]}: ${r[1]}.`);},
+ ()=>mc("An orbital diagram for nitrogen shows the 2p boxes as ↑↓ ↑ _ . Which rule is broken?",'Hund’s rule',['Aufbau principle','Pauli exclusion principle','the octet rule'],"Spread them out first: 2p should be ↑ ↑ ↑."),
+ ()=>mc("Which configuration is impossible?",pick(['1s²2s³','1s²2s²2p⁷','1s³']),['1s²2s²2p⁶','1s²2s¹','1s²2s²2p³'],"An s sublevel holds at most 2 and a p sublevel at most 6 (Pauli: two per orbital)."),
+ ()=>{const s=pick([['an s sublevel','2'],['a p sublevel','6'],['a d sublevel','10'],['a single orbital','2'],['the first energy level','2'],['the second energy level','8']]);return mc(`How many electrons can ${s[0]} hold?`,s[1],others(['2','6','8','10','18'],s[1],3),`s: 1 orbital = 2. p: 3 orbitals = 6. d: 5 orbitals = 10. Level 1 = 2, level 2 = 8.`);},
+ ()=>{const e=pick(MAIN);return mc(`How many dots are in the Lewis dot symbol for ${e.name}?`,String(e.val),others(['1','2','3','4','5','6','7','8'],String(e.val),3),`Lewis symbols show valence electrons only: ${e.name} has ${e.val}.`);},
+ ()=>{const v=R(1,8);const match=MAIN.filter(x=>x.val===v);const e=pick(match);return mc(`A Lewis dot symbol shows ${v} dot${v>1?'s':''} around the symbol. The atom could be`,e.name,others(MAIN.filter(x=>x.val!==v).map(x=>x.name),null,3),`${v} valence electrons → group ${v<=2?v:v+10}. ${e.name} fits.`);},
+ ()=>mc("Valence electrons are",'the electrons in the outermost energy level',['all the electrons in the atom','the electrons in the nucleus','the electrons in the 1s orbital'],"They are the ones involved in bonding."),
+ ()=>mc("Which element has the same number of valence electrons as oxygen?",pick(['sulfur','selenium']),['nitrogen','fluorine','neon'],"Same group (16) → same valence electrons (6)."),
+ ()=>mc("The sum of the superscripts in a ground-state electron configuration equals the atom’s",'number of electrons (and atomic number)',['mass number','number of neutrons','number of energy levels'],"Each superscript counts electrons in that sublevel."),
+];
+const ELEC_N=[
+ ()=>{const e=pick(MAIN);return num(`How many valence electrons does ${e.name} have?`,e.val,'',`${e.name} is in group ${e.g} → ${e.val} valence electrons (levels ${e.sh.join('-')}).`);},
+ ()=>{const e=pick(MAIN.filter(x=>x.z>10));return num(`How many electrons are in the third energy level of ${e.name}?`,e.sh[2]||0,'',`Levels: ${e.sh.join('-')}. The third level has ${e.sh[2]||0}.`);},
+];
+
+/* ---------------- 4. bonds ---------------- */
+const IONIC=[['NaCl','sodium chloride'],['MgO','magnesium oxide'],['K₂S','potassium sulfide'],['AlCl₃','aluminum chloride'],['CaBr₂','calcium bromide'],['Li₃N','lithium nitride'],['FeCl₂','iron (II) chloride'],['FeCl₃','iron (III) chloride'],['CuO','copper (II) oxide'],['Cu₂O','copper (I) oxide'],['PbO₂','lead (IV) oxide'],['NaOH','sodium hydroxide'],['Ca(NO₃)₂','calcium nitrate'],['NH₄Cl','ammonium chloride'],['Na₂SO₄','sodium sulfate'],['K₃PO₄','potassium phosphate'],['ZnSO₄','zinc sulfate'],['Al₂O₃','aluminum oxide'],['Mg(OH)₂','magnesium hydroxide'],['SnCl₄','tin (IV) chloride']];
+const COV=[['CO','carbon monoxide'],['CO₂','carbon dioxide'],['N₂O₄','dinitrogen tetroxide'],['PCl₅','phosphorus pentachloride'],['SF₆','sulfur hexafluoride'],['N₂O','dinitrogen monoxide'],['CCl₄','carbon tetrachloride'],['P₂O₅','diphosphorus pentoxide'],['SO₃','sulfur trioxide'],['NO₂','nitrogen dioxide'],['N₂O₃','dinitrogen trioxide'],['PCl₃','phosphorus trichloride'],['CS₂','carbon disulfide'],['SO₂','sulfur dioxide']];
+const ACIDS=[['HCl','hydrochloric acid'],['H₂SO₄','sulfuric acid'],['HNO₃','nitric acid'],['H₂SO₃','sulfurous acid'],['H₃PO₄','phosphoric acid'],['HBr','hydrobromic acid']];
+const SHAPEQ=[['CH₄','tetrahedral'],['CCl₄','tetrahedral'],['H₂O','bent'],['H₂S','bent'],['NH₃','trigonal pyramidal'],['CO₂','linear'],['BF₃','trigonal planar'],['SiH₄','tetrahedral'],['PH₃','trigonal pyramidal'],['OF₂','bent']];
+const SHN=['linear','bent','trigonal planar','trigonal pyramidal','tetrahedral'];
+const IMFQ=[['H₂O','hydrogen bonding'],['NH₃','hydrogen bonding'],['HF','hydrogen bonding'],['CH₃OH','hydrogen bonding'],['HCl','dipole–dipole'],['HBr','dipole–dipole'],['SO₂','dipole–dipole'],['CH₄','London dispersion forces'],['CO₂','London dispersion forces'],['Ne','London dispersion forces'],['I₂','London dispersion forces'],['CCl₄','London dispersion forces'],['N₂','London dispersion forces']];
+const IMFN=['London dispersion forces','dipole–dipole','hydrogen bonding','covalent bonding'];
+const POL=[['CO₂','nonpolar','linear and symmetric — the bond dipoles cancel'],['H₂O','polar','bent — the dipoles do not cancel'],['CCl₄','nonpolar','tetrahedral with four identical bonds'],['NH₃','polar','trigonal pyramidal with a lone pair'],['HCl','polar','two different atoms, one polar bond'],['O₂','nonpolar','identical atoms share equally'],['CH₃Cl','polar','one Cl breaks the symmetry'],['N₂','nonpolar','identical atoms'],['BF₃','nonpolar','trigonal planar and symmetric']];
+const BOND_C=[
+ ()=>mc("An ionic bond forms when",'a metal transfers electrons to a nonmetal',['two nonmetals share electrons','two metals share a sea of electrons','two molecules attract each other'],"Transfer → ions → attraction in a lattice."),
+ ()=>mc("A covalent bond is best described as",'the sharing of electrons between nonmetals',['the transfer of electrons','the attraction between ions','a sea of delocalized electrons'],"Nonmetal + nonmetal share."),
+ ()=>{const p=pick([['K and Br','ionic'],['Mg and O','ionic'],['Na and S','ionic'],['C and H','covalent'],['N and O','covalent'],['H and Cl','covalent'],['Cu and Zn','metallic'],['Fe and Ni','metallic'],['Al and F','ionic'],['S and O','covalent']]);return mc(`The bond between ${p[0]} would be`,p[1],others(['ionic','covalent','metallic'],p[1],2).concat(['hydrogen']),p[1]==='ionic'?'Metal + nonmetal → ionic (transfer).':p[1]==='covalent'?'Two nonmetals → covalent (sharing).':'Two metals → metallic (sea of electrons).');},
+ ()=>mc("In a polar covalent bond, electrons are",'shared unequally',['transferred completely','shared equally','not involved'],"The more electronegative atom pulls harder and becomes δ−."),
+ ()=>{const b=pick([['H–F','F'],['C–O','O'],['N–H','N'],['O–H','O'],['C–Cl','Cl'],['H–Cl','Cl']]);return mc(`In the ${b[0]} bond, which atom is the δ− end?`,b[1],others(['H','C','N','O','F','Cl'].filter(x=>b[0].includes(x)),b[1],1).concat(['neither — it is nonpolar','both equally']),`${b[1]} is more electronegative, so it pulls the shared electrons toward itself.`);},
+ ()=>{const c=pick(IONIC);const rn=c[1].match(/\((I+|IV)\)/);const alt=rn?c[1].replace(rn[0],rn[1]==='II'?'(III)':rn[1]==='III'?'(II)':rn[1]==='I'?'(II)':'(II)'):null;const wr=others(IONIC.map(x=>x[1]).filter(x=>x!==alt),c[1],alt?2:3);if(alt)wr.push(alt);return mc(`The correct name for ${c[0]} is`,c[1],wr,c[1].includes('(')?'Transition metal: the Roman numeral is the metal’s charge, worked out from the anion.':'Fixed-charge metal: no Roman numeral, no prefixes.');},
+ ()=>{const c=pick(IONIC);return mc(`The formula for ${c[1]} is`,c[0],others(IONIC.map(x=>x[0]),c[0],3),`Criss-cross the charges so the total is zero: ${c[0]}.`);},
+ ()=>{const c=pick(COV);return mc(`The correct name for ${c[0]} is`,c[1],others(COV.map(x=>x[1]),c[1],3),'Covalent: prefixes tell how many of each atom (mono only on the second element).');},
+ ()=>{const c=pick(COV);return mc(`The formula for ${c[1]} is`,c[0],others(COV.map(x=>x[0]),c[0],3),'The prefixes become the subscripts.');},
+ ()=>{const c=pick(ACIDS);return mc(`The name of the acid ${c[0]} is`,c[1],others(ACIDS.map(x=>x[1]),c[1],3),'-ide → hydro___ic; -ate → ___ic; -ite → ___ous.');},
+ ()=>{const s=pick(SHAPEQ);return mc(`The molecular shape of ${s[0]} is`,s[1],others(SHN,s[1],3),{tetrahedral:'4 bonding pairs, 0 lone pairs.',bent:'2 bonding pairs, 2 lone pairs on the central atom.','trigonal pyramidal':'3 bonding pairs, 1 lone pair.',linear:'2 bonding domains, no lone pairs on the central atom.','trigonal planar':'3 bonding pairs, 0 lone pairs.'}[s[1]]);},
+ ()=>{const s=pick([['two bonding pairs and two lone pairs','bent'],['three bonding pairs and one lone pair','trigonal pyramidal'],['four bonding pairs and no lone pairs','tetrahedral'],['two bonding pairs and no lone pairs','linear'],['three bonding pairs and no lone pairs','trigonal planar']]);return mc(`A central atom with ${s[0]} gives the shape`,s[1],others(SHN,s[1],3),'VSEPR: count the electron domains, then subtract the lone pairs to get the shape.');},
+ ()=>{const p=pick(POL);return mc(`${p[0]} is`,p[1],[p[1]==='polar'?'nonpolar':'polar','ionic','metallic'],`${p[0]} is ${p[1]}: ${p[2]}.`);},
+ ()=>{const i=pick(IMFQ);return mc(`The strongest intermolecular force between ${i[0]} molecules is`,i[1],others(IMFN,i[1],3),i[1]==='hydrogen bonding'?'H bonded to N, O, or F → hydrogen bonding.':i[1]==='dipole–dipole'?'Polar molecule, but no H on N/O/F → dipole–dipole.':'Nonpolar → only London dispersion.');},
+ ()=>mc("Rank the intermolecular forces from strongest to weakest.",'hydrogen bonding > dipole–dipole > London dispersion',['London dispersion > dipole–dipole > hydrogen bonding','dipole–dipole > hydrogen bonding > London dispersion','they are all equal'],"Stronger IMF → higher boiling point, higher surface tension, higher viscosity."),
+ ()=>{const p=pick([['H₂O','H₂S','H₂O has hydrogen bonding; H₂S only dipole–dipole'],['C₈H₁₈','CH₄','bigger molecule → stronger London dispersion forces'],['NaCl','CO₂','ionic bonds in a lattice are far stronger than intermolecular forces'],['HCl','F₂','HCl is polar (dipole–dipole); F₂ is nonpolar']]);return mc(`Which has the higher boiling point: ${p[0]} or ${p[1]}?`,p[0],[p[1],'they are the same','it cannot be predicted'],`${p[0]}: ${p[2]}.`);},
+ ()=>mc("Which is a typical property of ionic compounds?",pick(['high melting point','conducts electricity when dissolved in water','hard, brittle crystals']),['low melting point','usually a gas at room temperature','conducts electricity as a solid'],"Ions locked in a lattice: hard to melt, brittle, and only conduct when the ions can move (dissolved or melted)."),
+ ()=>mc("Which is a typical property of covalent (molecular) compounds?",pick(['low melting point','often a liquid or gas at room temperature','does not conduct electricity']),['conducts electricity when dissolved','high melting point','malleable'],"Molecules are held together by weak intermolecular forces, so they separate easily."),
+ ()=>mc("Metals conduct electricity and are malleable because",'their valence electrons are delocalized in a “sea” of electrons',['they contain ions','they form molecules','they have full outer levels'],"The electrons can flow; the metal cations can slide past each other."),
+ ()=>mc("An unknown solid has a high melting point and conducts electricity only when dissolved in water. It is most likely",'ionic',['covalent','metallic','a noble gas'],"Conducting only when dissolved is the fingerprint of an ionic compound."),
+ ()=>mc("In the Lewis structure of CO₂, each C–O connection is a",'double bond',['single bond','triple bond','lone pair'],"O=C=O: 16 valence electrons, two double bonds, two lone pairs on each O."),
+ ()=>mc("In the Lewis structure of N₂, the two nitrogen atoms share",'three pairs of electrons (a triple bond)',['one pair','two pairs','four pairs'],"10 valence electrons: a triple bond plus one lone pair on each N."),
+ ()=>mc("In the Lewis structure of the ionic compound NaCl, you draw",'Na⁺ with no dots and [Cl]⁻ in brackets with 8 dots',['Na and Cl joined by a line','Na with 1 dot and Cl with 7 dots','a double bond'],"Ionic compounds are drawn as ions, not shared pairs."),
+ ()=>mc("How many lone pairs are on the oxygen in H₂O?",'2',['0','1','3'],"6 valence electrons on O: 2 in bonds, 4 left = 2 lone pairs."),
+];
+
+/* ---------------- 5. reactions ---------------- */
+const CLASSQ=[['2Na + Cl₂ → 2NaCl','synthesis'],['CaO + H₂O → Ca(OH)₂','synthesis'],['2Mg + O₂ → 2MgO','synthesis'],['CaCO₃ → CaO + CO₂','decomposition'],['2KClO₃ → 2KCl + 3O₂','decomposition'],['2H₂O → 2H₂ + O₂','decomposition'],['Zn + CuSO₄ → ZnSO₄ + Cu','single replacement'],['Cl₂ + 2NaBr → 2NaCl + Br₂','single replacement'],['Mg + 2HCl → MgCl₂ + H₂','single replacement'],['AgNO₃ + NaCl → AgCl + NaNO₃','double replacement'],['BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl','double replacement'],['HCl + NaOH → NaCl + H₂O','double replacement'],['CH₄ + 2O₂ → CO₂ + 2H₂O','combustion'],['C₃H₈ + 5O₂ → 3CO₂ + 4H₂O','combustion'],['2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O','combustion']];
+const TYPES=['synthesis','decomposition','single replacement','double replacement','combustion'];
+const PRED=[['Mg + Br₂ →','MgBr₂','synthesis'],['2K + Cl₂ →','2KCl','synthesis'],['Zn + CuCl₂ →','ZnCl₂ + Cu','single replacement'],['Mg + 2HCl →','MgCl₂ + H₂','single replacement'],['Cu + 2AgNO₃ →','Cu(NO₃)₂ + 2Ag','single replacement'],['CaCO₃ (heated) →','CaO + CO₂','decomposition'],['2KClO₃ (heated) →','2KCl + 3O₂','decomposition'],['Mg(OH)₂ (heated) →','MgO + H₂O','decomposition'],['CH₄ + 2O₂ →','CO₂ + 2H₂O','combustion'],['BaCl₂ + Na₂SO₄ →','BaSO₄ + 2NaCl','double replacement'],['AgNO₃ + NaCl →','AgCl + NaNO₃','double replacement'],['HCl + KOH →','KCl + H₂O','double replacement (neutralization)']];
+const PRODS=['MgBr₂','2KCl','ZnCl₂ + Cu','MgCl₂ + H₂','Cu(NO₃)₂ + 2Ag','CaO + CO₂','2KCl + 3O₂','MgO + H₂O','CO₂ + 2H₂O','BaSO₄ + 2NaCl','AgCl + NaNO₃','KCl + H₂O','no reaction'];
+const RXN_C=[
+ ()=>{const b=pick(BAL);const all=b.r.concat(b.p);const eq=all.map((s,i)=>(i===b.r.length?'→ ':i>0?'+ ':'')+'___'+s[0]).join(' ');const right=b.c.join(', ');const w=new Set();while(w.size<3){const c=b.c.map(x=>Math.max(1,x+R(-1,1)));const s=c.join(', ');if(s!==right)w.add(s);}return mc(`The coefficients, in order, that balance ${eq} are`,right,[...w],`${b.c.join(', ')}: every element then has the same count on both sides.`);},
+ ()=>{const b=pick(BAL);const all=b.r.concat(b.p);const eq=all.map((s,i)=>(i===b.r.length?'→ ':i>0?'+ ':'')+'___'+s[0]).join(' ');const right=b.c.join(', ');const w=new Set();while(w.size<3){const c=b.c.map(x=>Math.max(1,x+R(-1,1)));const s=c.join(', ');if(s!==right)w.add(s);}return mc(`Balance: ${eq}`,right,[...w],`Correct coefficients: ${b.c.join(', ')}. Change coefficients only, never subscripts.`);},
+ ()=>{const c=pick(CLASSQ);return mc(`${c[0]} is a ______ reaction.`,c[1],others(TYPES,c[1],3),{synthesis:'Two or more things combine into one.',decomposition:'One compound breaks into two or more.','single replacement':'An element takes the place of another element in a compound.','double replacement':'Two compounds swap partners.',combustion:'A hydrocarbon + O₂ → CO₂ + H₂O.'}[c[1]]);},
+ ()=>{const t=pick(TYPES);const r=pick(CLASSQ.filter(x=>x[1]===t)),w=shuffle(CLASSQ.filter(x=>x[1]!==t)).slice(0,3);return mc(`Which is a ${t} reaction?`,r[0],w.map(x=>x[0]),`${r[0]} fits the ${t} pattern.`);},
+ ()=>mc("HCl + NaOH → NaCl + H₂O is a double replacement reaction with the special name",'neutralization',['electrolysis','combustion','synthesis'],"Acid + base → salt + water."),
+ ()=>mc("Which observation is the best evidence of a chemical change?",pick(['a solid precipitate forms when two clear solutions are mixed','a color change when two solutions are mixed','a gas with a new odor is produced']),['a solid melts','water evaporates','sugar dissolves'],"A new substance is the real test; melting, evaporating, and dissolving keep the same substance."),
+ ()=>mc("The Law of Conservation of Mass states that in a chemical reaction",'the mass of the products equals the mass of the reactants',['mass is converted into energy','products always weigh more','atoms are created'],"Atoms are only rearranged. That is why equations must be balanced."),
+ ()=>mc("In 2Ca(OH)₂, the number in front is a ______ and the 2 after the parentheses is a ______.",'coefficient; subscript',['subscript; coefficient','coefficient; coefficient','subscript; subscript'],"Coefficient = how many units. Subscript = atoms inside the formula."),
+ ()=>mc("Why can you never balance an equation by changing a subscript?",'changing a subscript changes the substance into a different compound',['subscripts are always 1','subscripts only count protons','it is allowed, just harder'],"H₂O → H₂O₂ turns water into hydrogen peroxide."),
+ ()=>{const p=pick([['Ag','CuSO₄','Cu','no reaction'],['Cu','ZnCl₂','Zn','no reaction'],['Au','HCl','H','no reaction'],['Zn','CuSO₄','Cu','reaction'],['Mg','HCl','H','reaction'],['Fe','CuCl₂','Cu','reaction'],['Cu','FeCl₂','Fe','no reaction'],['Al','Pb(NO₃)₂','Pb','reaction']]);const iA=ACT.indexOf(p[0]),iB=ACT.indexOf(p[2]);return mc(`${p[0]} is placed in a solution of ${p[1]}. What happens?`,p[3]==='reaction'?`${p[0]} replaces ${p[2]} — a single replacement reaction occurs`:'no reaction',p[3]==='reaction'?['no reaction',`${p[2]} replaces ${p[0]}`,'a double replacement reaction']:[`${p[0]} replaces ${p[2]} — a single replacement reaction occurs`,`${p[2]} replaces ${p[0]}`,'a synthesis reaction'],`${p[0]} is ${iA<iB?'above':'below'} ${p[2]} on the activity series, so it ${iA<iB?'can':'cannot'} replace it.`);},
+ ()=>{const p=pick([['Cl₂','NaBr','reaction','Cl₂ is above Br₂'],['Br₂','NaI','reaction','Br₂ is above I₂'],['I₂','NaCl','no reaction','I₂ is below Cl₂'],['Br₂','KCl','no reaction','Br₂ is below Cl₂'],['F₂','KBr','reaction','F₂ is at the top']]);return mc(`${p[0]} + ${p[1]} →`,p[2]==='reaction'?'the halogen replaces the one in the compound':'no reaction',p[2]==='reaction'?['no reaction','a synthesis reaction','a decomposition reaction']:['the halogen replaces the one in the compound','a double replacement reaction','a combustion reaction'],`${p[3]} on the halogen series (F₂ > Cl₂ > Br₂ > I₂).`);},
+ ()=>{const p=pick(PRED);return mc(`Predict the products: ${p[0]}`,p[1],others(PRODS,p[1],3),`${p[2]}: ${p[0]} ${p[1]}.`);},
+ ()=>{const p=pick(PRED);return mc(`${p[0]} is which type of reaction?`,p[2].split(' (')[0],others(TYPES,p[2].split(' (')[0],3),`${p[0]} ${p[1]} — ${p[2]}.`);},
+ ()=>mc("At equilibrium,",'the forward and reverse rates are equal and concentrations stay constant',['the reaction has stopped','the concentrations of reactants and products are equal','only the forward reaction occurs'],"Dynamic: both directions keep running at the same rate."),
+ ()=>mc("Le Châtelier’s principle says that a system at equilibrium that is stressed will",'shift in the direction that relieves the stress',['stop reacting','always shift toward the products','explode'],"Add something → shift away from it. Remove → shift toward it."),
+ ()=>{const r=pick([['N₂(g) + 3H₂(g) ⇌ 2NH₃(g)','increase','right (toward NH₃)','4 moles of gas on the left vs. 2 on the right — higher pressure favors fewer moles'],['N₂O₄(g) ⇌ 2NO₂(g)','increase','left (toward N₂O₄)','1 mole of gas vs. 2 — higher pressure favors fewer moles'],['2SO₂(g) + O₂(g) ⇌ 2SO₃(g)','decrease','left (toward SO₂ and O₂)','lower pressure favors MORE moles of gas: 3 on the left vs. 2'],['N₂O₄(g) ⇌ 2NO₂(g)','decrease','right (toward NO₂)','lower pressure favors more moles of gas']]);return mc(`For ${r[0]}, a(n) ${r[1]} in pressure shifts the equilibrium`,r[2],others(['right (toward NH₃)','left (toward N₂O₄)','left (toward SO₂ and O₂)','right (toward NO₂)','nowhere — pressure has no effect'],r[2],3),r[3]+'.');},
+ ()=>{const r=pick([['A + B ⇌ C + heat','raising','left','heat is a product; adding heat pushes away from it'],['A + B ⇌ C + heat','lowering','right','removing heat pulls toward the heat term'],['heat + A ⇌ B','raising','right','heat is a reactant; adding it pushes toward products'],['heat + A ⇌ B','lowering','left','removing heat pulls toward the heat term']]);return mc(`For ${r[0]}, ${r[1]} the temperature shifts the equilibrium`,r[2],[r[2]==='left'?'right':'left','nowhere','it stops the reaction'],r[3]+'.');},
+ ()=>{const r=pick([['H₂ + I₂ ⇌ 2HI','adding H₂','right','adding a reactant pushes toward products'],['H₂ + I₂ ⇌ 2HI','removing HI','right','removing a product pulls toward products'],['H₂ + I₂ ⇌ 2HI','adding HI','left','adding a product pushes toward reactants'],['N₂ + 3H₂ ⇌ 2NH₃','removing NH₃','right','removing the product pulls the reaction forward'],['N₂ + 3H₂ ⇌ 2NH₃','adding NH₃','left','adding product pushes back toward reactants']]);return mc(`For ${r[0]}, ${r[1]} shifts the equilibrium`,r[2],[r[2]==='left'?'right':'left','nowhere','it depends on temperature'],r[3]+'.');},
+ ()=>mc("CaCO₃(s) ⇌ CaO(s) + CO₂(g). Adding more solid CaCO₃",'has no effect on the equilibrium',['shifts it right','shifts it left','stops the reaction'],"Solids are not part of the equilibrium expression."),
+ ()=>mc("Collision theory says a reaction happens only when particles collide",'with enough energy and in the correct orientation',['at any speed','only at high pressure','in a liquid'],"Heating increases both how often and how hard they collide."),
+];
+const RXN_N=[
+ ()=>{const a=R(2,20)*2,b=R(2,20)*2;return num(`${a} g of reactant A reacts completely with ${b} g of reactant B. What mass of product forms?`,a+b,'g',`Conservation of mass: ${a} + ${b} = ${a+b} g.`);},
+ ()=>{const t=pick([44,80,90,100,36]),p=pick([12,16,20,24,40]);return num(`${t} g of a compound decomposes into ${p} g of one product and a gas. What mass of gas was released?`,t-p,'g',`${t} − ${p} = ${t-p} g. The mass is in the gas, not gone.`);},
+ ()=>{const b=pick(BAL);const i=R(0,b.r.length+b.p.length-1);const all=b.r.concat(b.p);const eq=all.map((s,j)=>(j===b.r.length?'→ ':j>0?'+ ':'')+(j===i?'___':(b.c[j]===1?'':b.c[j]))+s[0]).join(' ');return num(`Fill in the missing coefficient: ${eq}`,b.c[i],'',`The balanced equation is ${all.map((s,j)=>(j===b.r.length?'→ ':j>0?'+ ':'')+(b.c[j]===1?'':b.c[j])+s[0]).join(' ')}.`);},
+ ()=>{const f=pick([['2Ca(OH)₂','O',4],['3Mg(OH)₂','H',6],['Mg₃(PO₄)₂','O',8],['2Al₂(SO₄)₃','O',24],['4NH₃','H',12],['Ca(NO₃)₂','O',6],['2C₃H₈','H',16]]);return num(`How many ${f[1]} atoms are represented by ${f[0]}?`,f[2],'',`Multiply the coefficient by the atoms inside (parentheses multiply too): ${f[2]}.`);},
+];
+
+const TOPICS=[{id:'intro',name:'Intro',c:INTRO_C,n:[],nn:0},{id:'atom',name:'The Atom',c:ATOM_C,n:ATOM_N,nn:2},{id:'elec',name:'Electrons',c:ELEC_C,n:ELEC_N,nn:2},{id:'bond',name:'Bonds',c:BOND_C,n:[],nn:0},{id:'rxn',name:'Reactions',c:RXN_C,n:RXN_N,nn:3}];
+const PER=10;
+function buildZone(tp){const cs=shuffle(tp.c.slice()).slice(0,PER-tp.nn).map(f=>f());let ns=[];let bag=[];for(let i=0;i<tp.nn;i++){if(!bag.length)bag=shuffle(tp.n.slice());ns.push(bag.pop()());}
+ const seen=new Set();const all=shuffle(cs.concat(ns)).filter(q=>{if(seen.has(q.q))return false;seen.add(q.q);return true;});
+ let guard=0;while(all.length<PER&&guard++<50){const q=pick(tp.c.concat(tp.n))();if(!seen.has(q.q)){seen.add(q.q);all.push(q);}}return all;}
+
+/* ============================================================ practice engine */
+let P=null;
+function progress(){if(!P){$('fill').style.width='0%';$('knob').style.left='0%';$('plabel').textContent='Practice not started';return;}
+ const tot=P.zones.length*PER,done=P.zi*PER+P.qi+(P.answered?1:0),pct=Math.min(100,done/tot*100);$('fill').style.width=pct+'%';$('knob').style.left=pct+'%';
+ $('plabel').textContent=P.finished?'Finished':`${P.zones[P.zi].name} · ${Math.min(done+(P.answered?0:1),tot)} of ${tot}`;}
+function startScreen(){P=null;progress();
+ $('prac').innerHTML=`<div class="card"><h2>Practice</h2><p>Ten questions per unit, one unit at a time. The problems change every time you play, so run it as often as you like. One try per question, and the explanation appears either way.</p>
+ <p>For numbers: count carefully and type just the number. Use the periodic table on the Atom tab if you need it.</p>
+ <h3>Units to practice</h3><div class="topicpick">${TOPICS.map(t=>`<label><input type="checkbox" value="${t.id}" checked> ${t.name}</label>`).join('')}</div>
+ <p style="margin-top:12px"><input id="nm" placeholder="Your name" autocomplete="off"></p><p><button class="btn gold" id="startbtn">Start practice</button></p><div id="startwarn" style="color:var(--bad);font-weight:600"></div></div>`;
+ $('startbtn').onclick=()=>{const who=$('nm').value.trim();const ids=[...document.querySelectorAll('.topicpick input:checked')].map(x=>x.value);
+  if(!who){$('startwarn').textContent='Type your name first.';return;} if(!ids.length){$('startwarn').textContent='Pick at least one unit.';return;}
+  const zones=TOPICS.filter(t=>ids.includes(t.id));P={who,zones,zi:0,qi:0,qs:buildZone(zones[0]),scores:zones.map(()=>0),streak:0,count:0,answered:false,finished:false};showQ();};}
+function parseNum(s){const t=String(s).replace(/[−–]/g,'-').replace(/,/g,'').replace(/[^0-9.+-]/g,'');const v=parseFloat(t);return isFinite(v)?v:null;}
+function showQ(){const q=P.qs[P.qi],z=P.zones[P.zi];P.answered=false;progress();
+ let h=`<div class="card"><div class="zone">${z.name} · question ${P.qi+1} of ${PER} · score so far ${P.scores[P.zi]}</div><div class="stem">${q.q}</div>`;
+ if(q.fig)h+=`<div style="margin-bottom:10px">${q.fig}</div>`;
+ if(q.type==='mc')h+=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+ else h+=`<div class="numrow"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="answer"><span>${q.unit}</span></div>`;
+ h+=`<div id="fb"></div><button class="btn" id="chk">Check</button></div>`;$('prac').innerHTML=h;
+ let sel=null;
+ if(q.type==='mc')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(P.answered)return;sel=+b.dataset.i;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));});
+ else{$('ans').focus();$('ans').onkeydown=e=>{if(e.key==='Enter')$('chk').click();};}
+ $('chk').onclick=()=>{if(P.answered){next();return;}
+  let ok;
+  if(q.type==='mc'){if(sel===null){$('fb').innerHTML='<div class="expl bad">Pick an answer first.</div>';return;}ok=sel===q.a;
+   document.querySelectorAll('.opt').forEach((b,i)=>{b.classList.remove('sel');b.disabled=true;if(i===q.a)b.classList.add('right');else if(i===sel)b.classList.add('wrong');});}
+  else{const v=parseNum($('ans').value);if(v===null){$('fb').innerHTML='<div class="expl bad">Type a number first.</div>';return;}
+   ok=Math.abs(v-q.ans)<=Math.max(0.05,Math.abs(q.ans)*0.02);$('ans').disabled=true;$('ans').classList.add(ok?'right':'wrong');}
+  P.answered=true;if(ok){P.scores[P.zi]++;P.streak++;}else P.streak=0;
+  $('fb').innerHTML=`<div class="expl ${ok?'good':'bad'}"><b>${ok?'Correct.':'Not quite.'}</b> ${q.type==='num'&&!ok?'The answer is '+fmt(q.ans)+(q.unit?' '+q.unit:'')+'. ':''}${q.e}</div>`;
+  $('chk').textContent=P.qi+1<PER?'Next question':'Finish this unit';$('chk').classList.add('gold');
+  document.querySelector('.zone').textContent=`${z.name} · question ${P.qi+1} of ${PER} · score so far ${P.scores[P.zi]}`;progress();
+  P.count++;if(P.count%3===0){if(ok)say(P.streak>=3?fact():pick(QUIPS),7000);else say(pick(NUDGES));}};}
+function next(){P.qi++;if(P.qi<PER){showQ();window.scrollTo({top:0});return;}zoneEnd();}
+function zoneMsg(s){return s===PER?["Flawless. Mrs. Murray approves of this effort!","Ten for ten. Mrs. Murray is going to pretend she taught you that on purpose."]
+ :s>=8?["Great job! Keep studying hard and you’ll master it in no time.","Strong work. Mrs. Murray peers over her glasses and nods in approval."]
+ :s>=5?["A solid start. Read the review tab once more, then run this unit again.","Halfway there. The explanations you just read are the fastest way up."]
+ :["This unit needs another look, and that is exactly what review is for. Open the tab, play with the models, then try again.","Rough round. Mrs. Murray has seen far worse turn into an A. Hit the review tab first."];}
+function zoneEnd(){const z=P.zones[P.zi],s=P.scores[P.zi],last=P.zi+1>=P.zones.length;P.qi=PER-1;P.answered=true;progress();
+ const m=pick(zoneMsg(s));
+ $('prac').innerHTML=`<div class="card" style="text-align:center"><div class="zone">${z.name} complete</div><div class="big">${s} / ${PER}</div><p style="font-size:17px;font-weight:600;margin-top:6px">${m}</p>
+ ${s>=8?`<div class="fact">${fact()}</div>`:''}
+ <p>${s<8?`<button class="btn alt" id="rev">Open the ${z.name} review</button> `:''}<button class="btn gold" id="nz">${last?'See my results':'On to '+P.zones[P.zi+1].name}</button></p></div>`;
+ if($('rev'))$('rev').onclick=()=>go(z.id);
+ $('nz').onclick=()=>{if(last){finish();return;}P.zi++;P.qi=0;P.qs=buildZone(P.zones[P.zi]);showQ();window.scrollTo({top:0});};window.scrollTo({top:0});}
+function finish(){P.finished=true;const tot=P.zones.length*PER,got=P.scores.reduce((a,b)=>a+b,0),pct=Math.round(got/tot*100);$('fill').style.width='100%';$('knob').style.left='100%';$('plabel').textContent='Finished';
+ const weak=P.zones.filter((z,i)=>P.scores[i]<8);
+ const overall=pct>=90?"Excellent. You are ready. Mrs. Murray is quietly proud and will deny it.":pct>=75?"Good work. Tighten up the units listed below and you are in great shape.":pct>=50?"You have the foundation. Spend your time on the units listed below.":"Plenty to gain here, and time to gain it. Take the units below one tab at a time.";
+ $('prac').innerHTML=`<div class="card" style="text-align:center"><div class="zone">Practice results</div><h2>${P.who.replace(/[&<>]/g,'')}</h2><div class="big">${got} / ${tot}</div><p style="font-size:20px;font-weight:700;color:var(--navy)">${pct}%</p><p>${overall}</p>
+ <table class="t" style="text-align:left"><tr><th>Unit</th><th>Score</th><th>What to do</th></tr>${P.zones.map((z,i)=>`<tr><td>${z.name}</td><td>${P.scores[i]} / ${PER}</td><td>${P.scores[i]===PER?'Mastered.':P.scores[i]>=8?'In good shape.':`<button class="chip" data-go="${z.id}">Review ${z.name}</button>`}</td></tr>`).join('')}</table>
+ <div class="fact">${fact()}</div><p style="font-size:13px;color:var(--soft)">Completed ${new Date().toLocaleString()} · show this screen to Mrs. Murray</p>
+ <p><button class="btn gold" id="again">Practice again with new problems</button></p></div>`;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$('again').onclick=startScreen;
+ say(weak.length?"Mrs. Murray suggests: "+weak.map(z=>z.name).join(', ')+".":"Mrs. Murray has nothing to add. That almost never happens.",8000);window.scrollTo({top:0});}
+startScreen();go('intro');
+</script>
+</body></html>
